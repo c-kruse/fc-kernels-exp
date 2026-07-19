@@ -25,6 +25,7 @@ docker image inspect fc-kind-helper:bookworm >/dev/null || {
   exit 1
 }
 mkdir -p "$run"/{config,kernel,firecracker,validation,captures,measurements,source-traces} "$runtime"
+mkdir -p "$run/captures/components"
 cp -a "$config_dir"/. "$run/config/"
 cp "$rootfs_customization" "$run/config/rootfs-customization.json"
 cp -a "$(dirname -- "$kernel")"/. "$run/kernel/"
