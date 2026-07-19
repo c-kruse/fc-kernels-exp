@@ -25,7 +25,8 @@ trap "umount -R $m/dev $m/proc $m/sys 2>/dev/null || true; umount $m 2>/dev/null
 cp /etc/resolv.conf "$m/etc/resolv.conf"
 chroot "$m" apt-get update
 DEBIAN_FRONTEND=noninteractive chroot "$m" apt-get install -y --no-install-recommends \
-  openssh-server rootlesskit slirp4netns uidmap dbus-user-session iproute2 iptables nftables ipset wireguard-tools curl ca-certificates python3
+  openssh-server rootlesskit slirp4netns uidmap dbus-user-session fuse-overlayfs \
+  iproute2 iptables nftables ipset wireguard-tools curl ca-certificates python3 procps util-linux
 chroot "$m" useradd -m -u 1000 -s /bin/bash k3s
 echo k3s:100000:65536 >>"$m/etc/subuid"; echo k3s:100000:65536 >>"$m/etc/subgid"
 mkdir -p "$m/home/k3s/.ssh" "$m/opt/kernel-exp/config"; cat /inputs/key.pub >"$m/home/k3s/.ssh/authorized_keys"
