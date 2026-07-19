@@ -33,6 +33,9 @@ finish() {
         -s $run/validation/core/core-result.json && -s $run/validation/extended/extended-policy-result.json &&
         -s $run/validation/profile/actual.json && -s $run/validation/profile/exposure.json &&
         -s $run/captures/components/nodes.json && -s $run/runtime/rootless-network-namespaces.txt &&
+        -s $run/runtime/cgroup-delegation-path.txt && -s $run/runtime/cgroup-delegation-before.txt &&
+        -s $run/runtime/cgroup-delegation-repair.txt && -s $run/runtime/cgroup-delegation-final.txt &&
+        -s $run/runtime/kubepods-cgroup-final.txt &&
         -s $run/runtime/outer-firecracker-host-network.txt && -s $run/runtime/firecracker-launcher-network.txt &&
         -s $run/runtime/guest-run-context.txt && -s $run/measurements/host-timestamps.csv &&
         -s $run/measurements/guest-timestamps.csv && -s $run/measurements/memavailable.csv ]] &&

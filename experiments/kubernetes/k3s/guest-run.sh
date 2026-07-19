@@ -51,8 +51,88 @@ args=(server --rootless --write-kubeconfig-mode=600)
 # unit gives it the delegated user@.service cgroup and deterministic logs.
 systemd-run --user --unit=kexp-k3s --property=Delegate=yes \
   /usr/local/bin/k3s "${args[@]}"
+required_controllers=(cpu cpuset io memory pids)
+has_controllers() {
+  local file=$1; shift
+  local value
+  value=$(<"$file")
+  for controller in "$@"; do
+    [[ " $value " == *" $controller "* ]] || return 1
+  done
+}
+cgroup_snapshot() {
+  local root=$1
+  printf 'path=%s\ncontrollers=%s\nsubtree_control=%s\n' \
+    "$root" "$(<"$root/cgroup.controllers")" "$(<"$root/cgroup.subtree_control")"
+  printf '%s\n' 'root_processes:'
+  while read -r pid; do
+    [[ -n $pid ]] || continue
+    printf 'pid=%s comm=%s\n' "$pid" "$(cat "/proc/$pid/comm" 2>/dev/null || echo gone)"
+  done <"$root/cgroup.procs"
+  if [[ -d $root/k3s_evac ]]; then
+    printf 'k3s_evac_controllers=%s\nk3s_evac_processes:\n' "$(<"$root/k3s_evac/cgroup.controllers")"
+    while read -r pid; do
+      [[ -n $pid ]] || continue
+      printf 'pid=%s comm=%s\n' "$pid" "$(cat "/proc/$pid/comm" 2>/dev/null || echo gone)"
+    done <"$root/k3s_evac/cgroup.procs"
+  fi
+}
+control_group=
+for _ in $(seq 1 50); do
+  control_group=$(systemctl --user show kexp-k3s -p ControlGroup --value)
+  [[ -n $control_group ]] && break
+  systemctl --user is-failed --quiet kexp-k3s && { journalctl --user -u kexp-k3s --no-pager >"$out/captures/components/k3s-delegation-failure.log"; exit 1; }
+  sleep .1
+done
+[[ -n $control_group ]]
+cgroup_root=/sys/fs/cgroup$control_group
+printf 'control_group=%s\ncgroup_root=%s\n' "$control_group" "$cgroup_root" >"$out/runtime/cgroup-delegation-path.txt"
+[[ -d $cgroup_root ]]
+has_controllers "$cgroup_root/cgroup.controllers" "${required_controllers[@]}"
+cgroup_snapshot "$cgroup_root" >"$out/runtime/cgroup-delegation-before.txt"
+for _ in $(seq 1 50); do
+  [[ -d $cgroup_root/k3s_evac ]] && break
+  systemctl --user is-failed --quiet kexp-k3s && { journalctl --user -u kexp-k3s --no-pager >"$out/captures/components/k3s-delegation-failure.log"; exit 1; }
+  sleep .1
+done
+[[ -d $cgroup_root/k3s_evac ]]
+: >"$out/runtime/cgroup-delegation-repair.txt"
+delegation_ready=false
+for attempt in $(seq 1 100); do
+  {
+    printf 'attempt=%d\n' "$attempt"
+    while read -r pid; do
+      [[ -n $pid ]] || continue
+      printf 'move pid=%s comm=%s\n' "$pid" "$(cat "/proc/$pid/comm" 2>/dev/null || echo gone)"
+      if ! printf '%s\n' "$pid" >"$cgroup_root/k3s_evac/cgroup.procs"; then
+        grep -Fxq "$pid" "$cgroup_root/cgroup.procs" && exit 1
+      fi
+    done <"$cgroup_root/cgroup.procs"
+    for controller in "${required_controllers[@]}"; do
+      if ! has_controllers "$cgroup_root/cgroup.subtree_control" "$controller"; then
+        printf 'enable controller=%s\n' "$controller"
+        if ! printf '+%s\n' "$controller" >"$cgroup_root/cgroup.subtree_control"; then
+          [[ -s $cgroup_root/cgroup.procs ]] || exit 1
+        fi
+      fi
+    done
+  } >>"$out/runtime/cgroup-delegation-repair.txt" 2>&1
+  systemctl --user is-failed --quiet kexp-k3s && { journalctl --user -u kexp-k3s --no-pager >"$out/captures/components/k3s-delegation-failure.log"; exit 1; }
+  if [[ ! -s $cgroup_root/cgroup.procs ]] &&
+     has_controllers "$cgroup_root/cgroup.subtree_control" "${required_controllers[@]}" &&
+     has_controllers "$cgroup_root/k3s_evac/cgroup.controllers" "${required_controllers[@]}"; then
+    delegation_ready=true
+    break
+  fi
+  sleep .05
+done
+cgroup_snapshot "$cgroup_root" >"$out/runtime/cgroup-delegation-final.txt"
+[[ $delegation_ready == true && ! -s $cgroup_root/cgroup.procs ]]
+has_controllers "$cgroup_root/cgroup.subtree_control" "${required_controllers[@]}"
+has_controllers "$cgroup_root/k3s_evac/cgroup.controllers" "${required_controllers[@]}"
 for _ in $(seq 1 180); do
   /usr/local/bin/k3s kubectl get --raw=/readyz >/dev/null 2>&1 && break
+  systemctl --user is-failed --quiet kexp-k3s && { journalctl --user -u kexp-k3s --no-pager >"$out/captures/components/k3s-readiness-failure.log"; exit 1; }
   sleep 2
 done
 /usr/local/bin/k3s kubectl get --raw=/readyz
@@ -112,6 +192,13 @@ awk -v image="$pause" -v digest="$pause_linux_amd64" '$1 == image && $3 == diges
 
 # API readiness alone does not establish a usable node datapath.
 /usr/local/bin/k3s kubectl wait --for=condition=Ready node --all --timeout=5m
+kubepods=$cgroup_root/kubepods
+[[ -d $kubepods ]]
+printf 'path=%s\ncontrollers=%s\nsubtree_control=%s\n' \
+  "$kubepods" "$(<"$kubepods/cgroup.controllers")" "$(<"$kubepods/cgroup.subtree_control")" \
+  >"$out/runtime/kubepods-cgroup-final.txt"
+has_controllers "$kubepods/cgroup.controllers" cpu cpuset memory pids
+has_controllers "$kubepods/cgroup.subtree_control" cpu cpuset memory pids
 /usr/local/bin/k3s kubectl wait --for=condition=Ready pod -n kube-system -l k8s-app=kube-dns --timeout=10m
 /usr/local/bin/k3s kubectl wait --for=condition=Ready pod -n kube-system -l k8s-app=metrics-server --timeout=10m
 /usr/local/bin/k3s kubectl wait --for=condition=Ready pod -n kube-system -l app=local-path-provisioner --timeout=10m
