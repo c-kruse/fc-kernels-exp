@@ -4,7 +4,10 @@
   "measurement": "observed reproducible build artifacts",
   "build_identity": {
     "kernel_source_commit": "f25518b8776ed1c6cb9b599f2d425d94b2996a49",
+    "upstream_source_tree": "d01e8ad837ee0f3d3b5f83bab181cac922dacdf0",
+    "upstream_source_tree_semantics": "Git tree object of kernel_source_commit before applying the downstream patch; it is not a patched-content digest",
     "kernel_patch_sha256": "a817adea1cfbcb4984a73ddacaf947cf7323edf66130384d092b4b49eda01b51",
+    "prepared_content_identity": "upstream commit/tree plus kernel_patch_sha256",
     "builder_image_id": "sha256:3f68d5f534066e9a3780ea9b0d425c2f8145a39c7a608a1316be46a1d63a877a",
     "build_command": "make -s -C /src O=/work ARCH=x86_64 -j8 vmlinux"
   },
