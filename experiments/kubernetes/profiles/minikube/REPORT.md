@@ -35,6 +35,8 @@ blocked work.  It does not yet claim a fully passing expanded candidate:
 | Shared foundation source | `37b86cf4ed7e76bb371060b813a6ee40f39f8876` |
 | Foundation cherry-pick | `be56f8f` |
 | Linux source | Amazon Linux `f25518b8776ed1c6cb9b599f2d425d94b2996a49` |
+| Upstream source tree object | `d01e8ad837ee0f3d3b5f83bab181cac922dacdf0` |
+| Downstream patch SHA-256 | `a817adea1cfbcb4984a73ddacaf947cf7323edf66130384d092b4b49eda01b51` |
 | Clean prepared source | `/dev/shm/fc-kernels-exp-linux-f25518b8776e` |
 | Minikube binary | v1.38.1, `099477eaf248bcb5bcea8ce78a2898e93ac01461c35189da1848c3de82ecd22e` |
 | Minikube source | `c93a4cb9311efc66b90d33ea03f75f2c4120e9b0` |
@@ -43,6 +45,11 @@ blocked work.  It does not yet claim a fully passing expanded candidate:
 | Firecracker | v1.16.1, `2fd0171309af7e24cf8dafc8a6f921c1434c49b5f9349bb996b7ed0a4deb8aa7` |
 | Builder | `sha256:3f68d5f534066e9a3780ea9b0d425c2f8145a39c7a608a1316be46a1d63a877a` |
 | Exact build command | `make -s -C /src O=/work ARCH=x86_64 -j8 vmlinux` |
+
+`source_tree=d01e8ad…` is the upstream Git tree object for source commit
+`f25518b…`, before applying the downstream patch.  Prepared-source identity is
+the pair of that source commit/tree and patch SHA-256 `a817adea…`; no separate
+patched-content tree digest was calculated or claimed.
 
 The base resolved config is
 `779ed13666ed2f0d4f5cc820eb8656d8262a05748d32f5ffcfe15d7355cfbff9`.
