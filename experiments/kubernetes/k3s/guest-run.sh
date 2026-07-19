@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# Executed over SSH as the unprivileged k3s user.  All evidence paths are in
+# the shared experiment tree copied into the guest image.
+set -Eeuo pipefail
+
+[[ $# == 2 ]] || { echo "usage: $0 <vxlan|wireguard-native> <evidence-dir>" >&2; exit 2; }
+backend=$1
+out=$2
+case $backend in vxlan|wireguard-native) ;; *) exit 2 ;; esac
+mkdir -p "$out"/{runtime,validation/core,validation/extended,validation/profile,captures/{components,firewall,overlay}}
+exec > >(tee "$out/captures/components/guest-run.log") 2>&1
+
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+export DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus
+systemctl --user is-active default.target
+test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
+test "$(id -u)" -ne 0
+grep -E '^(Uid|Gid|NSpid):' /proc/self/status >"$out/runtime/rootless-process-identity.txt"
+stat -fc %T /sys/fs/cgroup >"$out/runtime/cgroup-filesystem.txt"
+
+/opt/kernel-exp/scripts/verify-runtime-kernel.sh \
+  /opt/kernel-exp/config/profile.resolved.config "$out/runtime"
+
+args=(server --rootless --write-kubeconfig-mode=600)
+[[ $backend == wireguard-native ]] && args+=(--flannel-backend=wireguard-native)
+# Rootless K3s manages its own RootlessKit parent process.  A transient user
+# unit gives it the delegated user@.service cgroup and deterministic logs.
+systemd-run --user --unit=kexp-k3s --property=Delegate=yes \
+  /usr/local/bin/k3s "${args[@]}"
+for _ in $(seq 1 180); do
+  /usr/local/bin/k3s kubectl get --raw=/readyz >/dev/null 2>&1 && break
+  sleep 2
+done
+/usr/local/bin/k3s kubectl get --raw=/readyz
+
+/usr/local/bin/k3s --version >"$out/captures/components/k3s-version.txt"
+/usr/local/bin/k3s kubectl version -o json >"$out/captures/components/kubernetes-version.json"
+systemctl --user show kexp-k3s >"$out/captures/components/k3s-unit.txt"
+systemctl --user status kexp-k3s --no-pager >"$out/captures/components/k3s-status.txt" || true
+journalctl --user -u kexp-k3s --no-pager >"$out/captures/components/k3s.log"
+/usr/local/bin/k3s kubectl get nodes,pods,svc -A -o wide >"$out/captures/components/resources-before-validation.txt"
+/usr/local/bin/k3s kubectl -n kube-system get ds,deploy -o yaml >"$out/captures/components/system-controllers.yaml"
+/usr/local/bin/k3s kubectl get node -o json >"$out/captures/components/nodes.json"
+
+# These commands are deliberately best-effort captures, not test assertions.
+# The rootless namespace is not registered in /run/netns. Capture guest_root
+# first, then discover every distinct network namespace owned by the K3s user
+# and enter it together with its owning user namespace.
+capture_network() {
+  local tag=$1; shift
+  local runner=("$@")
+  "${runner[@]}" ip -details address >"$out/captures/overlay/${tag}interfaces.txt" 2>&1 || true
+  "${runner[@]}" ip route show table all >"$out/captures/overlay/${tag}routes.txt" 2>&1 || true
+  "${runner[@]}" bridge fdb show >"$out/captures/overlay/${tag}fdb.txt" 2>&1 || true
+  "${runner[@]}" wg show all dump >"$out/captures/overlay/${tag}wireguard.txt" 2>&1 || true
+  "${runner[@]}" iptables-save >"$out/captures/firewall/${tag}iptables-save.txt" 2>&1 || true
+  "${runner[@]}" nft list ruleset >"$out/captures/firewall/${tag}nft-ruleset.txt" 2>&1 || true
+  "${runner[@]}" ipset save >"$out/captures/firewall/${tag}ipset-save.txt" 2>&1 || true
+}
+capture_network guest-root-
+declare -A seen=()
+for pid in $(pgrep -u "$(id -u)" -f '/usr/local/bin/k3s|k3s server' || true); do
+  netns=$(readlink "/proc/$pid/ns/net" 2>/dev/null || true)
+  [[ -n $netns && -z ${seen[$netns]:-} ]] || continue
+  seen[$netns]=1
+  printf '%s %s\n' "$pid" "$netns" >>"$out/runtime/rootless-network-namespaces.txt"
+  capture_network "rootless-runtime-pid${pid}-" nsenter -t "$pid" -U -n --preserve-credentials
+done
+
+/opt/kernel-exp/scripts/validate-core.sh --log-dir "$out/validation/core" -- /usr/local/bin/k3s kubectl
+/opt/kernel-exp/scripts/validate-extended-policies.sh --log-dir "$out/validation/extended" -- /usr/local/bin/k3s kubectl
+/usr/local/bin/k3s ctr images list >"$out/captures/components/container-images.txt"
+
+# Probe the two exposure adapters from each feasible non-pod source here.
+# Pod-origin Service behavior is already exercised by the shared validator.
+python3 - "$out/validation/profile/exposure.json" <<'PY'
+import json,subprocess,sys
+def kubectl(*a): return subprocess.check_output(("/usr/local/bin/k3s","kubectl",*a),text=True).strip()
+records=[]
+for adapter,field in (("NodePort","{.spec.ports[0].nodePort}"),("LoadBalancer","{.spec.ports[0].port}")):
+  services=json.loads(kubectl("get","service","-n","kernel-exp","-o","json"))["items"]
+  candidates=[s for s in services if s["spec"].get("type")==adapter]
+  if not candidates:
+    records.append({"source_namespace":"guest_root","destination_address":"not-created","adapter":adapter,"result":"not-feasible","evidence":"no service of requested type"}); continue
+  s=candidates[0]; port=s["spec"]["ports"][0]["nodePort" if adapter=="NodePort" else "port"]
+  address="127.0.0.1:"+str(port)
+  rc=subprocess.run(("curl","-fsS","--max-time","3","http://"+address+"/"),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+  records.append({"source_namespace":"guest_root","destination_address":address,"adapter":adapter,"result":"reachable" if rc.returncode==0 else "unreachable","evidence":rc.stdout[-500:]})
+json.dump(records,open(sys.argv[1],"w"),indent=2); open(sys.argv[1],"a").write("\n")
+PY
+
+# Single-node rootless K3s cannot establish a cross-node overlay.  Device,
+# route, FDB, and peer captures above are initialization evidence only.
+python3 - "$out/validation/profile/actual.json" "$backend" <<'PY'
+import json, subprocess, sys
+def sh(*a): return subprocess.run(a, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT).stdout.strip()
+controllers=sh("/usr/local/bin/k3s", "kubectl", "-n", "kube-system", "get", "deploy,ds", "-o", "name")
+iptables=sh("iptables-save")
+ipsets=sh("ipset", "save")
+version=json.loads(sh("/usr/local/bin/k3s", "kubectl", "version", "-o", "json"))
+data = {"requested_flannel_backend": sys.argv[2],
+        "server_version": sh("/usr/local/bin/k3s", "--version"),
+        "kubernetes_server_version": version.get("serverVersion", {}).get("gitVersion", "unavailable"),
+        "kubernetes_server_commit": version.get("serverVersion", {}).get("gitCommit", "unavailable"),
+        "server_command": sh("systemctl", "--user", "show", "kexp-k3s", "-p", "ExecStart"),
+        "kube_proxy_mode": "iptables" if "-m statistic" in iptables else "unverified",
+        "network_policy_enabled": "KUBE-ROUTER" in iptables or "KUBE-ROUTER" in ipsets,
+        "servicelb_enabled": "svclb" in sh("/usr/local/bin/k3s", "kubectl", "get", "pods", "-A", "-o", "name"),
+        "overlay_classification": "initialization-only",
+        "overlay_limitation": "single-node rootless K3s; no cross-node claim"}
+open(sys.argv[1], "w").write(json.dumps(data, indent=2, sort_keys=True)+"\n")
+PY
