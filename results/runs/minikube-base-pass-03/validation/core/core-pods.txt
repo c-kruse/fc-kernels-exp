@@ -1,0 +1,6 @@
+NAME                READY   STATUS    RESTARTS   AGE   IP               NODE           NOMINATED NODE   READINESS GATES
+backend-0           1/1     Running   0          13s   10.244.205.195   minikube-m02   <none>           <none>
+backend-1           1/1     Running   0          13s   10.244.205.194   minikube-m02   <none>           <none>
+backend-2           1/1     Running   0          12s   10.244.205.196   minikube-m02   <none>           <none>
+client-selected     1/1     Running   0          12s   10.244.205.193   minikube-m02   <none>           <none>
+client-unselected   1/1     Running   0          12s   10.244.205.197   minikube-m02   <none>           <none>

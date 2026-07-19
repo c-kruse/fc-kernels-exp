@@ -1,0 +1,14 @@
+{
+  "architecture": "x86_64",
+  "baseline_commit": "73169668f5d988f55c86ba8f3c2a0e3a7ef0500a",
+  "baseline_config_path": "configs/x86_64/6.1.158.config",
+  "baseline_repository": "https://github.com/c-kruse/fc-kernels-exp",
+  "builder_image_id": "sha256:3f68d5f534066e9a3780ea9b0d425c2f8145a39c7a608a1316be46a1d63a877a",
+  "builder_image_requested": "sha256:3f68d5f534066e9a3780ea9b0d425c2f8145a39c7a608a1316be46a1d63a877a",
+  "kernel_patch_sha256": "a817adea1cfbcb4984a73ddacaf947cf7323edf66130384d092b4b49eda01b51",
+  "kernel_source_commit": "f25518b8776ed1c6cb9b599f2d425d94b2996a49",
+  "kernel_source_repository": "https://github.com/amazonlinux/linux",
+  "kernel_source_tag": "kernel-6.1.158-180.293.amzn2",
+  "normalization_command": "make -s -C /src O=/work ARCH=x86_64 olddefconfig",
+  "profile": "minikube-calico"
+}

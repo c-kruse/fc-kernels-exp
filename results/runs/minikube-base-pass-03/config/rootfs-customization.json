@@ -1,0 +1,15 @@
+{
+  "helper_image_requested": "debian:bookworm-slim",
+  "helper_image_id": "sha256:cae69e86e0b024efa293e7ae0c5760d765422473437056e03d7d941fdf24dd8e",
+  "helper_image_digest": "debian@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818",
+  "fixture_path": "/home/christian/github.com/e2b-dev/fc-kernels-exp/wt/profile-minikube/builds/minikube/rootfs-base.ext4",
+  "fixture_sha256": "13f6623b7794b5324d0203366178096666559a8f2399a2f65448700210fa6404",
+  "minikube_sha256": "099477eaf248bcb5bcea8ce78a2898e93ac01461c35189da1848c3de82ecd22e",
+  "preparation_script_sha256": "e10f920499c9efe12788ecaa7771d078a6a61c6610a5b0cad1153ddab73b5612",
+  "installed_packages": [
+    "ipset=7.17-1",
+    "jq=1.6-2.1+deb12u2",
+    "sudo=1.9.13p3-1+deb12u4",
+    "tcpdump=4.99.3-1"
+  ]
+}

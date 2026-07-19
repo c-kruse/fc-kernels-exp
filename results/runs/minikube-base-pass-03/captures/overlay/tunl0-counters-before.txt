@@ -1,0 +1,2 @@
+minikube 720 720
+minikube-m02 720 720

@@ -1,0 +1,6 @@
+-A KUBE-SVC-B6MG3F647IFY375L -m comment --comment "kernel-exp/backend-nodeport:http -> 10.244.205.194:8080" -m statistic --mode random --probability 0.33333333349 -j KUBE-SEP-JXMOSIHLSJER7LL4
+-A KUBE-SVC-B6MG3F647IFY375L -m comment --comment "kernel-exp/backend-nodeport:http -> 10.244.205.195:8080" -m statistic --mode random --probability 0.50000000000 -j KUBE-SEP-2EKA7K4MFQ325QXN
+-A KUBE-SVC-QH5S3VDTBB22B662 -m comment --comment "kernel-exp/backend-loadbalancer:http -> 10.244.205.194:8080" -m statistic --mode random --probability 0.33333333349 -j KUBE-SEP-U3YJHFBYXHMNKYCK
+-A KUBE-SVC-QH5S3VDTBB22B662 -m comment --comment "kernel-exp/backend-loadbalancer:http -> 10.244.205.195:8080" -m statistic --mode random --probability 0.50000000000 -j KUBE-SEP-JPMEEYHWAZEYHY3Y
+-A KUBE-SVC-TTC3F6NHZRGUB2LS -m comment --comment "kernel-exp/backend-clusterip:http -> 10.244.205.194:8080" -m statistic --mode random --probability 0.33333333349 -j KUBE-SEP-WAEQXTC6BMBWSJMX
+-A KUBE-SVC-TTC3F6NHZRGUB2LS -m comment --comment "kernel-exp/backend-clusterip:http -> 10.244.205.195:8080" -m statistic --mode random --probability 0.50000000000 -j KUBE-SEP-VW3YJLMIQNMAHK5P

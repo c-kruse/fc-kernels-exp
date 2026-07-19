@@ -1,0 +1,33 @@
+{
+  "ablation": {
+    "kconfig_collateral": [],
+    "passing_run_id": null,
+    "removed_symbol": null,
+    "validator_sha256_equal": null
+  },
+  "checks": [
+    {
+      "name": "shared core validator",
+      "result": "pass"
+    },
+    {
+      "name": "shared extended policy validator",
+      "result": "fail"
+    }
+  ],
+  "experiment_id": "minikube-base-pass-03",
+  "first_relevant_failure": "unchanged extended named-port policy validator failed because Calico repeatedly requested unavailable ipset type hash:ip,port; first kernel rejection at serial.log:614, validator curl exit 28, Firecracker wrapper exit 0 (validation/extended/extended-policy-validation.log and validation/profile/extended-dataplane-watch.txt)",
+  "overlay": {
+    "backend": "Calico IPIP",
+    "classification": "not-tested",
+    "evidence": [
+      "validation/profile/cross-node-placement.txt",
+      "captures/overlay/minikube/tunl0.txt",
+      "captures/overlay/minikube-m02/tunl0.txt",
+      "captures/overlay/tunl0-before.txt"
+    ]
+  },
+  "reachability": [],
+  "schema_version": 1,
+  "status": "fail"
+}

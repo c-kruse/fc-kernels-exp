@@ -1,0 +1,15 @@
+{
+  "architecture": "x86_64",
+  "build_command": "make -s -C /src O=/work ARCH=x86_64 -j8 vmlinux",
+  "builder_image_id": "sha256:3f68d5f534066e9a3780ea9b0d425c2f8145a39c7a608a1316be46a1d63a877a",
+  "builder_image_requested": "sha256:3f68d5f534066e9a3780ea9b0d425c2f8145a39c7a608a1316be46a1d63a877a",
+  "compressed_measurement_note": "gzip -n -9 of the Firecracker ELF; not a separately booted bzImage",
+  "duration_seconds": 471,
+  "finished_utc": "2026-07-19T17:14:02Z",
+  "jobs": 8,
+  "kernel_binary": "vmlinux.bin",
+  "kernel_binary_bytes": 56051672,
+  "kernel_binary_gzip_n9_bytes": 14723978,
+  "kernel_binary_sha256": "b35f539207dcd5ae821f81be5ff4104f27d8916f1876f7f636a4aac1bc0c25d0",
+  "started_utc": "2026-07-19T17:06:11Z"
+}

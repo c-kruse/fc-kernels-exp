@@ -1,0 +1,21 @@
+Using /tmp/minikube-config/baseline.seed.config as base
+Merging /tmp/minikube-config/profile.fragment
+Value of CONFIG_NETFILTER_XT_MATCH_STATISTIC is redefined by fragment /tmp/minikube-config/profile.fragment:
+Previous value: # CONFIG_NETFILTER_XT_MATCH_STATISTIC is not set
+New value: CONFIG_NETFILTER_XT_MATCH_STATISTIC=y
+
+Value of CONFIG_NET_IPIP is redefined by fragment /tmp/minikube-config/profile.fragment:
+Previous value: # CONFIG_NET_IPIP is not set
+New value: CONFIG_NET_IPIP=y
+
+Value of CONFIG_IP_SET is redefined by fragment /tmp/minikube-config/profile.fragment:
+Previous value: # CONFIG_IP_SET is not set
+New value: CONFIG_IP_SET=y
+
+Value of CONFIG_IP_NF_MATCH_RPFILTER is redefined by fragment /tmp/minikube-config/profile.fragment:
+Previous value: # CONFIG_IP_NF_MATCH_RPFILTER is not set
+New value: CONFIG_IP_NF_MATCH_RPFILTER=y
+
+#
+# merged configuration written to /tmp/minikube-config/.profile-work/.config (needs make)
+#

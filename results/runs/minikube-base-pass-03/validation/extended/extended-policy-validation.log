@@ -1,0 +1,9 @@
+namespace/kernel-exp-allowed created
+namespace/kernel-exp-denied created
+pod/client-matching created
+pod/client-wrong-label created
+pod/client-wrong-namespace created
+pod/client-matching condition met
+pod/client-wrong-label condition met
+pod/client-wrong-namespace condition met
+networkpolicy.networking.k8s.io/extended-named-port created

@@ -1,0 +1,2 @@
+I0719 17:35:43.058872       1 server_linux.go:136] "Using iptables Proxier"
+I0719 17:36:45.646624       1 server_linux.go:136] "Using iptables Proxier"

@@ -1,0 +1,1591 @@
+2026-07-19T17:33:18.997767178 [anonymous-instance:main] Running Firecracker v1.16.1
+2026-07-19T17:33:19.097522484 [anonymous-instance:main] Artificially kick devices
+2026-07-19T17:33:19.097651349 [anonymous-instance:fc_vcpu 1] Received a VcpuEvent::Resume message with immediate_exit enabled. immediate_exit was disabled before proceeding
+2026-07-19T17:33:19.097699242 [anonymous-instance:fc_vcpu 0] Received a VcpuEvent::Resume message with immediate_exit enabled. immediate_exit was disabled before proceeding
+2026-07-19T17:33:19.098005212 [anonymous-instance:fc_vcpu 2] Received a VcpuEvent::Resume message with immediate_exit enabled. immediate_exit was disabled before proceeding
+2026-07-19T17:33:19.098100957 [anonymous-instance:fc_vcpu 3] Received a VcpuEvent::Resume message with immediate_exit enabled. immediate_exit was disabled before proceeding
+2026-07-19T17:33:19.098434612 [anonymous-instance:main] Successfully started microvm that was configured from one single json
+[    0.000000] Linux version 6.1.158 (@a9828f08b677) (gcc (Debian 12.2.0-14+deb12u1) 12.2.0, GNU ld (GNU Binutils for Debian) 2.40) #1 SMP PREEMPT_DYNAMIC Sun Jul 19 17:13:33 UTC 2026
+[    0.000000] Command line: console=ttyS0 reboot=k panic=1 pci=off root=/dev/vda rw init=/sbin/init systemd.unified_cgroup_hierarchy=1 pci=off root=/dev/vda rw virtio_mmio.device=4K@0xc0001000:5 virtio_mmio.device=4K@0xc0002000:6
+[    0.000000] KASLR disabled
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x00000000bfffffff] usable
+[    0.000000] BIOS-e820: [mem 0x00000000eec00000-0x00000000febfffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000100000000-0x00000001bfffffff] usable
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] DMI not present or invalid.
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000006] kvm-clock: using sched offset of 128399288 cycles
+[    0.000016] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000046] tsc: Detected 2995.200 MHz processor
+[    0.000308] last_pfn = 0x1c0000 max_arch_pfn = 0x400000000
+[    0.000450] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.000485] last_pfn = 0xc0000 max_arch_pfn = 0x400000000
+[    0.000541] Using GB pages for direct mapping
+[    0.000829] ACPI: Early table checksum verification disabled
+[    0.000909] ACPI: RSDP 0x00000000000E0000 000024 (v02 FIRECK)
+[    0.000931] ACPI: XSDT 0x00000000000A0189 00003C (v01 FIRECK FCMVXSDT 00000000 FCAT 20240119)
+[    0.000967] ACPI: FACP 0x000000000009FFE1 000114 (v06 FIRECK FCVMFADT 00000000 FCAT 20240119)
+[    0.000984] ACPI: DSDT 0x000000000009FD6C 000275 (v02 FIRECK FCVMDSDT 00000000 FCAT 20240119)
+[    0.000992] ACPI: APIC 0x00000000000A00F5 000058 (v06 FIRECK FCVMMADT 00000000 FCAT 20240119)
+[    0.000999] ACPI: MCFG 0x00000000000A014D 00003C (v01 FIRECK FCMVMCFG 00000000 FCAT 20240119)
+[    0.001004] ACPI: Reserving FACP table memory at [mem 0x9ffe1-0xa00f4]
+[    0.001007] ACPI: Reserving DSDT table memory at [mem 0x9fd6c-0x9ffe0]
+[    0.001008] ACPI: Reserving APIC table memory at [mem 0xa00f5-0xa014c]
+[    0.001010] ACPI: Reserving MCFG table memory at [mem 0xa014d-0xa0188]
+[    0.001176] No NUMA configuration found
+[    0.001178] Faking a node at [mem 0x0000000000000000-0x00000001bfffffff]
+[    0.001196] NODE_DATA(0) allocated [mem 0x1bffde000-0x1bfffffff]
+[    0.001564] Zone ranges:
+[    0.001570]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.001574]   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+[    0.001581]   Normal   [mem 0x0000000100000000-0x00000001bfffffff]
+[    0.001583] Movable zone start for each node
+[    0.001591] Early memory node ranges
+[    0.001592]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.001594]   node   0: [mem 0x0000000000100000-0x00000000bfffffff]
+[    0.001596]   node   0: [mem 0x0000000100000000-0x00000001bfffffff]
+[    0.001608] Initmem setup node 0 [mem 0x0000000000001000-0x00000001bfffffff]
+[    0.001641] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.004130] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.119586] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.119604] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.119607] TSC deadline timer available
+[    0.119615] smpboot: Allowing 4 CPUs, 0 hotplug CPUs
+[    0.119699] kvm-guest: KVM setup pv remote TLB flush
+[    0.119709] kvm-guest: setup PV sched yield
+[    0.119746] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.119754] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    0.119756] PM: hibernation: Registered nosave memory: [mem 0xc0000000-0xffffffff]
+[    0.119760] [mem 0xc0000000-0xeebfffff] available for PCI devices
+[    0.119762] Booting paravirtualized kernel on KVM
+[    0.119771] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.119798] setup_percpu: NR_CPUS:64 nr_cpumask_bits:4 nr_cpu_ids:4 nr_node_ids:1
+[    0.123511] percpu: Embedded 52 pages/cpu s184296 r0 d28696 u524288
+[    0.123629] kvm-guest: PV spinlocks enabled
+[    0.123639] PV qspinlock hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.123655] Fallback order for Node 0: 0 
+[    0.123664] Built 1 zonelists, mobility grouping on.  Total pages: 1548032
+[    0.123667] Policy zone: Normal
+[    0.123670] Kernel command line: console=ttyS0 reboot=k panic=1 pci=off root=/dev/vda rw init=/sbin/init systemd.unified_cgroup_hierarchy=1 pci=off root=/dev/vda rw virtio_mmio.device=4K@0xc0001000:5 virtio_mmio.device=4K@0xc0002000:6
+[    0.124222] random: crng init done
+[    0.138302] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.145156] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.145339] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.145362] software IO TLB: area num 4.
+[    0.303259] Memory: 3177168K/6291064K available (14351K kernel code, 2324K rwdata, 7432K rodata, 2908K init, 2816K bss, 211364K reserved, 0K cma-reserved)
+[    0.303723] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.303901] ftrace: allocating 44008 entries in 172 pages
+[    0.327915] ftrace: allocated 172 pages with 4 groups
+[    0.330509] Dynamic Preempt: none
+[    0.330695] rcu: Preemptible hierarchical RCU implementation.
+[    0.330699] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+[    0.330707] 	Trampoline variant of Tasks RCU enabled.
+[    0.330708] 	Rude variant of Tasks RCU enabled.
+[    0.330708] 	Tracing variant of Tasks RCU enabled.
+[    0.330710] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.330711] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.339417] NR_IRQS: 4352, nr_irqs: 56, preallocated irqs: 0
+[    0.339532] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.339787] Console: colour dummy device 80x25
+[    0.472596] printk: console [ttyS0] enabled
+[    0.474085] ACPI: Core revision 20220331
+[    0.475522] APIC: Switch to symmetric I/O mode setup
+[    0.477515] x2apic enabled
+[    0.478824] Switched APIC routing to physical x2apic.
+[    0.480303] kvm-guest: setup PV IPIs
+[    0.481567] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b2c8ec87c7, max_idle_ns: 440795278598 ns
+[    0.483368] Calibrating delay loop (skipped) preset value.. 5990.40 BogoMIPS (lpj=11980800)
+[    0.485984] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.487355] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.487355] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.487355] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.487355] Spectre V2 : Spectre BHI mitigation: SW BHB clearing on vm exit
+[    0.487355] Spectre V2 : Spectre BHI mitigation: SW BHB clearing on syscall
+[    0.487355] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    0.487355] Spectre V2 : Spectre v2 / PBRSB-eIBRS: Retire a single CALL on VMEXIT
+[    0.487355] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    0.487355] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.487355] active return thunk: its_return_thunk
+[    0.487355] ITS: Mitigation: Aligned branch/return thunks
+[    0.487355] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.487355] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.487355] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.487355] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[    0.487355] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[    0.487355] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[    0.487355] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[    0.487355] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.487355] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[    0.487355] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[    0.487355] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[    0.487355] x86/fpu: xstate_offset[9]: 2432, xstate_sizes[9]:    8
+[    0.487355] x86/fpu: Enabled xstate features 0x2e7, context size is 2440 bytes, using 'compacted' format.
+[    0.487355] Freeing SMP alternatives memory: 40K
+[    0.487355] pid_max: default: 32768 minimum: 301
+[    0.487355] LSM: Security Framework initializing
+[    0.487355] landlock: Up and running.
+[    0.487355] SELinux:  Initializing.
+[    0.487355] SELinux: CONFIG_SECURITY_SELINUX_CHECKREQPROT_VALUE is non-zero.  This is deprecated and will be rejected in a future kernel release.
+[    0.487355] SELinux: https://github.com/SELinuxProject/selinux-kernel/wiki/DEPRECATE-checkreqprot
+[    0.487355] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.487355] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.487355] smpboot: CPU0: Intel(R) Xeon(R) Processor @ 3.00GHz (family: 0x6, model: 0x8c, stepping: 0x1)
+[    0.488068] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.491370] cblist_init_generic: Setting shift to 2 and lim to 1.
+[    0.492556] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.493487] cblist_init_generic: Setting shift to 2 and lim to 1.
+[    0.494389] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.495314] cblist_init_generic: Setting shift to 2 and lim to 1.
+[    0.495494] Performance Events: unsupported p6 CPU model 140 no PMU driver, software events only.
+[    0.496743] signal: max sigframe size: 3632
+[    0.497426] rcu: Hierarchical SRCU implementation.
+[    0.498100] rcu: 	Max phase no-delay instances is 1000.
+[    0.499120] NMI watchdog: Perf NMI watchdog permanently disabled
+[    0.499762] smp: Bringing up secondary CPUs ...
+[    0.502027] x86: Booting SMP configuration:
+2026-07-19T17:33:19.747998358 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x70:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T17:33:19.748047291 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x71:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T17:33:19.749205855 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x70:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T17:33:19.749310976 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x71:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T17:33:19.751344985 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x70:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T17:33:19.751388509 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x71:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T17:33:19.753029268 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x70:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T17:33:19.753059275 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x71:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T17:33:19.753801221 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x70:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T17:33:19.756312096 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x71:0x1 failed: bus_error: MissingAddressRange
+[    0.503017] .... node  #0, CPUs:      #1 #2 #3
+[    0.513169] smp: Brought up 1 node, 4 CPUs
+[    0.515379] smpboot: Max logical packages: 1
+[    0.516040] smpboot: Total of 4 processors activated (23961.60 BogoMIPS)
+[    0.571377] node 0 deferred pages initialised in 48ms
+[    0.576491] devtmpfs: initialized
+[    0.579534] x86/mm: Memory block size: 128MB
+[    0.582821] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.583393] futex hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.585773] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.586735] audit: initializing netlink subsys (disabled)
+[    0.587576] audit: type=2000 audit(1784482399.574:1): state=initialized audit_enabled=0 res=1
+[    0.587576] thermal_sys: Registered thermal governor 'fair_share'
+[    0.589470] thermal_sys: Registered thermal governor 'step_wise'
+[    0.590240] thermal_sys: Registered thermal governor 'user_space'
+[    0.591452] cpuidle: using governor ladder
+[    0.594212] cpuidle: using governor menu
+[    0.608662] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.609581] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.610432] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.611244] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.618410] ACPI: Added _OSI(Module Device)
+[    0.619373] ACPI: Added _OSI(Processor Device)
+[    0.621347] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.623331] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.647555] ACPI: Interpreter enabled
+[    0.651407] ACPI: PM: (supports S0)
+[    0.652680] ACPI: Using IOAPIC for interrupt routing
+[    0.654724] iommu: Default domain type: Translated 
+[    0.655366] iommu: DMA domain TLB invalidation policy: lazy mode 
+[    0.658626] SCSI subsystem initialized
+[    0.659607] pps_core: LinuxPPS API ver. 1 registered
+[    0.663364] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.666831] PTP clock support registered
+[    0.667831] NetLabel: Initializing
+[    0.669973] NetLabel:  domain hash size = 128
+[    0.671371] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.672950] NetLabel:  unlabeled traffic allowed by default
+[    0.683477] clocksource: Switched to clocksource kvm-clock
+[    0.684785] VFS: Disk quotas dquot_6.6.0
+[    0.685194] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.686479] pnp: PnP ACPI init
+[    0.687138] pnp: PnP ACPI: found 2 devices
+[    0.693220] NET: Registered PF_INET protocol family
+[    0.698649] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.706147] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.709082] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.711604] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.714951] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.720911] TCP: Hash tables configured (established 65536 bind 65536)
+[    0.723991] MPTCP token hash table entries: 8192 (order: 5, 196608 bytes, linear)
+[    0.726696] UDP hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.729429] UDP-Lite hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.730828] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.733575] RPC: Registered named UNIX socket transport module.
+[    0.735605] RPC: Registered udp transport module.
+[    0.737059] RPC: Registered tcp transport module.
+[    0.737686] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.738870] NET: Registered PF_XDP protocol family
+[    0.740664] PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[    0.742829] software IO TLB: mapped [mem 0x00000000bc000000-0x00000000c0000000] (64MB)
+[    0.744991] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b2c8ec87c7, max_idle_ns: 440795278598 ns
+[    0.780190] clocksource: Switched to clocksource tsc
+[    0.784175] platform rtc_cmos: registered platform RTC device (no PNP device found)
+2026-07-19T17:33:20.085328281 [anonymous-instance:fc_vcpu 3] vcpu: IO read @ 0x87:0x1 failed: bus_error: MissingAddressRange
+[    0.808594] Initialise system trusted keyrings
+[    0.809298] Key type blacklist registered
+[    0.810273] workingset: timestamp_bits=36 max_order=21 bucket_order=0
+[    0.814641] zbud: loaded
+[    0.816032] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.817643] NFS: Registering the id_resolver key type
+[    0.818366] Key type id_resolver registered
+[    0.818882] Key type id_legacy registered
+[    0.819517] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.820487] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.822057] fuse: init (API version 7.38)
+[    0.824172] SGI XFS with ACLs, security attributes, quota, no debug enabled
+[    0.886646] Key type asymmetric registered
+[    0.889733] Asymmetric key parser 'x509' registered
+[    0.890550] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
+[    0.893393] io scheduler mq-deadline registered
+[    0.893979] io scheduler kyber registered
+[    0.895650] io scheduler bfq registered
+[    0.929964] Serial: 8250/16550 driver, 1 ports, IRQ sharing disabled
+[    0.932654] 00:00: ttyS0 at I/O 0x3f8 (irq = 28, base_baud = 115200) is a 16550A
+[    0.955596] loop: module loaded
+[    0.956345] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.957765] virtio_blk virtio0: [vda] 41943040 512-byte logical blocks (21.5 GB/20.0 GiB)
+[    0.972586] Loading iSCSI transport class v2.0-870.
+[    0.974356] iscsi: registered transport (tcp)
+[    0.975087] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[    0.976715] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[    0.978292] tun: Universal TUN/TAP device driver, 1.6
+[    0.982470] intel_pstate: CPU model not supported
+[    0.983525] hid: raw HID events driver (C) Jiri Kosina
+[    1.023325] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    1.024447] Initializing XFRM netlink socket
+[    1.025116] NET: Registered PF_INET6 protocol family
+[    1.027862] Segment Routing with IPv6
+[    1.029141] In-situ OAM (IOAM) with IPv6
+[    1.033438] bpfilter: Loaded bpfilter_umh pid 187
+[    1.034089] NET: Registered PF_PACKET protocol family
+[    1.036190] Bridge firewalling registered
+[    1.037891] Key type dns_resolver registered
+[    1.039580] NET: Registered PF_VSOCK protocol family
+[    1.041799] IPI shorthand broadcast: enabled
+[    1.043285] sched_clock: Marking stable (897762216, 143802802)->(1209903652, -168338634)
+[    1.044525] registered taskstats version 1
+[    1.047929] Loading compiled-in X.509 certificates
+[    1.049994] zswap: loaded using pool lzo/zbud
+[    1.052447] Key type .fscrypt registered
+[    1.053032] Key type fscrypt-provisioning registered
+[    1.055372] Key type encrypted registered
+[    1.084067] clk: Disabling unused clocks
+[    1.109308] EXT4-fs (vda): mounted filesystem with ordered data mode. Quota mode: none.
+[    1.110746] VFS: Mounted root (ext4 filesystem) on device 254:0.
+[    1.113792] devtmpfs: mounted
+[    1.124490] Freeing unused kernel image (initmem) memory: 2908K
+[    1.125103] Write protecting the kernel read-only data: 24576k
+[    1.129289] Freeing unused kernel image (text/rodata gap) memory: 2032K
+[    1.134381] Freeing unused kernel image (rodata/data gap) memory: 760K
+[    1.135651] Run /sbin/init as init process
+SELinux:  Could not open policy file <= /etc/selinux/targeted/policy/policy.33:  No such file or directory
+[    1.321393] systemd[1]: systemd 252.39-1~deb12u2 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[    1.350789] systemd[1]: Detected virtualization kvm.
+[    1.357072] systemd[1]: Detected architecture x86-64.
+
+Welcome to [1mDebian GNU/Linux 12 (bookworm)[0m!
+
+[    1.381586] systemd[1]: Hostname set to <kexp-minikube>.
+[    1.688586] systemd[1]: Queued start job for default target graphical.target.
+[    1.712591] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[    1.718201] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modpr…lice[0m - Slice /system/modprobe.
+[    1.724173] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-seria…[0m - Slice /system/serial-getty.
+[    1.729588] systemd[1]: Created slice user.slice - User and Session Slice.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[    1.733721] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-passwo…quests to Console Directory Watch.
+[    1.738395] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-passwo… Requests to Wall Directory Watch.
+[    1.743683] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-…rmats File System Automount Point.
+[    1.748342] systemd[1]: Expecting device dev-ttyS0.device - /dev/ttyS0...
+         Expecting device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0...
+[    1.752302] systemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.…get[0m - Local Encrypted Volumes.
+[    1.756896] systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mintegrityse…Local Integrity Protected Volumes.
+[    1.761155] systemd[1]: Reached target paths.target - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[    1.764774] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[    1.767279] systemd[1]: Reached target slices.target - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[    1.769563] systemd[1]: Reached target swap.target - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[    1.775070] systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mveritysetup… - Local Verity Protected Volumes.
+[    1.779158] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initc… initctl Compatibility Named Pipe.
+[    1.784068] systemd[1]: Listening on systemd-journald-audit.socket - Journal Audit Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journ…socket[0m - Journal Audit Socket.
+[    1.790663] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journ…t[0m - Journal Socket (/dev/log).
+[    1.797736] systemd[1]: Listening on systemd-journald.socket - Journal Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Socket.
+[    1.801310] systemd[1]: Listening on systemd-networkd.socket - Network Service Netlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-netwo… - Network Service Netlink Socket.
+[    1.826226] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd….socket[0m - udev Control Socket.
+[    1.829853] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd…l.socket[0m - udev Kernel Socket.
+[    1.852668] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+[    1.862850] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+         Mounting [0;1;39mdev-mqueue.mount…POSIX Message Queue File System...
+[    1.906405] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-debug.…[0m - Kernel Debug File System...
+[    1.923669] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+         Mounting [0;1;39msys-kernel-tracin…[0m - Kernel Trace File System...
+[    1.927943] systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes was skipped because of an unmet condition check (ConditionFileNotEmpty=/lib/modules/6.1.158/modules.devname).
+[    1.944717] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@configfs…m - Load Kernel Module configfs...
+[    1.969917] systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+         Starting [0;1;39mmodprobe@dm_mod.s…[0m - Load Kernel Module dm_mod...
+[    1.993023] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[    2.001884] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@efi_psto…- Load Kernel Module efi_pstore...
+[    2.011766] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+         Starting [0;1;39mmodprobe@fuse.ser…e[0m - Load Kernel Module fuse...
+[    2.091190] systemd[1]: Starting modprobe@loop.service - Load Kernel Module loop...
+         Starting [0;1;39mmodprobe@loop.ser…e[0m - Load Kernel Module loop...
+[    2.108726] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+[    2.130536] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+         Starting [0;1;39msystemd-modules-l…rvice[0m - Load Kernel Modules...
+[    2.139425] systemd[1]: Starting systemd-network-generator.service - Generate network units from Kernel command line...
+         Starting [0;1;39msystemd-network-g… units from Kernel command line...
+[    2.161729] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+         Starting [0;1;39msystemd-remount-f…nt Root and Kernel File Systems...
+[    2.182195] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+         Starting [0;1;39msystemd-udev-trig…[0m - Coldplug All udev Devices...
+[    2.200434] systemd[1]: Started systemd-journald.service - Journal Service.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[…- POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.m…nt[0m - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing…nt[0m - Kernel Trace File System.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs…[0m - Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@dm_mod.s…e[0m - Load Kernel Module dm_mod.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_psto…m - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-l…service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-network-g…rk units from Kernel command line.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-f…ount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trig…e[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork-pre…get[0m - Preparation for Network.
+         Mounting [0;1;39msys-fs-fuse-conne…[0m - FUSE Control File System...
+         Starting [0;1;39msystemd-journal-f…h Journal to Persistent Storage...
+         Starting [0;1;39msystemd-random-se…ice[0m - Load/Save Random Seed...
+[    2.363566] systemd-journald[300]: Received client request to flush runtime journal.
+         Starting [0;1;39msystemd-sysctl.se…ce[0m - Apply Kernel Variables...
+         Starting [0;1;39msystemd-sysusers.…rvice[0m - Create System Users...
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connec…nt[0m - FUSE Control File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-se…rvice[0m - Load/Save Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+         Starting [0;1;39msystemd-tmpfiles-…ate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-f…ush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-…reate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pr…reparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+         Starting [0;1;39msystemd-tmpfiles-…te System Files and Directories...
+         Starting [0;1;39msystemd-udevd.ser…ger for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-…eate System Files and Directories.
+         Starting [0;1;39msystemd-resolved.…e[0m - Network Name Resolution...
+         Starting [0;1;39msystemd-update-ut…rd System Boot/Shutdown in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-ut…cord System Boot/Shutdown in UTMP.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.serv…nager for Device Events and Files.
+         Starting [0;1;39msystemd-networkd.…ice[0m - Network Configuration...
+[[0;32m  OK  [0m] Found device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-networkd.service[0m - Network Configuration.
+         Starting [0;1;39msystemd-networkd-…it for Network to be Configured...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-resolved.s…ice[0m - Network Name Resolution.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-lookup.…m - Host and Network Name Lookups.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.… apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.tim… Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39me2scrub_all.timer…etadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-c… Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[…- D-Bus System Message Bus Socket.
+         Starting [0;1;39mdocker.socket[0m - Docker Socket for the API...
+[[0;32m  OK  [0m] Listening on [0;1;39mdocker.socket[0m - Docker Socket for the API.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mcontainerd.servic… - containerd container runtime...
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.serv…e ext4 Metadata Check Snapshots...
+         Starting [0;1;39msystemd-logind.se…ice[0m - User Login Management...
+         Starting [0;1;39msystemd-user-sess…vice[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sess…ervice[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyS0…rvice[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.serv…ine ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Started [0;1;39mcontainerd.service…0m - containerd container runtime.
+
+Debian GNU/Linux 12 kexp-minikube ttyS0
+
+kexp-minikube login: root (automatic login)
+
+Linux kexp-minikube 6.1.158 #1 SMP PREEMPT_DYNAMIC Sun Jul 19 17:13:33 UTC 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Sat Jul 18 23:16:17 UTC 2026 on ttyS0
+[?2004hroot@kexp-minikube:~# [   19.000692] br-10cdb3707e07: port 1(veth8905261) entered blocking state
+[   19.002052] br-10cdb3707e07: port 1(veth8905261) entered disabled state
+[   19.006471] device veth8905261 entered promiscuous mode
+[   19.009827] br-10cdb3707e07: port 1(veth8905261) entered blocking state
+[   19.010979] br-10cdb3707e07: port 1(veth8905261) entered forwarding state
+[   19.016388] br-10cdb3707e07: port 1(veth8905261) entered disabled state
+[   20.125081] eth0: renamed from veth8c296e2
+[   20.308170] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[   20.313794] IPv6: ADDRCONF(NETDEV_CHANGE): veth8905261: link becomes ready
+[   20.315708] br-10cdb3707e07: port 1(veth8905261) entered blocking state
+[   20.317269] br-10cdb3707e07: port 1(veth8905261) entered forwarding state
+[   20.323683] IPv6: ADDRCONF(NETDEV_CHANGE): br-10cdb3707e07: link becomes ready
+[   20.458236] kexp-minikube-guest-run[983]: # CONFIG_MODULES is not set
+[   21.402623] systemd-journald[93]: Received client request to flush runtime journal.
+[   21.331177] kexp-minikube-guest-run[983]: {"commit":"c93a4cb9311efc66b90d33ea03f75f2c4120e9b0","minikubeVersion":"v1.38.1"}
+[   21.588425] kexp-minikube-guest-run[983]: * minikube v1.38.1 on Debian 12.15
+[   21.589590] kexp-minikube-guest-run[983]:   - KUBECONFIG=/root/.kube/config
+[   21.592501] kexp-minikube-guest-run[983]:   - MINIKUBE_HOME=/root/.minikube
+[   21.596229] kexp-minikube-guest-run[983]: ! minikube skips various validations when --force is supplied; this may lead to unexpected behavior
+[   22.004157] kexp-minikube-guest-run[983]: * Using the docker driver based on user configuration
+[   22.010011] kexp-minikube-guest-run[983]: * The "docker" driver should not be used with root privileges. If you wish to continue as root, use --force.
+[   22.010622] kexp-minikube-guest-run[983]: * If you are running minikube within a VM, consider using --driver=none:
+[   22.010682] kexp-minikube-guest-run[983]: *   https://minikube.sigs.k8s.io/docs/reference/drivers/none/
+[   22.053482] kexp-minikube-guest-run[983]: ! Starting v1.39.0, minikube will default to "containerd" container runtime. See #21973 for more info.
+[   22.058609] kexp-minikube-guest-run[983]: * Using Docker driver with root privileges
+[   22.068318] kexp-minikube-guest-run[983]: * Starting "minikube" primary control-plane node in "minikube" cluster
+[   22.079488] kexp-minikube-guest-run[983]: * Pulling base image v0.0.50 ...
+[   22.116692] kexp-minikube-guest-run[983]: * Downloading Kubernetes v1.35.1 preload ...
+[   31.999982] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[   86.338883] docker0: port 1(veth71c3f8b) entered blocking state
+[   86.340520] docker0: port 1(veth71c3f8b) entered disabled state
+[   86.344020] device veth71c3f8b entered promiscuous mode
+[   86.934227] eth0: renamed from veth7ea92ce
+[   86.955188] IPv6: ADDRCONF(NETDEV_CHANGE): veth71c3f8b: link becomes ready
+[   86.956458] docker0: port 1(veth71c3f8b) entered blocking state
+[   86.956949] docker0: port 1(veth71c3f8b) entered forwarding state
+[   86.959559] IPv6: ADDRCONF(NETDEV_CHANGE): docker0: link becomes ready
+[   87.181407] veth7ea92ce: renamed from eth0
+[   87.196421] docker0: port 1(veth71c3f8b) entered disabled state
+[   87.240945] docker0: port 1(veth71c3f8b) entered disabled state
+[   87.245415] device veth71c3f8b left promiscuous mode
+[   87.245907] docker0: port 1(veth71c3f8b) entered disabled state
+[   87.520504] docker0: port 1(veth65a1139) entered blocking state
+[   87.522048] docker0: port 1(veth65a1139) entered disabled state
+[   87.522627] device veth65a1139 entered promiscuous mode
+[   87.533252] docker0: port 1(veth65a1139) entered blocking state
+[   87.533842] docker0: port 1(veth65a1139) entered forwarding state
+[   87.542146] docker0: port 1(veth65a1139) entered disabled state
+[   87.941892] eth0: renamed from vethdfe70ba
+[   87.956766] IPv6: ADDRCONF(NETDEV_CHANGE): veth65a1139: link becomes ready
+[   87.959427] docker0: port 1(veth65a1139) entered blocking state
+[   87.962403] docker0: port 1(veth65a1139) entered forwarding state
+[   97.022701] vethdfe70ba: renamed from eth0
+[   97.040720] docker0: port 1(veth65a1139) entered disabled state
+[   97.080284] docker0: port 1(veth65a1139) entered disabled state
+[   97.086148] device veth65a1139 left promiscuous mode
+[   97.086626] docker0: port 1(veth65a1139) entered disabled state
+[   99.205548] br-93045bc0be7e: port 1(veth707b498) entered blocking state
+[   99.206243] br-93045bc0be7e: port 1(veth707b498) entered disabled state
+[   99.206970] device veth707b498 entered promiscuous mode
+[  100.156494] eth0: renamed from vethe999a5a
+[  100.173750] IPv6: ADDRCONF(NETDEV_CHANGE): veth707b498: link becomes ready
+[  100.174440] br-93045bc0be7e: port 1(veth707b498) entered blocking state
+[  100.175521] br-93045bc0be7e: port 1(veth707b498) entered forwarding state
+[  100.177079] IPv6: ADDRCONF(NETDEV_CHANGE): br-93045bc0be7e: link becomes ready
+[  101.078912] systemd-journald[103]: Received client request to flush runtime journal.
+[  115.611810] hrtimer: interrupt took 8029958 ns
+[  115.748910] kexp-minikube-guest-run[983]:     > gcr.io/k8s-minikube/kicbase...:  1.60 KiB / 519.58 MiB [>_] 0.00% ? p/s ?    > gcr.io/k8s-minikube/kicbase...:  1.60 KiB / 519.58 MiB [>_] 0.00% ? p/s ?    > gcr.io/k8s-minikube/kicbase...:  1.79 MiB / 519.58 MiB [>_] 0.35% ? p/s ?    > gcr.io/k8s-minikube/kicbase...:  8.02 MiB / 519.58 MiB  1.54% 13.39 MiB p    > gcr.io/k8s-minikube/kicbase...:  12.79 MiB / 519.58 MiB  2.46% 13.39 MiB     > gcr.io/k8s-minikube/kicbase...:  19.86 MiB / 519.58 MiB  3.82% 13.39 MiB     > gcr.io/k8s-minikube/kicbase...:  26.11 MiB / 519.58 MiB  5.03% 14.47 MiB     > gcr.io/k8s-minikube/kicbase...:  32.28 MiB / 519.58 MiB  6.21% 14.47 MiB     > gcr.io/k8s-minikube/kicbase...:  38.83 MiB / 519.58 MiB  7.47% 14.47 MiB     > gcr.io/k8s-minikube/kicbase...:  46.42 MiB / 519.58 MiB  8.93% 15.71 MiB     > gcr.io/k8s-minikube/kicbase...:  53.10 MiB / 519.58 MiB  10.22% 15.71 MiB    > gcr.io/k8s-minikube/kicbase...:  61.15 MiB / 519.58 MiB  11.77% 15.71 MiB    > gcr.io/k8s-minikube/kicbase...:  70.95 MiB / 519.58 MiB  13.66% 17.35 MiB    > gcr.io/k8s-minikube/kicbase...:  78.84 MiB / 519.58 MiB  15.17% 17.35 MiB    > gcr.io/k8s-minikube/kicbase...:  86.74 MiB / 519.58 MiB  16.69% 17.35 MiB    > gcr.io/k8s-minikube/kicbase...:  95.10 MiB / 519.58 MiB  18.30% 18.82 MiB    > gcr.io/k8s-minikube/kicbase...:  106.09 MiB / 519.58 MiB  20.42% 18.82 Mi    > gcr.io/k8s-minikube/kicbase...:  115.49 MiB / 519.58 MiB  22.23% 18.82 Mi    > gcr.io/k8s-minikube/kicbase...:  124.49 MiB / 519.58 MiB  23.96% 20.75 Mi    > gcr.io/k8s-minikube/kicbase...:  133.14 MiB / 519.58 MiB  25.62% 20.75 Mi    > gcr.io/k8s-minikube/kicbase...:  141.51 MiB / 519.58 MiB  27.24% 20.75 Mi    > gcr.io/k8s-minikube/kicbase...:  149.79 MiB / 519.58 MiB  28.83% 22.14 Mi    > gcr.io/k8s-minikube/kicbase...:  159.35 MiB / 519.58 MiB  30.67% 22.14 Mi    > gcr.io/k8s-minikube/kicbase...:  167.70 MiB / 519.58 MiB  32.28% 22.14 Mi    > gcr.io/k8s-minikube/kicbase...:  173.35 MiB / 519.58 MiB  33.36% 23.25 Mi    > gcr.io/k8s-minikube/kicbase...:  182.11 MiB / 519.58 MiB  35.05% 23.25 Mi    > gcr.io/k8s-minikube/kicbase...:  186.94 MiB / 519.58 MiB  35.98% 23.25 Mi    > gcr.io/k8s-minikube/kicbase...:  192.10 MiB / 519.58 MiB  36.97% 23.77 Mi    > gcr.io/k8s-minikube/kicbase...:  197.12 MiB / 519.58 MiB  37.94% 23.77 Mi    > gcr.io/k8s-minikube/kicbase...:  202.27 MiB / 519.58 MiB  38.93% 23.77 Mi    > gcr.io/k8s-minikube/kicbase...:  206.78 MiB / 519.58 MiB  39.80% 23.81 Mi    > gcr.io/k8s-minikube/kicbase...:  215.66 MiB / 519.58 MiB  41.51% 23.81 Mi    > gcr.io/k8s-minikube/kicbase...:  222.08 MiB / 519.58 MiB  42.74% 23.81 Mi    > gcr.io/k8s-minikube/kicbase...:  231.66 MiB / 519.58 MiB  44.59% 24.95 Mi    > gcr.io/k8s-minikube/kicbase...:  240.03 MiB / 519.58 MiB  46.20% 24.95 Mi    > gcr.io/k8s-minikube/kicbase...:  249.22 MiB / 519.58 MiB  47.96% 24.95 Mi    > gcr.io/k8s-minikube/kicbase...:  257.83 MiB / 519.58 MiB  49.62% 26.16 Mi    > gcr.io/k8s-minikube/kicbase...:  267.43 MiB / 519.58 MiB  51.47% 26.16 Mi    > gcr.io/k8s-minikube/kicbase...:  276.76 MiB / 519.58 MiB  53.27% 26.16 Mi    > gcr.io/k8s-minikube/kicbase...:  284.34 MiB / 519.58 MiB  54.72% 27.32 Mi    > gcr.io/k8s-minikube/kicbase...:  293.39 MiB / 519.58 MiB  56.47% 27.32 Mi    > gcr.io/k8s-minikube/kicbase...:  304.63 MiB / 519.58 MiB  58.63% 27.32 Mi    > gcr.io/k8s-minikube/kicbase...:  319.05 MiB / 519.58 MiB  61.40% 29.28 Mi    > gcr.io/k8s-minikube/kicbase...:  332.93 MiB / 519.58 MiB  64.08% 29.28 Mi    > gcr.io/k8s-minikube/kicbase...:  346.70 MiB / 519.58 MiB  66.73% 29.28 Mi    > gcr.io/k8s-minikube/kicbase...:  359.72 MiB / 519.58 MiB  69.23% 31.74 Mi    > gcr.io/k8s-minikube/kicbase...:  369.65 MiB / 519.58 MiB  71.14% 31.74 Mi    > gcr.io/k8s-minikube/kicbase...:  386.34 MiB / 519.58 MiB  74.36% 31.74 Mi    > gcr.io/k8s-minikube/kicbase...:  398.02 MiB / 519.58 MiB  76.60% 33.84 Mi    > gcr.io/k8s-minikube/kicbase...:  414.13 MiB / 519.58 MiB  79.70% 33.84 Mi    > gcr.io/k8s-minikube/kicbase...:  427.73 MiB / 519.58 MiB  82.32% 33.84 Mi    > gcr.io/k8s-minikube/kicbase...:  440.86 MiB / 519.58 MiB  84.85% 36.26 Mi    > gcr.io/k8s-minikube/kicbase...:  452.42 MiB / 519.58 MiB  87.07% 36.26 Mi    > gcr.io/k8s-minikube/kicbase...:  462.36 MiB / 519.58 MiB  88.99% 36.26 Mi    > gcr.io/k8s-minikube/kicbase...:  474.02 MiB / 519.58 MiB  91.23% 37.43 Mi    > gcr.io/k8s-minikube/kicbase...:  486.24 MiB / 519.58 MiB  93.58% 37.43 Mi    > gcr.io/k8s-minikube/kicbase...:  493.95 MiB / 519.58 MiB  95.07% 37.43 Mi    > gcr.io/k8s-minikube/kicbase...:  507.51 MiB / 519.58 MiB  97.68% 38.64 Mi    > gcr.io/k8s-minikube/kicbase...:  519.40 MiB / 519.58 MiB  99.97% 44.92 Mi  - kube-proxy.mode=iptables
+[  135.434372] kexp-minikube-guest-run[983]: * Configuring Calico (Container Networking Interface) ...
+[  140.938986] kexp-minikube-guest-run[983]: * Verifying Kubernetes components...
+[  141.168931] kexp-minikube-guest-run[983]:   - Using image gcr.io/k8s-minikube/storage-provisioner:v5
+[  143.909917] kexp-minikube-guest-run[983]: * Enabled addons: storage-provisioner, default-storageclass
+[  182.139222] kexp-minikube-guest-run[983]: * Starting "minikube-m02" worker node in "minikube" cluster
+[  182.160550] kexp-minikube-guest-run[983]: * Pulling base image v0.0.50 ...
+[  182.923777] docker0: port 1(vetha65f432) entered blocking state
+[  182.925210] docker0: port 1(vetha65f432) entered disabled state
+[  182.925666] device vetha65f432 entered promiscuous mode
+[  183.288948] eth0: renamed from vethd33c12f
+[  183.312145] IPv6: ADDRCONF(NETDEV_CHANGE): vetha65f432: link becomes ready
+[  183.312590] docker0: port 1(vetha65f432) entered blocking state
+[  183.312916] docker0: port 1(vetha65f432) entered forwarding state
+[  183.428732] vethd33c12f: renamed from eth0
+[  183.465191] docker0: port 1(vetha65f432) entered disabled state
+[  183.470212] docker0: port 1(vetha65f432) entered disabled state
+[  183.475495] device vetha65f432 left promiscuous mode
+[  183.475847] docker0: port 1(vetha65f432) entered disabled state
+[  183.602855] docker0: port 1(veth426c9a8) entered blocking state
+[  183.603243] docker0: port 1(veth426c9a8) entered disabled state
+[  183.603759] device veth426c9a8 entered promiscuous mode
+[  183.604417] docker0: port 1(veth426c9a8) entered blocking state
+[  183.604850] docker0: port 1(veth426c9a8) entered forwarding state
+[  183.930709] eth0: renamed from veth236ea8a
+[  183.952247] docker0: port 1(veth426c9a8) entered disabled state
+[  183.952821] IPv6: ADDRCONF(NETDEV_CHANGE): veth426c9a8: link becomes ready
+[  183.953337] docker0: port 1(veth426c9a8) entered blocking state
+[  183.953661] docker0: port 1(veth426c9a8) entered forwarding state
+[  188.169466] veth236ea8a: renamed from eth0
+[  188.180218] docker0: port 1(veth426c9a8) entered disabled state
+[  188.202131] docker0: port 1(veth426c9a8) entered disabled state
+[  188.206424] device veth426c9a8 left promiscuous mode
+[  188.206738] docker0: port 1(veth426c9a8) entered disabled state
+[  189.350501] br-93045bc0be7e: port 2(veth8279026) entered blocking state
+[  189.352902] br-93045bc0be7e: port 2(veth8279026) entered disabled state
+[  189.354301] device veth8279026 entered promiscuous mode
+[  189.362362] br-93045bc0be7e: port 2(veth8279026) entered blocking state
+[  189.363570] br-93045bc0be7e: port 2(veth8279026) entered forwarding state
+[  189.958157] eth0: renamed from veth21be7c3
+[  189.972754] IPv6: ADDRCONF(NETDEV_CHANGE): veth8279026: link becomes ready
+[  190.579253] systemd-journald[103]: Received client request to flush runtime journal.
+[  195.103666] kexp-minikube-guest-run[983]: * Found network options:
+[  195.107465] kexp-minikube-guest-run[983]:   - NO_PROXY=192.168.49.2
+[  199.558223] kexp-minikube-guest-run[983]:   - env NO_PROXY=192.168.49.2
+[  202.720550] kexp-minikube-guest-run[983]: * Verifying Kubernetes components...
+[  227.964739] kexp-minikube-guest-run[983]: ! /usr/local/bin/kubectl is version 1.33.2, which may have incompatibilities with Kubernetes 1.35.1.
+[  227.967077] kexp-minikube-guest-run[983]:   - Want kubectl v1.35.1? Try 'minikube kubectl -- get pods -A'
+[  227.969572] kexp-minikube-guest-run[983]: * Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
+[  228.515572] kexp-minikube-guest-run[983]: node/minikube condition met
+[  228.621915] kexp-minikube-guest-run[983]: node/minikube-m02 condition met
+[  229.192306] kexp-minikube-guest-run[983]: pod/calico-kube-controllers-565c89d6df-kjh52 condition met
+[  266.861920] kexp-minikube-guest-run[983]: pod/calico-node-82hrj condition met
+[  266.960774] kexp-minikube-guest-run[983]: pod/calico-node-szr25 condition met
+[  267.064971] kexp-minikube-guest-run[983]: pod/coredns-7d764666f9-qkqtw condition met
+[  267.178730] kexp-minikube-guest-run[983]: pod/etcd-minikube condition met
+[  267.287503] kexp-minikube-guest-run[983]: pod/kube-apiserver-minikube condition met
+[  267.392973] kexp-minikube-guest-run[983]: pod/kube-controller-manager-minikube condition met
+[  267.494897] kexp-minikube-guest-run[983]: pod/kube-proxy-n26sz condition met
+[  267.614160] kexp-minikube-guest-run[983]: pod/kube-proxy-xt2qk condition met
+[  267.720158] kexp-minikube-guest-run[983]: pod/kube-scheduler-minikube condition met
+[  267.829512] kexp-minikube-guest-run[983]: pod/storage-provisioner condition met
+[  268.059123] kexp-minikube-guest-run[983]: WARNING: version difference between client (1.33) and server (1.35) exceeds the supported minor version skew of +/-1
+[  269.581777] kexp-minikube-guest-run[983]: node/minikube condition met
+[  269.683460] kexp-minikube-guest-run[983]: node/minikube-m02 condition met
+[  272.551375] kexp-minikube-guest-run[983]: namespace/kernel-exp created
+[  272.697981] kexp-minikube-guest-run[983]: pod/backend-0 created
+[  272.837797] kexp-minikube-guest-run[983]: pod/backend-1 created
+[  273.009142] kexp-minikube-guest-run[983]: pod/backend-2 created
+[  273.069903] kexp-minikube-guest-run[983]: pod/client-selected created
+[  273.129872] kexp-minikube-guest-run[983]: pod/client-unselected created
+[  273.295377] kexp-minikube-guest-run[983]: service/backend-clusterip created
+[  273.549061] kexp-minikube-guest-run[983]: service/backend-nodeport created
+[  273.662586] kexp-minikube-guest-run[983]: service/backend-loadbalancer created
+[  275.528436] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[  276.667215] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[  283.977251] kexp-minikube-guest-run[983]: pod/backend-0 condition met
+[  284.067082] kexp-minikube-guest-run[983]: pod/backend-1 condition met
+[  285.028981] kexp-minikube-guest-run[983]: pod/backend-2 condition met
+[  285.131225] kexp-minikube-guest-run[983]: pod/client-selected condition met
+[  285.237683] kexp-minikube-guest-run[983]: pod/client-unselected condition met
+[  306.314044] kexp-minikube-guest-run[983]: E0719 17:38:25.444024   18241 websocket.go:297] Unknown stream id 1, discarding message
+[  312.765857] kexp-minikube-guest-run[983]: networkpolicy.networking.k8s.io/baseline-ingress created
+[  314.394672] kexp-minikube-guest-run[983]: networkpolicy.networking.k8s.io "baseline-ingress" deleted
+[  314.905518] kexp-minikube-guest-run[983]: PASS common core validation
+[  316.108762] kexp-minikube-guest-run[983]: namespace/kernel-exp-allowed created
+[  316.125456] kexp-minikube-guest-run[983]: namespace/kernel-exp-denied created
+[  316.182717] kexp-minikube-guest-run[983]: pod/client-matching created
+[  316.225642] kexp-minikube-guest-run[983]: pod/client-wrong-label created
+[  316.294177] kexp-minikube-guest-run[983]: pod/client-wrong-namespace created
+[  317.371076] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[  317.950187] kexp-minikube-guest-run[983]: pod/client-matching condition met
+[  320.060312] kexp-minikube-guest-run[983]: pod/client-wrong-label condition met
+[  320.264681] kexp-minikube-guest-run[983]: pod/client-wrong-namespace condition met
+[  320.822715] kexp-minikube-guest-run[983]: networkpolicy.networking.k8s.io/extended-named-port created
+[  320.989046] Can't find ip_set type hash:ip,port
+[  321.019360] Can't find ip_set type hash:ip,port
+[  321.034159] Can't find ip_set type hash:ip,port
+[  321.076291] Can't find ip_set type hash:ip,port
+[  321.095289] Can't find ip_set type hash:ip,port
+[  321.120100] Can't find ip_set type hash:ip,port
+[  321.174130] Can't find ip_set type hash:ip,port
+[  321.255117] Can't find ip_set type hash:ip,port
+[  321.400707] Can't find ip_set type hash:ip,port
+[  321.671412] Can't find ip_set type hash:ip,port
+[  323.362177] Can't find ip_set type hash:ip,port
+[  323.381986] Can't find ip_set type hash:ip,port
+[  323.401039] Can't find ip_set type hash:ip,port
+[  323.416869] Can't find ip_set type hash:ip,port
+[  323.439576] Can't find ip_set type hash:ip,port
+[  323.469959] Can't find ip_set type hash:ip,port
+[  323.515267] Can't find ip_set type hash:ip,port
+[  323.596845] Can't find ip_set type hash:ip,port
+[  323.738031] Can't find ip_set type hash:ip,port
+[  324.014508] Can't find ip_set type hash:ip,port
+[  325.765642] Can't find ip_set type hash:ip,port
+[  325.806989] Can't find ip_set type hash:ip,port
+[  325.834929] Can't find ip_set type hash:ip,port
+[  325.920694] Can't find ip_set type hash:ip,port
+[  325.976272] Can't find ip_set type hash:ip,port
+[  326.017673] Can't find ip_set type hash:ip,port
+[  326.070888] Can't find ip_set type hash:ip,port
+[  326.150487] Can't find ip_set type hash:ip,port
+[  326.326252] Can't find ip_set type hash:ip,port
+[  326.603118] Can't find ip_set type hash:ip,port
+[  328.374630] Can't find ip_set type hash:ip,port
+[  328.407153] Can't find ip_set type hash:ip,port
+[  328.431578] Can't find ip_set type hash:ip,port
+[  328.454817] Can't find ip_set type hash:ip,port
+[  328.501034] Can't find ip_set type hash:ip,port
+[  328.541016] Can't find ip_set type hash:ip,port
+[  328.601546] Can't find ip_set type hash:ip,port
+[  328.695141] Can't find ip_set type hash:ip,port
+[  328.840384] Can't find ip_set type hash:ip,port
+[  329.113302] Can't find ip_set type hash:ip,port
+[  330.884406] Can't find ip_set type hash:ip,port
+[  330.911680] Can't find ip_set type hash:ip,port
+[  330.944364] Can't find ip_set type hash:ip,port
+[  330.980782] Can't find ip_set type hash:ip,port
+[  331.026960] Can't find ip_set type hash:ip,port
+[  331.061449] Can't find ip_set type hash:ip,port
+[  331.126358] Can't find ip_set type hash:ip,port
+[  331.212028] Can't find ip_set type hash:ip,port
+[  331.373669] Can't find ip_set type hash:ip,port
+[  331.642745] Can't find ip_set type hash:ip,port
+[  333.513640] Can't find ip_set type hash:ip,port
+[  333.549894] Can't find ip_set type hash:ip,port
+[  333.581080] Can't find ip_set type hash:ip,port
+[  333.611232] Can't find ip_set type hash:ip,port
+[  333.685170] Can't find ip_set type hash:ip,port
+[  333.729649] Can't find ip_set type hash:ip,port
+[  333.799713] Can't find ip_set type hash:ip,port
+[  333.894517] Can't find ip_set type hash:ip,port
+[  334.044628] Can't find ip_set type hash:ip,port
+[  334.336252] Can't find ip_set type hash:ip,port
+[  336.206656] Can't find ip_set type hash:ip,port
+[  336.246730] Can't find ip_set type hash:ip,port
+[  336.285680] Can't find ip_set type hash:ip,port
+[  336.342382] Can't find ip_set type hash:ip,port
+[  336.377198] Can't find ip_set type hash:ip,port
+[  336.414818] Can't find ip_set type hash:ip,port
+[  336.477953] Can't find ip_set type hash:ip,port
+[  336.565919] Can't find ip_set type hash:ip,port
+[  336.730517] Can't find ip_set type hash:ip,port
+[  337.001204] Can't find ip_set type hash:ip,port
+[  339.183032] Can't find ip_set type hash:ip,port
+[  339.214793] Can't find ip_set type hash:ip,port
+[  339.273201] Can't find ip_set type hash:ip,port
+[  339.330382] Can't find ip_set type hash:ip,port
+[  339.407465] Can't find ip_set type hash:ip,port
+[  339.479825] Can't find ip_set type hash:ip,port
+[  339.633319] Can't find ip_set type hash:ip,port
+[  339.771663] Can't find ip_set type hash:ip,port
+[  339.987392] Can't find ip_set type hash:ip,port
+[  340.311161] Can't find ip_set type hash:ip,port
+[  343.420644] Can't find ip_set type hash:ip,port
+[  343.462591] Can't find ip_set type hash:ip,port
+[  343.547586] Can't find ip_set type hash:ip,port
+[  343.626190] Can't find ip_set type hash:ip,port
+[  343.726155] Can't find ip_set type hash:ip,port
+[  343.835108] Can't find ip_set type hash:ip,port
+[  343.942170] Can't find ip_set type hash:ip,port
+[  344.092738] Can't find ip_set type hash:ip,port
+[  344.301806] Can't find ip_set type hash:ip,port
+[  344.633013] Can't find ip_set type hash:ip,port
+[  347.889284] Can't find ip_set type hash:ip,port
+[  347.971122] Can't find ip_set type hash:ip,port
+[  348.026954] Can't find ip_set type hash:ip,port
+[  348.078501] Can't find ip_set type hash:ip,port
+[  348.127726] Can't find ip_set type hash:ip,port
+[  348.184509] Can't find ip_set type hash:ip,port
+[  348.245764] Can't find ip_set type hash:ip,port
+[  348.352964] Can't find ip_set type hash:ip,port
+[  348.560157] Can't find ip_set type hash:ip,port
+[  348.879958] Can't find ip_set type hash:ip,port
+[  351.975624] Can't find ip_set type hash:ip,port
+[  352.025744] Can't find ip_set type hash:ip,port
+[  352.075743] Can't find ip_set type hash:ip,port
+[  352.136091] Can't find ip_set type hash:ip,port
+[  352.233120] Can't find ip_set type hash:ip,port
+[  352.288100] Can't find ip_set type hash:ip,port
+[  352.350439] Can't find ip_set type hash:ip,port
+[  352.447326] Can't find ip_set type hash:ip,port
+[  352.601713] Can't find ip_set type hash:ip,port
+[  352.926527] Can't find ip_set type hash:ip,port
+[  356.362460] Can't find ip_set type hash:ip,port
+[  356.447350] Can't find ip_set type hash:ip,port
+[  356.481561] Can't find ip_set type hash:ip,port
+[  356.516502] Can't find ip_set type hash:ip,port
+[  356.557727] Can't find ip_set type hash:ip,port
+[  356.612012] Can't find ip_set type hash:ip,port
+[  356.690758] Can't find ip_set type hash:ip,port
+[  356.803642] Can't find ip_set type hash:ip,port
+[  356.986039] Can't find ip_set type hash:ip,port
+[  357.296348] Can't find ip_set type hash:ip,port
+[  360.554605] Can't find ip_set type hash:ip,port
+[  360.593374] Can't find ip_set type hash:ip,port
+[  360.634273] Can't find ip_set type hash:ip,port
+[  360.684500] Can't find ip_set type hash:ip,port
+[  360.768594] Can't find ip_set type hash:ip,port
+[  360.830282] Can't find ip_set type hash:ip,port
+[  360.908113] Can't find ip_set type hash:ip,port
+[  361.001495] Can't find ip_set type hash:ip,port
+[  361.166660] Can't find ip_set type hash:ip,port
+[  361.460861] Can't find ip_set type hash:ip,port
+[  364.634793] Can't find ip_set type hash:ip,port
+[  364.687071] Can't find ip_set type hash:ip,port
+[  364.752760] Can't find ip_set type hash:ip,port
+[  364.894985] Can't find ip_set type hash:ip,port
+[  364.979989] Can't find ip_set type hash:ip,port
+[  365.087167] Can't find ip_set type hash:ip,port
+[  365.166147] Can't find ip_set type hash:ip,port
+[  365.291747] Can't find ip_set type hash:ip,port
+[  365.469406] Can't find ip_set type hash:ip,port
+[  365.812045] Can't find ip_set type hash:ip,port
+[  369.415717] Can't find ip_set type hash:ip,port
+[  369.458438] Can't find ip_set type hash:ip,port
+[  369.534392] Can't find ip_set type hash:ip,port
+[  369.603100] Can't find ip_set type hash:ip,port
+[  369.658678] Can't find ip_set type hash:ip,port
+[  369.707441] Can't find ip_set type hash:ip,port
+[  369.813515] Can't find ip_set type hash:ip,port
+[  369.944374] Can't find ip_set type hash:ip,port
+[  370.108251] Can't find ip_set type hash:ip,port
+[  370.451493] Can't find ip_set type hash:ip,port
+[  373.707353] Can't find ip_set type hash:ip,port
+[  373.768849] Can't find ip_set type hash:ip,port
+[  373.823686] Can't find ip_set type hash:ip,port
+[  373.871554] Can't find ip_set type hash:ip,port
+[  373.934253] Can't find ip_set type hash:ip,port
+[  374.014381] Can't find ip_set type hash:ip,port
+[  374.085764] Can't find ip_set type hash:ip,port
+[  374.217217] Can't find ip_set type hash:ip,port
+[  374.395398] Can't find ip_set type hash:ip,port
+[  374.702256] Can't find ip_set type hash:ip,port
+[  378.362010] Can't find ip_set type hash:ip,port
+[  378.429970] Can't find ip_set type hash:ip,port
+[  378.484814] Can't find ip_set type hash:ip,port
+[  378.531713] Can't find ip_set type hash:ip,port
+[  378.573399] Can't find ip_set type hash:ip,port
+[  378.629050] Can't find ip_set type hash:ip,port
+[  378.745216] Can't find ip_set type hash:ip,port
+[  378.848134] Can't find ip_set type hash:ip,port
+[  379.063227] Can't find ip_set type hash:ip,port
+[  379.381115] Can't find ip_set type hash:ip,port
+[  382.577936] Can't find ip_set type hash:ip,port
+[  382.644497] Can't find ip_set type hash:ip,port
+[  382.761529] Can't find ip_set type hash:ip,port
+[  382.906570] Can't find ip_set type hash:ip,port
+[  382.961909] Can't find ip_set type hash:ip,port
+[  383.014517] Can't find ip_set type hash:ip,port
+[  383.144408] Can't find ip_set type hash:ip,port
+[  383.258780] Can't find ip_set type hash:ip,port
+[  383.453920] Can't find ip_set type hash:ip,port
+[  383.750711] Can't find ip_set type hash:ip,port
+[  387.153678] Can't find ip_set type hash:ip,port
+[  387.207178] Can't find ip_set type hash:ip,port
+[  387.314975] Can't find ip_set type hash:ip,port
+[  387.395664] Can't find ip_set type hash:ip,port
+[  387.467443] Can't find ip_set type hash:ip,port
+[  387.551039] Can't find ip_set type hash:ip,port
+[  387.683100] Can't find ip_set type hash:ip,port
+[  387.797272] Can't find ip_set type hash:ip,port
+[  387.996202] Can't find ip_set type hash:ip,port
+[  388.318086] Can't find ip_set type hash:ip,port
+[  391.118347] Can't find ip_set type hash:ip,port
+[  391.193807] Can't find ip_set type hash:ip,port
+[  391.274142] Can't find ip_set type hash:ip,port
+[  391.361780] Can't find ip_set type hash:ip,port
+[  391.433359] Can't find ip_set type hash:ip,port
+[  391.528420] Can't find ip_set type hash:ip,port
+[  391.660779] Can't find ip_set type hash:ip,port
+[  391.778805] Can't find ip_set type hash:ip,port
+[  391.964874] Can't find ip_set type hash:ip,port
+[  392.271044] Can't find ip_set type hash:ip,port
+[  395.640944] Can't find ip_set type hash:ip,port
+[  395.699933] Can't find ip_set type hash:ip,port
+[  395.746929] Can't find ip_set type hash:ip,port
+[  395.812676] Can't find ip_set type hash:ip,port
+[  395.891968] Can't find ip_set type hash:ip,port
+[  396.026011] Can't find ip_set type hash:ip,port
+[  396.127623] Can't find ip_set type hash:ip,port
+[  396.306327] Can't find ip_set type hash:ip,port
+[  396.522564] Can't find ip_set type hash:ip,port
+[  396.841465] Can't find ip_set type hash:ip,port
+[  399.868627] Can't find ip_set type hash:ip,port
+[  399.915199] Can't find ip_set type hash:ip,port
+[  399.944863] Can't find ip_set type hash:ip,port
+[  399.979525] Can't find ip_set type hash:ip,port
+[  400.018530] Can't find ip_set type hash:ip,port
+[  400.078119] Can't find ip_set type hash:ip,port
+[  400.205163] Can't find ip_set type hash:ip,port
+[  400.314425] Can't find ip_set type hash:ip,port
+[  400.486819] Can't find ip_set type hash:ip,port
+[  400.785823] Can't find ip_set type hash:ip,port
+[  403.795705] Can't find ip_set type hash:ip,port
+[  403.856899] Can't find ip_set type hash:ip,port
+[  403.917805] Can't find ip_set type hash:ip,port
+[  403.975963] Can't find ip_set type hash:ip,port
+[  404.034508] Can't find ip_set type hash:ip,port
+[  404.083984] Can't find ip_set type hash:ip,port
+[  404.178523] Can't find ip_set type hash:ip,port
+[  404.300697] Can't find ip_set type hash:ip,port
+[  404.479571] Can't find ip_set type hash:ip,port
+[  404.799313] Can't find ip_set type hash:ip,port
+[  407.945431] Can't find ip_set type hash:ip,port
+[  408.035896] Can't find ip_set type hash:ip,port
+[  408.108268] Can't find ip_set type hash:ip,port
+[  408.203546] Can't find ip_set type hash:ip,port
+[  408.282706] Can't find ip_set type hash:ip,port
+[  408.378341] Can't find ip_set type hash:ip,port
+[  408.548566] Can't find ip_set type hash:ip,port
+[  408.660741] Can't find ip_set type hash:ip,port
+[  408.850009] Can't find ip_set type hash:ip,port
+[  409.210122] Can't find ip_set type hash:ip,port
+[  412.076348] Can't find ip_set type hash:ip,port
+[  412.107521] Can't find ip_set type hash:ip,port
+[  412.160887] Can't find ip_set type hash:ip,port
+[  412.247856] Can't find ip_set type hash:ip,port
+[  412.325027] Can't find ip_set type hash:ip,port
+[  412.412331] Can't find ip_set type hash:ip,port
+[  412.514517] Can't find ip_set type hash:ip,port
+[  412.648518] Can't find ip_set type hash:ip,port
+[  412.815617] Can't find ip_set type hash:ip,port
+[  413.130284] Can't find ip_set type hash:ip,port
+[  416.444149] Can't find ip_set type hash:ip,port
+[  416.492784] Can't find ip_set type hash:ip,port
+[  416.547046] Can't find ip_set type hash:ip,port
+[  416.612942] Can't find ip_set type hash:ip,port
+[  416.683844] Can't find ip_set type hash:ip,port
+[  416.784778] Can't find ip_set type hash:ip,port
+[  416.849700] Can't find ip_set type hash:ip,port
+[  416.965840] Can't find ip_set type hash:ip,port
+[  417.144027] Can't find ip_set type hash:ip,port
+[  417.457025] Can't find ip_set type hash:ip,port
+[  420.829629] Can't find ip_set type hash:ip,port
+[  420.900124] Can't find ip_set type hash:ip,port
+[  420.936356] Can't find ip_set type hash:ip,port
+[  420.968958] Can't find ip_set type hash:ip,port
+[  421.018686] Can't find ip_set type hash:ip,port
+[  421.077230] Can't find ip_set type hash:ip,port
+[  421.139940] Can't find ip_set type hash:ip,port
+[  421.242588] Can't find ip_set type hash:ip,port
+[  421.154566] kexp-minikube-guest-run[983]: pod/overlay-server created
+[  421.440797] Can't find ip_set type hash:ip,port
+[  421.761635] Can't find ip_set type hash:ip,port
+[  421.777076] kexp-minikube-guest-run[983]: pod/overlay-client created
+[  422.372114] kexp-minikube-guest-run[983]: pod/overlay-denied created
+[  422.822185] kexp-minikube-guest-run[983]: pod/overlay-server labeled
+[  423.429846] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[  425.156799] Can't find ip_set type hash:ip,port
+[  425.205395] Can't find ip_set type hash:ip,port
+[  425.288066] Can't find ip_set type hash:ip,port
+[  425.358134] Can't find ip_set type hash:ip,port
+[  425.411199] Can't find ip_set type hash:ip,port
+[  425.503394] Can't find ip_set type hash:ip,port
+[  425.611543] Can't find ip_set type hash:ip,port
+[  425.726122] Can't find ip_set type hash:ip,port
+[  425.956433] Can't find ip_set type hash:ip,port
+[  426.279151] Can't find ip_set type hash:ip,port
+[  427.904135] kexp-minikube-guest-run[983]: pod/overlay-server condition met
+[  428.093565] Can't find ip_set type hash:ip,port
+[  428.113494] Can't find ip_set type hash:ip,port
+[  428.150594] Can't find ip_set type hash:ip,port
+[  428.016487] kexp-minikube-guest-run[983]: pod/overlay-client condition met
+[  428.177521] Can't find ip_set type hash:ip,port
+[  428.196255] Can't find ip_set type hash:ip,port
+[  428.229525] Can't find ip_set type hash:ip,port
+[  428.128312] kexp-minikube-guest-run[983]: pod/overlay-denied condition met
+[  428.281846] Can't find ip_set type hash:ip,port
+[  428.368406] Can't find ip_set type hash:ip,port
+[  428.277739] kexp-minikube-guest-run[983]: overlay-server   1/1     Running   0          7s    10.244.120.68    minikube       <none>           <none>
+[  428.277984] kexp-minikube-guest-run[983]: overlay-client   1/1     Running   0          7s    10.244.205.200   minikube-m02   <none>           <none>
+[  428.278036] kexp-minikube-guest-run[983]: overlay-denied   1/1     Running   0          6s    10.244.205.201   minikube-m02   <none>           <none>
+[  428.523754] Can't find ip_set type hash:ip,port
+[  428.629577] kexp-minikube-guest-run[983]: service/overlay-service exposed
+[  428.844282] Can't find ip_set type hash:ip,port
+[  429.100630] kexp-minikube-guest-run[983]: tcpdump: data link type LINUX_SLL2
+[  429.101729] kexp-minikube-guest-run[983]: tcpdump: listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144 bytes
+[  430.350549] Can't find ip_set type hash:ip,port
+[  430.368475] Can't find ip_set type hash:ip,port
+[  430.384749] Can't find ip_set type hash:ip,port
+[  430.422111] Can't find ip_set type hash:ip,port
+[  430.455326] Can't find ip_set type hash:ip,port
+[  430.495016] Can't find ip_set type hash:ip,port
+[  430.559225] Can't find ip_set type hash:ip,port
+[  430.648384] Can't find ip_set type hash:ip,port
+[  430.791136] Can't find ip_set type hash:ip,port
+[  431.075753] Can't find ip_set type hash:ip,port
+[  432.572325] Can't find ip_set type hash:ip,port
+[  432.585363] Can't find ip_set type hash:ip,port
+[  432.607278] Can't find ip_set type hash:ip,port
+[  432.628232] Can't find ip_set type hash:ip,port
+[  432.652627] Can't find ip_set type hash:ip,port
+[  432.687103] Can't find ip_set type hash:ip,port
+[  432.733927] Can't find ip_set type hash:ip,port
+[  432.811938] Can't find ip_set type hash:ip,port
+[  432.965778] Can't find ip_set type hash:ip,port
+[  433.244983] Can't find ip_set type hash:ip,port
+[  434.739348] Can't find ip_set type hash:ip,port
+[  434.758507] Can't find ip_set type hash:ip,port
+[  434.771804] Can't find ip_set type hash:ip,port
+[  434.789735] Can't find ip_set type hash:ip,port
+[  434.813392] Can't find ip_set type hash:ip,port
+[  434.845803] Can't find ip_set type hash:ip,port
+[  434.894012] Can't find ip_set type hash:ip,port
+[  434.970887] Can't find ip_set type hash:ip,port
+[  435.124948] Can't find ip_set type hash:ip,port
+[  435.398038] Can't find ip_set type hash:ip,port
+[  436.981061] Can't find ip_set type hash:ip,port
+[  437.007183] Can't find ip_set type hash:ip,port
+[  437.029360] Can't find ip_set type hash:ip,port
+[  437.053518] Can't find ip_set type hash:ip,port
+[  437.077556] Can't find ip_set type hash:ip,port
+[  437.116397] Can't find ip_set type hash:ip,port
+[  437.160786] Can't find ip_set type hash:ip,port
+[  437.236966] Can't find ip_set type hash:ip,port
+[  437.376804] Can't find ip_set type hash:ip,port
+[  437.645453] Can't find ip_set type hash:ip,port
+[  439.259930] Can't find ip_set type hash:ip,port
+[  439.296815] Can't find ip_set type hash:ip,port
+[  439.327938] Can't find ip_set type hash:ip,port
+[  439.349130] Can't find ip_set type hash:ip,port
+[  439.390566] Can't find ip_set type hash:ip,port
+[  439.423821] Can't find ip_set type hash:ip,port
+[  439.511505] Can't find ip_set type hash:ip,port
+[  439.594177] Can't find ip_set type hash:ip,port
+[  439.742221] Can't find ip_set type hash:ip,port
+[  440.020994] Can't find ip_set type hash:ip,port
+[  441.594514] Can't find ip_set type hash:ip,port
+[  441.619355] Can't find ip_set type hash:ip,port
+[  441.640733] Can't find ip_set type hash:ip,port
+[  441.669567] Can't find ip_set type hash:ip,port
+[  441.704065] Can't find ip_set type hash:ip,port
+[  441.737668] Can't find ip_set type hash:ip,port
+[  441.785575] Can't find ip_set type hash:ip,port
+[  441.872029] Can't find ip_set type hash:ip,port
+[  442.030670] Can't find ip_set type hash:ip,port
+[  442.303197] Can't find ip_set type hash:ip,port
+[  444.050655] Can't find ip_set type hash:ip,port
+[  444.067837] Can't find ip_set type hash:ip,port
+[  444.084464] Can't find ip_set type hash:ip,port
+[  444.101589] Can't find ip_set type hash:ip,port
+[  444.137216] Can't find ip_set type hash:ip,port
+[  444.207330] Can't find ip_set type hash:ip,port
+[  444.263694] Can't find ip_set type hash:ip,port
+[  444.350250] Can't find ip_set type hash:ip,port
+[  444.493183] Can't find ip_set type hash:ip,port
+[  444.763464] Can't find ip_set type hash:ip,port
+[  446.310088] Can't find ip_set type hash:ip,port
+[  446.324905] Can't find ip_set type hash:ip,port
+[  446.347950] Can't find ip_set type hash:ip,port
+[  446.366476] Can't find ip_set type hash:ip,port
+[  446.390390] Can't find ip_set type hash:ip,port
+[  446.424193] Can't find ip_set type hash:ip,port
+[  446.476363] Can't find ip_set type hash:ip,port
+[  446.560260] Can't find ip_set type hash:ip,port
+[  446.713246] Can't find ip_set type hash:ip,port
+[  446.986939] Can't find ip_set type hash:ip,port
+[  448.695685] Can't find ip_set type hash:ip,port
+[  448.715342] Can't find ip_set type hash:ip,port
+[  448.734267] Can't find ip_set type hash:ip,port
+[  448.759532] Can't find ip_set type hash:ip,port
+[  448.782149] Can't find ip_set type hash:ip,port
+[  448.815651] Can't find ip_set type hash:ip,port
+[  448.869648] Can't find ip_set type hash:ip,port
+[  448.947718] Can't find ip_set type hash:ip,port
+[  449.093516] Can't find ip_set type hash:ip,port
+[  449.384925] Can't find ip_set type hash:ip,port
+[  451.098230] Can't find ip_set type hash:ip,port
+[  451.116717] Can't find ip_set type hash:ip,port
+[  451.132124] Can't find ip_set type hash:ip,port
+[  451.149966] Can't find ip_set type hash:ip,port
+[  451.170635] Can't find ip_set type hash:ip,port
+[  451.202105] Can't find ip_set type hash:ip,port
+[  451.251464] Can't find ip_set type hash:ip,port
+[  451.335943] Can't find ip_set type hash:ip,port
+[  451.480883] Can't find ip_set type hash:ip,port
+[  451.753572] Can't find ip_set type hash:ip,port
+[  453.438401] Can't find ip_set type hash:ip,port
+[  453.455511] Can't find ip_set type hash:ip,port
+[  453.475337] Can't find ip_set type hash:ip,port
+[  453.495041] Can't find ip_set type hash:ip,port
+[  453.515643] Can't find ip_set type hash:ip,port
+[  453.552645] Can't find ip_set type hash:ip,port
+[  453.614803] Can't find ip_set type hash:ip,port
+[  453.711675] Can't find ip_set type hash:ip,port
+[  453.872884] Can't find ip_set type hash:ip,port
+[  454.146148] Can't find ip_set type hash:ip,port
+[  455.811130] Can't find ip_set type hash:ip,port
+[  455.833326] Can't find ip_set type hash:ip,port
+[  455.925305] Can't find ip_set type hash:ip,port
+[  455.952516] Can't find ip_set type hash:ip,port
+[  455.989179] Can't find ip_set type hash:ip,port
+[  456.035604] Can't find ip_set type hash:ip,port
+[  456.101847] Can't find ip_set type hash:ip,port
+[  456.196441] Can't find ip_set type hash:ip,port
+[  456.348839] Can't find ip_set type hash:ip,port
+[  456.622349] Can't find ip_set type hash:ip,port
+[  458.291299] Can't find ip_set type hash:ip,port
+[  458.315002] Can't find ip_set type hash:ip,port
+[  458.334567] Can't find ip_set type hash:ip,port
+[  458.358767] Can't find ip_set type hash:ip,port
+[  458.384434] Can't find ip_set type hash:ip,port
+[  458.417595] Can't find ip_set type hash:ip,port
+[  458.467583] Can't find ip_set type hash:ip,port
+[  458.549619] Can't find ip_set type hash:ip,port
+[  458.696912] Can't find ip_set type hash:ip,port
+[  458.969279] Can't find ip_set type hash:ip,port
+[  461.075524] Can't find ip_set type hash:ip,port
+[  461.152611] Can't find ip_set type hash:ip,port
+[  461.205240] Can't find ip_set type hash:ip,port
+[  461.251478] Can't find ip_set type hash:ip,port
+[  461.336837] Can't find ip_set type hash:ip,port
+[  461.423601] Can't find ip_set type hash:ip,port
+[  461.504870] Can't find ip_set type hash:ip,port
+[  461.619673] Can't find ip_set type hash:ip,port
+[  461.789051] Can't find ip_set type hash:ip,port
+[  462.077708] Can't find ip_set type hash:ip,port
+[  465.201304] Can't find ip_set type hash:ip,port
+[  465.234555] Can't find ip_set type hash:ip,port
+[  465.283404] Can't find ip_set type hash:ip,port
+[  465.319313] Can't find ip_set type hash:ip,port
+[  465.364541] Can't find ip_set type hash:ip,port
+[  465.417892] Can't find ip_set type hash:ip,port
+[  465.514926] Can't find ip_set type hash:ip,port
+[  465.621388] Can't find ip_set type hash:ip,port
+[  465.808675] Can't find ip_set type hash:ip,port
+[  466.113759] Can't find ip_set type hash:ip,port
+[  469.145538] Can't find ip_set type hash:ip,port
+[  469.189174] Can't find ip_set type hash:ip,port
+[  469.264932] Can't find ip_set type hash:ip,port
+[  469.357537] Can't find ip_set type hash:ip,port
+[  469.428677] Can't find ip_set type hash:ip,port
+[  469.549723] Can't find ip_set type hash:ip,port
+[  469.657179] Can't find ip_set type hash:ip,port
+[  469.793226] Can't find ip_set type hash:ip,port
+[  469.961019] Can't find ip_set type hash:ip,port
+[  470.257108] Can't find ip_set type hash:ip,port
+[  473.317648] Can't find ip_set type hash:ip,port
+[  473.391541] Can't find ip_set type hash:ip,port
+[  473.466953] Can't find ip_set type hash:ip,port
+[  473.534143] Can't find ip_set type hash:ip,port
+[  473.610067] Can't find ip_set type hash:ip,port
+[  473.683090] Can't find ip_set type hash:ip,port
+[  473.760993] Can't find ip_set type hash:ip,port
+[  473.905475] Can't find ip_set type hash:ip,port
+[  474.100738] Can't find ip_set type hash:ip,port
+[  474.385094] Can't find ip_set type hash:ip,port
+[  477.550581] Can't find ip_set type hash:ip,port
+[  477.587144] Can't find ip_set type hash:ip,port
+[  477.666741] Can't find ip_set type hash:ip,port
+[  477.738659] Can't find ip_set type hash:ip,port
+[  477.794678] Can't find ip_set type hash:ip,port
+[  477.845718] Can't find ip_set type hash:ip,port
+[  477.909216] Can't find ip_set type hash:ip,port
+[  478.015411] Can't find ip_set type hash:ip,port
+[  478.189724] Can't find ip_set type hash:ip,port
+[  478.483167] Can't find ip_set type hash:ip,port
+[  481.115045] Can't find ip_set type hash:ip,port
+[  481.228683] Can't find ip_set type hash:ip,port
+[  481.288160] Can't find ip_set type hash:ip,port
+[  481.345226] Can't find ip_set type hash:ip,port
+[  481.403189] Can't find ip_set type hash:ip,port
+[  481.493529] Can't find ip_set type hash:ip,port
+[  481.569296] Can't find ip_set type hash:ip,port
+[  481.692010] Can't find ip_set type hash:ip,port
+[  481.875948] Can't find ip_set type hash:ip,port
+[  482.196314] Can't find ip_set type hash:ip,port
+[  485.352356] Can't find ip_set type hash:ip,port
+[  485.408341] Can't find ip_set type hash:ip,port
+[  485.477311] Can't find ip_set type hash:ip,port
+[  485.553645] Can't find ip_set type hash:ip,port
+[  485.617005] Can't find ip_set type hash:ip,port
+[  485.676694] Can't find ip_set type hash:ip,port
+[  485.826314] Can't find ip_set type hash:ip,port
+[  485.937808] Can't find ip_set type hash:ip,port
+[  486.146302] Can't find ip_set type hash:ip,port
+[  486.434625] Can't find ip_set type hash:ip,port
+[  489.544124] Can't find ip_set type hash:ip,port
+[  489.579147] Can't find ip_set type hash:ip,port
+[  489.671048] Can't find ip_set type hash:ip,port
+[  489.730206] Can't find ip_set type hash:ip,port
+[  489.775169] Can't find ip_set type hash:ip,port
+[  489.866457] Can't find ip_set type hash:ip,port
+[  489.962632] Can't find ip_set type hash:ip,port
+[  490.059368] Can't find ip_set type hash:ip,port
+[  490.245604] Can't find ip_set type hash:ip,port
+[  490.556915] Can't find ip_set type hash:ip,port
+[  493.205834] Can't find ip_set type hash:ip,port
+[  493.274586] Can't find ip_set type hash:ip,port
+[  493.336179] Can't find ip_set type hash:ip,port
+[  493.386337] Can't find ip_set type hash:ip,port
+[  493.468107] Can't find ip_set type hash:ip,port
+[  493.530685] Can't find ip_set type hash:ip,port
+[  493.602917] Can't find ip_set type hash:ip,port
+[  493.709381] Can't find ip_set type hash:ip,port
+[  493.887350] Can't find ip_set type hash:ip,port
+[  494.204574] Can't find ip_set type hash:ip,port
+[  496.994299] Can't find ip_set type hash:ip,port
+[  497.063619] Can't find ip_set type hash:ip,port
+[  497.136769] Can't find ip_set type hash:ip,port
+[  497.186266] Can't find ip_set type hash:ip,port
+[  497.221517] Can't find ip_set type hash:ip,port
+[  497.265234] Can't find ip_set type hash:ip,port
+[  497.335455] Can't find ip_set type hash:ip,port
+[  497.428945] Can't find ip_set type hash:ip,port
+[  497.586469] Can't find ip_set type hash:ip,port
+[  497.878513] Can't find ip_set type hash:ip,port
+[  500.598564] Can't find ip_set type hash:ip,port
+[  500.647692] Can't find ip_set type hash:ip,port
+[  500.713182] Can't find ip_set type hash:ip,port
+[  500.771303] Can't find ip_set type hash:ip,port
+[  500.822259] Can't find ip_set type hash:ip,port
+[  500.875554] Can't find ip_set type hash:ip,port
+[  500.942129] Can't find ip_set type hash:ip,port
+[  501.061370] Can't find ip_set type hash:ip,port
+[  501.235708] Can't find ip_set type hash:ip,port
+[  501.526339] Can't find ip_set type hash:ip,port
+[  504.754536] Can't find ip_set type hash:ip,port
+[  504.786478] Can't find ip_set type hash:ip,port
+[  504.816231] Can't find ip_set type hash:ip,port
+[  504.860759] Can't find ip_set type hash:ip,port
+[  504.905553] Can't find ip_set type hash:ip,port
+[  504.952345] Can't find ip_set type hash:ip,port
+[  505.022409] Can't find ip_set type hash:ip,port
+[  505.118269] Can't find ip_set type hash:ip,port
+[  505.319502] Can't find ip_set type hash:ip,port
+[  505.614940] Can't find ip_set type hash:ip,port
+[  508.403724] Can't find ip_set type hash:ip,port
+[  508.452163] Can't find ip_set type hash:ip,port
+[  508.501232] Can't find ip_set type hash:ip,port
+[  508.563468] Can't find ip_set type hash:ip,port
+[  508.626675] Can't find ip_set type hash:ip,port
+[  508.680284] Can't find ip_set type hash:ip,port
+[  508.773971] Can't find ip_set type hash:ip,port
+[  508.911651] Can't find ip_set type hash:ip,port
+[  509.080493] Can't find ip_set type hash:ip,port
+[  509.376231] Can't find ip_set type hash:ip,port
+[  512.154330] Can't find ip_set type hash:ip,port
+[  512.210893] Can't find ip_set type hash:ip,port
+[  512.278656] Can't find ip_set type hash:ip,port
+[  512.324448] Can't find ip_set type hash:ip,port
+[  512.396125] Can't find ip_set type hash:ip,port
+[  512.494871] Can't find ip_set type hash:ip,port
+[  512.569741] Can't find ip_set type hash:ip,port
+[  512.707450] Can't find ip_set type hash:ip,port
+[  512.896057] Can't find ip_set type hash:ip,port
+[  513.201309] Can't find ip_set type hash:ip,port
+[  516.544540] Can't find ip_set type hash:ip,port
+[  516.620431] Can't find ip_set type hash:ip,port
+[  516.661677] Can't find ip_set type hash:ip,port
+[  516.710002] Can't find ip_set type hash:ip,port
+[  516.795358] Can't find ip_set type hash:ip,port
+[  516.844234] Can't find ip_set type hash:ip,port
+[  516.962276] Can't find ip_set type hash:ip,port
+[  517.074005] Can't find ip_set type hash:ip,port
+[  517.273668] Can't find ip_set type hash:ip,port
+[  517.579088] Can't find ip_set type hash:ip,port
+[  520.667549] Can't find ip_set type hash:ip,port
+[  520.711152] Can't find ip_set type hash:ip,port
+[  520.763363] Can't find ip_set type hash:ip,port
+[  520.851257] Can't find ip_set type hash:ip,port
+[  520.920812] Can't find ip_set type hash:ip,port
+[  520.993787] Can't find ip_set type hash:ip,port
+[  521.091981] Can't find ip_set type hash:ip,port
+[  521.210454] Can't find ip_set type hash:ip,port
+[  521.408279] Can't find ip_set type hash:ip,port
+[  521.710876] Can't find ip_set type hash:ip,port
+[  524.457841] Can't find ip_set type hash:ip,port
+[  524.508147] Can't find ip_set type hash:ip,port
+[  524.552566] Can't find ip_set type hash:ip,port
+[  524.621882] Can't find ip_set type hash:ip,port
+[  524.689177] Can't find ip_set type hash:ip,port
+[  524.757566] Can't find ip_set type hash:ip,port
+[  524.825942] Can't find ip_set type hash:ip,port
+[  524.931081] Can't find ip_set type hash:ip,port
+[  525.096392] Can't find ip_set type hash:ip,port
+[  525.383445] Can't find ip_set type hash:ip,port
+[  528.151486] Can't find ip_set type hash:ip,port
+[  528.216178] Can't find ip_set type hash:ip,port
+[  528.282169] Can't find ip_set type hash:ip,port
+[  528.328603] Can't find ip_set type hash:ip,port
+[  528.434331] Can't find ip_set type hash:ip,port
+[  528.534195] Can't find ip_set type hash:ip,port
+[  528.670019] Can't find ip_set type hash:ip,port
+[  528.817544] Can't find ip_set type hash:ip,port
+[  528.992914] Can't find ip_set type hash:ip,port
+[  529.355644] Can't find ip_set type hash:ip,port
+[  531.598655] Can't find ip_set type hash:ip,port
+[  531.617496] Can't find ip_set type hash:ip,port
+[  531.638388] Can't find ip_set type hash:ip,port
+[  531.662772] Can't find ip_set type hash:ip,port
+[  531.693470] Can't find ip_set type hash:ip,port
+[  531.728592] Can't find ip_set type hash:ip,port
+[  531.777485] Can't find ip_set type hash:ip,port
+[  531.858093] Can't find ip_set type hash:ip,port
+[  532.005136] Can't find ip_set type hash:ip,port
+[  532.272767] Can't find ip_set type hash:ip,port
+[  533.361186] Can't find ip_set type hash:ip,port
+[  533.371414] Can't find ip_set type hash:ip,port
+[  533.384503] Can't find ip_set type hash:ip,port
+[  533.399615] Can't find ip_set type hash:ip,port
+[  533.417388] Can't find ip_set type hash:ip,port
+[  533.444515] Can't find ip_set type hash:ip,port
+[  533.486262] Can't find ip_set type hash:ip,port
+[  533.559907] Can't find ip_set type hash:ip,port
+[  533.697705] Can't find ip_set type hash:ip,port
+[  533.962483] Can't find ip_set type hash:ip,port
+[  535.057510] Can't find ip_set type hash:ip,port
+[  535.068177] Can't find ip_set type hash:ip,port
+[  535.080495] Can't find ip_set type hash:ip,port
+[  535.093721] Can't find ip_set type hash:ip,port
+[  535.111463] Can't find ip_set type hash:ip,port
+[  535.136966] Can't find ip_set type hash:ip,port
+[  535.177955] Can't find ip_set type hash:ip,port
+[  535.250827] Can't find ip_set type hash:ip,port
+[  535.386791] Can't find ip_set type hash:ip,port
+[  535.651614] Can't find ip_set type hash:ip,port
+[  536.764416] Can't find ip_set type hash:ip,port
+[  536.776459] Can't find ip_set type hash:ip,port
+[  536.789543] Can't find ip_set type hash:ip,port
+[  536.803655] Can't find ip_set type hash:ip,port
+[  536.820728] Can't find ip_set type hash:ip,port
+[  536.845744] Can't find ip_set type hash:ip,port
+[  536.888381] Can't find ip_set type hash:ip,port
+[  536.961252] Can't find ip_set type hash:ip,port
+[  537.098377] Can't find ip_set type hash:ip,port
+[  537.362561] Can't find ip_set type hash:ip,port
+[  538.395314] Can't find ip_set type hash:ip,port
+[  538.405616] Can't find ip_set type hash:ip,port
+[  538.416254] Can't find ip_set type hash:ip,port
+[  538.429285] Can't find ip_set type hash:ip,port
+[  538.447112] Can't find ip_set type hash:ip,port
+[  538.471691] Can't find ip_set type hash:ip,port
+[  538.513259] Can't find ip_set type hash:ip,port
+[  538.586259] Can't find ip_set type hash:ip,port
+[  538.723014] Can't find ip_set type hash:ip,port
+[  538.987364] Can't find ip_set type hash:ip,port
+[  540.074706] Can't find ip_set type hash:ip,port
+[  540.083592] Can't find ip_set type hash:ip,port
+[  540.094377] Can't find ip_set type hash:ip,port
+[  540.107403] Can't find ip_set type hash:ip,port
+[  540.125702] Can't find ip_set type hash:ip,port
+[  540.151845] Can't find ip_set type hash:ip,port
+[  540.193229] Can't find ip_set type hash:ip,port
+[  540.266468] Can't find ip_set type hash:ip,port
+[  540.403313] Can't find ip_set type hash:ip,port
+[  540.668033] Can't find ip_set type hash:ip,port
+[  542.197640] Can't find ip_set type hash:ip,port
+[  542.259219] Can't find ip_set type hash:ip,port
+[  542.321825] Can't find ip_set type hash:ip,port
+[  542.382337] Can't find ip_set type hash:ip,port
+[  542.443553] Can't find ip_set type hash:ip,port
+[  542.501708] Can't find ip_set type hash:ip,port
+[  542.611943] Can't find ip_set type hash:ip,port
+[  542.733173] Can't find ip_set type hash:ip,port
+[  542.892715] Can't find ip_set type hash:ip,port
+[  543.199102] Can't find ip_set type hash:ip,port
+[  545.362488] Can't find ip_set type hash:ip,port
+[  545.374726] Can't find ip_set type hash:ip,port
+[  545.389571] Can't find ip_set type hash:ip,port
+[  545.405455] Can't find ip_set type hash:ip,port
+[  545.424373] Can't find ip_set type hash:ip,port
+[  545.452480] Can't find ip_set type hash:ip,port
+[  545.496689] Can't find ip_set type hash:ip,port
+[  545.571405] Can't find ip_set type hash:ip,port
+[  545.708741] Can't find ip_set type hash:ip,port
+[  545.974058] Can't find ip_set type hash:ip,port
+[  547.056428] Can't find ip_set type hash:ip,port
+[  547.066289] Can't find ip_set type hash:ip,port
+[  547.077374] Can't find ip_set type hash:ip,port
+[  547.091403] Can't find ip_set type hash:ip,port
+[  547.111731] Can't find ip_set type hash:ip,port
+[  547.137742] Can't find ip_set type hash:ip,port
+[  547.179022] Can't find ip_set type hash:ip,port
+[  547.252399] Can't find ip_set type hash:ip,port
+[  547.390505] Can't find ip_set type hash:ip,port
+[  547.658055] Can't find ip_set type hash:ip,port
+[  548.738812] Can't find ip_set type hash:ip,port
+[  548.746339] Can't find ip_set type hash:ip,port
+[  548.757252] Can't find ip_set type hash:ip,port
+[  548.770035] Can't find ip_set type hash:ip,port
+[  548.785677] Can't find ip_set type hash:ip,port
+[  548.810816] Can't find ip_set type hash:ip,port
+[  548.851170] Can't find ip_set type hash:ip,port
+[  548.922109] Can't find ip_set type hash:ip,port
+[  549.057626] Can't find ip_set type hash:ip,port
+[  549.058953] kexp-minikube-guest-run[983]: 0 packets captured
+[  549.059181] kexp-minikube-guest-run[983]: 0 packets received by filter
+[  549.059205] kexp-minikube-guest-run[983]: 0 packets dropped by kernel
+[  549.321068] Can't find ip_set type hash:ip,port
+[  550.289540] Can't find ip_set type hash:ip,port
+[  550.297055] Can't find ip_set type hash:ip,port
+[  550.305536] Can't find ip_set type hash:ip,port
+[  550.316443] Can't find ip_set type hash:ip,port
+[  550.330549] Can't find ip_set type hash:ip,port
+[  550.353292] Can't find ip_set type hash:ip,port
+[  550.392591] Can't find ip_set type hash:ip,port
+[  550.463809] Can't find ip_set type hash:ip,port
+[  550.599634] Can't find ip_set type hash:ip,port
+[  550.862455] Can't find ip_set type hash:ip,port
+[  551.824528] Can't find ip_set type hash:ip,port
+[  551.832166] Can't find ip_set type hash:ip,port
+[  551.840688] Can't find ip_set type hash:ip,port
+[  551.851071] Can't find ip_set type hash:ip,port
+[  551.866198] Can't find ip_set type hash:ip,port
+[  551.888947] Can't find ip_set type hash:ip,port
+[  551.927520] Can't find ip_set type hash:ip,port
+[  551.998665] Can't find ip_set type hash:ip,port
+[  552.133990] Can't find ip_set type hash:ip,port
+[  552.396125] Can't find ip_set type hash:ip,port
+[  553.344933] Can't find ip_set type hash:ip,port
+[  553.352144] Can't find ip_set type hash:ip,port
+[  553.360258] Can't find ip_set type hash:ip,port
+[  553.370426] Can't find ip_set type hash:ip,port
+[  553.384764] Can't find ip_set type hash:ip,port
+[  553.407325] Can't find ip_set type hash:ip,port
+[  553.446026] Can't find ip_set type hash:ip,port
+[  553.517759] Can't find ip_set type hash:ip,port
+[  553.653010] Can't find ip_set type hash:ip,port
+[  553.915561] Can't find ip_set type hash:ip,port
+[  554.856032] Can't find ip_set type hash:ip,port
+[  554.864077] Can't find ip_set type hash:ip,port
+[  554.872988] Can't find ip_set type hash:ip,port
+[  554.883731] Can't find ip_set type hash:ip,port
+[  554.898685] Can't find ip_set type hash:ip,port
+[  554.921383] Can't find ip_set type hash:ip,port
+[  554.960176] Can't find ip_set type hash:ip,port
+[  555.030646] Can't find ip_set type hash:ip,port
+[  555.164738] Can't find ip_set type hash:ip,port
+[  555.427368] Can't find ip_set type hash:ip,port
+[  556.373225] Can't find ip_set type hash:ip,port
+[  556.380825] Can't find ip_set type hash:ip,port
+[  556.389731] Can't find ip_set type hash:ip,port
+[  556.400909] Can't find ip_set type hash:ip,port
+[  556.415330] Can't find ip_set type hash:ip,port
+[  556.438653] Can't find ip_set type hash:ip,port
+[  556.477300] Can't find ip_set type hash:ip,port
+[  556.547819] Can't find ip_set type hash:ip,port
+[  556.682811] Can't find ip_set type hash:ip,port
+[  556.945264] Can't find ip_set type hash:ip,port
+[  557.912733] Can't find ip_set type hash:ip,port
+[  557.920390] Can't find ip_set type hash:ip,port
+[  557.929094] Can't find ip_set type hash:ip,port
+[  557.939979] Can't find ip_set type hash:ip,port
+[  557.955592] Can't find ip_set type hash:ip,port
+[  557.978384] Can't find ip_set type hash:ip,port
+[  558.017317] Can't find ip_set type hash:ip,port
+[  558.087336] Can't find ip_set type hash:ip,port
+[  558.221504] Can't find ip_set type hash:ip,port
+[  558.483877] Can't find ip_set type hash:ip,port
+[  559.568251] Can't find ip_set type hash:ip,port
+[  559.576233] Can't find ip_set type hash:ip,port
+[  559.586069] Can't find ip_set type hash:ip,port
+[  559.597832] Can't find ip_set type hash:ip,port
+[  559.614617] Can't find ip_set type hash:ip,port
+[  559.639349] Can't find ip_set type hash:ip,port
+[  559.679134] Can't find ip_set type hash:ip,port
+[  559.752612] Can't find ip_set type hash:ip,port
+[  559.888565] Can't find ip_set type hash:ip,port
+[  560.151264] Can't find ip_set type hash:ip,port
+[  561.096763] Can't find ip_set type hash:ip,port
+[  561.103752] Can't find ip_set type hash:ip,port
+[  561.111741] Can't find ip_set type hash:ip,port
+[  561.121720] Can't find ip_set type hash:ip,port
+[  561.135957] Can't find ip_set type hash:ip,port
+[  561.158909] Can't find ip_set type hash:ip,port
+[  561.197564] Can't find ip_set type hash:ip,port
+[  561.268365] Can't find ip_set type hash:ip,port
+[  561.402913] Can't find ip_set type hash:ip,port
+[  561.665658] Can't find ip_set type hash:ip,port
+[  562.482299] kexp-minikube-guest-run[983]: curl: (28) Failed to connect to 10.244.120.68 port 8080 after 131197 ms: Could not connect to server
+[  562.485387] kexp-minikube-guest-run[983]: command terminated with exit code 28
+[  562.642048] Can't find ip_set type hash:ip,port
+[  562.651484] Can't find ip_set type hash:ip,port
+[  562.661066] Can't find ip_set type hash:ip,port
+[  562.672175] Can't find ip_set type hash:ip,port
+[  562.687320] Can't find ip_set type hash:ip,port
+[  562.710071] Can't find ip_set type hash:ip,port
+[  562.749097] Can't find ip_set type hash:ip,port
+[  562.820446] Can't find ip_set type hash:ip,port
+[  562.956832] Can't find ip_set type hash:ip,port
+[  563.221098] Can't find ip_set type hash:ip,port
+[  564.273230] Can't find ip_set type hash:ip,port
+[  564.284705] Can't find ip_set type hash:ip,port
+[  564.300006] Can't find ip_set type hash:ip,port
+[  564.311950] Can't find ip_set type hash:ip,port
+[  564.329179] Can't find ip_set type hash:ip,port
+[  564.355135] Can't find ip_set type hash:ip,port
+[  564.394730] Can't find ip_set type hash:ip,port
+[  564.466775] Can't find ip_set type hash:ip,port
+[  564.602802] Can't find ip_set type hash:ip,port
+[  564.867536] Can't find ip_set type hash:ip,port
+[  565.990487] Can't find ip_set type hash:ip,port
+[  565.998482] Can't find ip_set type hash:ip,port
+[  566.009857] Can't find ip_set type hash:ip,port
+[  566.021210] Can't find ip_set type hash:ip,port
+[  566.035964] Can't find ip_set type hash:ip,port
+[  566.060275] Can't find ip_set type hash:ip,port
+[  566.101106] Can't find ip_set type hash:ip,port
+[  566.171789] Can't find ip_set type hash:ip,port
+
+Broadcast message from root@kexp-minikube (Sun 2026-07-19 17:42:45 UTC):
+
+The system will reboot now!
+
+[[0;32m  OK  [0m] Stopped [0;1;39mkexp-minikube.serv…Minikube/Calico kernel experiment.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-modpr…lice[0m - Slice /system/modprobe.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnss-lookup.…m - Host and Network Name Lookups.
+[[0;32m  OK  [0m] Stopped target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Stopped [0;1;39mapt-daily-upgrade.… apt upgrade and clean activities.
+[[0;32m  OK  [0m] Stopped [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Stopped [0;1;39mdpkg-db-backup.tim… Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Stopped [0;1;39me2scrub_all.timer…etadata Check for All Filesystems.
+[[0;32m  OK  [0m] Stopped [0;1;39mfstrim.timer[0m - Discard unused blocks once a week.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-c… Cleanup of Temporary Directories.
+[  566.306632] Can't find ip_set type hash:ip,port
+         Stopping [0;1;39msystemd-random-se…ice[0m - Load/Save Random Seed...
+[[0;32m  OK  [0m] Stopped target [0;1;39mgetty.target[0m - Login Prompts.
+         Stopping [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Stopping [0;1;39mdocker.service[0…er Application Container Engine...
+         Stopping [0;1;39mgetty@tty1.service[0m - Getty on tty1...
+         Stopping [0;1;39mserial-getty@ttyS…ice[0m - Serial Getty on ttyS0...
+         Stopping [0;1;39msystemd-logind.se…ice[0m - User Login Management...
+[[0;32m  OK  [0m] Stopped [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Stopped [0;1;39mserial-getty@ttyS0…rvice[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-random-see…rvice[0m - Load/Save Random Seed.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-seria…[0m - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Stopped [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+         Stopping [0;1;39msystemd-user-sess…vice[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-user-sessi…ervice[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;1;31m*[0m[0;31m*    [0m] Job docker.service/stop running (2s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job docker.service/stop running (2s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job docker.service/stop running (3s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job docker.service/stop running (3s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job docker.service/stop running (4s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job docker.service/stop running (4s / 1min 30s)
+M[K[     [0;31m*[0m] Job docker.service/stop running (5s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job docker.service/stop running (5s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job docker.service/stop running (6s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job docker.service/stop running (6s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job docker.service/stop running (7s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job docker.service/stop running (7s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job docker.service/stop running (8s / 1min 30s)
+M[K[[0m[0;31m*     [0m] Job docker.service/stop running (8s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job docker.service/stop running (9s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job docker.service/stop running (9s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job docker.service/stop running (10s / 1min 30s)
+[  576.727378] br-10cdb3707e07: port 1(veth8905261) entered disabled state
+[  576.731913] veth8c296e2: renamed from eth0
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job docker.service/stop running (10s / 1min 30s)
+[  576.867182] br-10cdb3707e07: port 1(veth8905261) entered disabled state
+[  576.880370] device veth8905261 left promiscuous mode
+[  576.880663] br-10cdb3707e07: port 1(veth8905261) entered disabled state
+M[K[[0;32m  OK  [0m] Unmounted [0;1;39mrun-docker-netns… - /run/docker/netns/a1fb405d1758.
+[K[[0;32m  OK  [0m] Unmounted [0;1;39mvar-lib-docker-o…68a4afe0142cf5bb0cd0160c9a/merged.
+[  577.044565] veth21be7c3: renamed from eth0
+[  577.084380] br-93045bc0be7e: port 2(veth8279026) entered disabled state
+[  577.087399] br-93045bc0be7e: port 2(veth8279026) entered disabled state
+[  577.088881] device veth8279026 left promiscuous mode
+[  577.089149] br-93045bc0be7e: port 2(veth8279026) entered disabled state
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-docker-netns… - /run/docker/netns/824b071a451f.
+[[0;32m  OK  [0m] Unmounted [0;1;39mvar-lib-docker-o…1971effbf866585f33906d78c0/merged.
+[  577.322058] br-93045bc0be7e: port 1(veth707b498) entered disabled state
+[  577.323219] vethe999a5a: renamed from eth0
+[  577.364940] br-93045bc0be7e: port 1(veth707b498) entered disabled state
+[  577.367445] device veth707b498 left promiscuous mode
+[  577.367715] br-93045bc0be7e: port 1(veth707b498) entered disabled state
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-docker-netns… - /run/docker/netns/6dba5c6b49f1.
+[[0;32m  OK  [0m] Stopped [0;1;39mdocker.service[0m…cker Application Container Engine.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork-online.target[0m - Network is Online.
+         Stopping [0;1;39mcontainerd.servic… - containerd container runtime...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-networkd-w…Wait for Network to be Configured.
+[[0;32m  OK  [0m] Stopped [0;1;39mcontainerd.service…0m - containerd container runtime.
+[[0;32m  OK  [0m] Stopped target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Stopped target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Removed slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Stopped target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Closed [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Closed [0;1;39mdocker.socket[0m - Docker Socket for the API.
+[[0;32m  OK  [0m] Stopped target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Unset automount [0;1;39mproc-sys-f…rmats File System Automount Point.
+[[0;32m  OK  [0m] Stopped target [0;1;39mcryptsetup.…get[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-passwo…quests to Console Directory Watch.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-passwo… Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Stopped target [0;1;39mintegrityse…Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Stopped target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Stopped target [0;1;39mveritysetup… - Local Verity Protected Volumes.
+         Stopping [0;1;39msystemd-networkd.…ice[0m - Network Configuration...
+         Stopping [0;1;39msystemd-resolved.…e[0m - Network Name Resolution...
+         Stopping [0;1;39msystemd-update-ut…rd System Boot/Shutdown in UTMP...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-resolved.s…ice[0m - Network Name Resolution.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-networkd.service[0m - Network Configuration.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork-pre…get[0m - Preparation for Network.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-networkd.so… - Network Service Netlink Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-network-ge…rk units from Kernel command line.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-modules-lo…service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-update-utm…cord System Boot/Shutdown in UTMP.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-s…eate System Files and Directories.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs.target[0m - Local File Systems.
+         Unmounting [0;1;39mrun-credentials…dentials/systemd-sysctl.service...
+         Unmounting [0;1;39mrun-credentials…ntials/systemd-sysusers.service...
+         Unmounting [0;1;39mrun-credentials…/systemd-tmpfiles-setup.service...
+         Unmounting [0;1;39mrun-credentials…temd-tmpfiles-setup-dev.service...
+         Unmounting [0;1;39mvar-lib-docker-…f416c6981f880f45ec8e954c/merged...
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-credentials-…redentials/systemd-sysctl.service.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-credentials-…dentials/systemd-sysusers.service.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-credentials-…ls/systemd-tmpfiles-setup.service.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-credentials-…ystemd-tmpfiles-setup-dev.service.
+[[0;32m  OK  [0m] Unmounted [0;1;39mvar-lib-docker-o…5bf416c6981f880f45ec8e954c/merged.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs-pr…reparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mumount.target[0m - Unmount All Filesystems.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-s…reate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysusers.service[0m - Create System Users.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-remount-fs…ount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mshutdown.target[0m - System Shutdown.
+[[0;32m  OK  [0m] Reached target [0;1;39mfinal.target[0m - Late Shutdown Services.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-reboot.service[0m - System Reboot.
+[[0;32m  OK  [0m] Reached target [0;1;39mreboot.target[0m - System Reboot.
+[  577.665724] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  577.671377] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[  577.675930] systemd-journald[300]: Received SIGTERM from PID 1 (systemd-shutdow).
+[  577.694131] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[  577.696163] systemd-shutdown[1]: Unmounting file systems.
+[  577.697269] (sd-remount)[49535]: Remounting '/' read-only with options ''.
+[  577.734084] EXT4-fs (vda): re-mounted. Quota mode: none.
+[  577.760194] systemd-shutdown[1]: All filesystems unmounted.
+[  577.761374] systemd-shutdown[1]: Deactivating swaps.
+[  577.762247] systemd-shutdown[1]: All swaps deactivated.
+[  577.763115] systemd-shutdown[1]: Detaching loop devices.
+[  577.765004] systemd-shutdown[1]: All loop devices detached.
+[  577.767121] systemd-shutdown[1]: Stopping MD devices.
+[  577.768156] systemd-shutdown[1]: All MD devices stopped.
+[  577.769849] systemd-shutdown[1]: Detaching DM devices.
+[  577.770817] systemd-shutdown[1]: All DM devices detached.
+[  577.771699] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[  577.777434] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  577.779210] systemd-shutdown[1]: Rebooting.
+[  577.781944] reboot: Restarting system
+[  577.782138] reboot: machine restart
+2026-07-19T17:42:57.087437652 [anonymous-instance:fc_vcpu 0] 2 messages were suppressed due to rate limiting
+2026-07-19T17:42:57.087772324 [anonymous-instance:main] Vmm is stopping.
+2026-07-19T17:42:57.087778952 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x70:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T17:42:57.087793856 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x71:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T17:42:57.087798079 [anonymous-instance:main] Killing vCPU threads
+2026-07-19T17:42:57.878564999 [anonymous-instance:main] Firecracker exiting successfully. exit_code=0

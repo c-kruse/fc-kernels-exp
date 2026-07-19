@@ -1,0 +1,15 @@
+{
+  "ready_endpoint_count": 3,
+  "unique_backend_identities": 3,
+  "new_connection_attempts": 90,
+  "baseline_policy": {
+    "ip_family": "IPv4",
+    "direction": "ingress",
+    "peer": "podSelector",
+    "port": 8080,
+    "protocol": "TCP",
+    "selected_client": "allowed",
+    "unselected_client": "denied",
+    "after_deletion": "restored"
+  }
+}
