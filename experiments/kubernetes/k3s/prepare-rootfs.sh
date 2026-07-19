@@ -10,11 +10,14 @@ expected=65a55ec56c24eab44383086166ec620a491952b7e23941a49ddca6e8a4c4b4de
 exp=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 image_dir=$(dirname "$image"); image_base=$(basename "$image")
 metadata=$(realpath -m -- "$metadata"); mkdir -p "$(dirname "$metadata")"
+helper_image=debian:bookworm-slim@sha256:63a496b5d3b99214b39f5ed70eb71a61e590a77979c79cbee4faf991f8c0783e
+docker image inspect "$helper_image" >/dev/null 2>&1 || docker pull "$helper_image" >/dev/null
+helper_image_id=$(docker image inspect "$helper_image" --format '{{.Id}}')
 
 # The source fixture is never mounted: the caller supplies its per-run reflink.
 docker run --rm --privileged --security-opt label=disable \
   -v "$image_dir:/image" -v "$k3s:/inputs/k3s:ro" -v "$pub:/inputs/key.pub:ro" -v "$config:/inputs/profile.resolved.config:ro" \
-  -v "$exp:/inputs/experiment:ro" debian:bookworm-slim bash -Eeuo pipefail -c '
+  -v "$exp:/inputs/experiment:ro" "$helper_image" bash -Eeuo pipefail -c '
 img=/image/'"$image_base"'; m=$(mktemp -d); trap "umount $m 2>/dev/null || true; rmdir $m" EXIT
 mount -o loop "$img" "$m"
 mount --bind /dev "$m/dev"; mount -t proc proc "$m/proc"; mount -t sysfs sys "$m/sys"
@@ -53,11 +56,16 @@ chroot "$m" systemctl enable ssh systemd-networkd
 chroot "$m" dpkg-query -W -f="\${Package}\t\${Version}\n" >"/image/rootfs-preparation-packages.tsv"
 sync
 '
-python3 - "$metadata" "$image" "$k3s" <<'PY'
+python3 - "$metadata" "$image" "$k3s" "$helper_image" "$helper_image_id" <<'PY'
 import hashlib,json,sys
-h=lambda p: hashlib.sha256(open(p,'rb').read()).hexdigest()
+def h(path):
+    digest=hashlib.sha256()
+    with open(path,'rb') as stream:
+        for chunk in iter(lambda: stream.read(1024*1024), b''): digest.update(chunk)
+    return digest.hexdigest()
 json.dump({"rootfs_copy_sha256_after_prepare":h(sys.argv[2]),"k3s_sha256":h(sys.argv[3]),
  "dependency_versions_artifact":"runtime/rootfs-preparation-packages.tsv",
- "apt_source":"Debian Bookworm configured repositories"},open(sys.argv[1],'w'),indent=2,sort_keys=True)
+ "customization_image":sys.argv[4],"customization_image_id":sys.argv[5],
+ "apt_source":"Debian Bookworm configured repositories; repository snapshots are not content-addressed, so the exact installed package list is authoritative and rebuild availability is not guaranteed"},open(sys.argv[1],'w'),indent=2,sort_keys=True)
 open(sys.argv[1],'a').write('\n')
 PY

@@ -16,6 +16,7 @@ systemctl --user is-active default.target
 test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
 test "$(id -u)" -ne 0
 grep -E '^(Uid|Gid|NSpid):' /proc/self/status >"$out/runtime/rootless-process-identity.txt"
+printf 'network_namespace=guest_root\nprocess_identity=unprivileged_uid_%s\n' "$(id -u)" >"$out/runtime/guest-run-context.txt"
 stat -fc %T /sys/fs/cgroup >"$out/runtime/cgroup-filesystem.txt"
 
 /opt/kernel-exp/scripts/verify-runtime-kernel.sh \
@@ -92,11 +93,13 @@ PY
 # Single-node rootless K3s cannot establish a cross-node overlay.  Device,
 # route, FDB, and peer captures above are initialization evidence only.
 python3 - "$out/validation/profile/actual.json" "$backend" <<'PY'
-import json, subprocess, sys
+import glob, json, pathlib, subprocess, sys
 def sh(*a): return subprocess.run(a, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT).stdout.strip()
 controllers=sh("/usr/local/bin/k3s", "kubectl", "-n", "kube-system", "get", "deploy,ds", "-o", "name")
-iptables=sh("iptables-save")
-ipsets=sh("ipset", "save")
+def captures(pattern):
+    return "\n".join(pathlib.Path(p).read_text(errors="replace") for p in glob.glob(pattern))
+iptables=captures(sys.argv[1].rsplit('/validation/profile/',1)[0]+"/captures/firewall/rootless-runtime-*-iptables-save.txt")
+ipsets=captures(sys.argv[1].rsplit('/validation/profile/',1)[0]+"/captures/firewall/rootless-runtime-*-ipset-save.txt")
 version=json.loads(sh("/usr/local/bin/k3s", "kubectl", "version", "-o", "json"))
 data = {"requested_flannel_backend": sys.argv[2],
         "server_version": sh("/usr/local/bin/k3s", "--version"),
@@ -109,4 +112,6 @@ data = {"requested_flannel_backend": sys.argv[2],
         "overlay_classification": "initialization-only",
         "overlay_limitation": "single-node rootless K3s; no cross-node claim"}
 open(sys.argv[1], "w").write(json.dumps(data, indent=2, sort_keys=True)+"\n")
+if data["kube_proxy_mode"] != "iptables" or not data["network_policy_enabled"] or not data["servicelb_enabled"]:
+    raise SystemExit("required rootless-runtime kube-proxy/policy/ServiceLB evidence is absent")
 PY

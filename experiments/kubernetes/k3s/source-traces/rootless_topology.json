@@ -1,0 +1,31 @@
+{
+  "classification": "authoritative topology limitation",
+  "component": {
+    "dependency_version": "documentation at commit 65252d18357f81cefc03f91f0c74dcc2dff58598",
+    "distribution_version": "K3s v1.36 documentation",
+    "name": "K3s rootless mode",
+    "source_permalink": "https://github.com/k3s-io/docs/blob/65252d18357f81cefc03f91f0c74dcc2dff58598/docs/advanced.md#L292-L294"
+  },
+  "configuration": {
+    "experiment_consequence": "Use one rootless K3s server and classify tunnel state as initialization-only. Two independently isolated rootless servers would not form one supported cluster and cannot provide valid cross-node Service or NetworkPolicy evidence."
+  },
+  "evidence": {
+    "ablation_performed": false,
+    "failure_artifact": "not applicable",
+    "failure_without": "not applicable",
+    "passing_artifact": "PENDING_PER_PASSING_RUN",
+    "passing_kernel_sha256": "PENDING_PER_PASSING_RUN"
+  },
+  "kconfig": {
+    "collateral_when_removed": [],
+    "requested": "not applicable",
+    "resolved": "not applicable",
+    "selected_dependencies": []
+  },
+  "kernel_operation": {
+    "kernel_facility": "rootless user and network namespaces",
+    "userspace_rule_or_operation": "K3s creates one detached RootlessKit/slirp4netns namespace; official documentation excludes multi-node and multiple-process rootless clusters"
+  },
+  "profile": "both",
+  "symbol": "USERSPACE_ROOTLESS_TOPOLOGY"
+}
