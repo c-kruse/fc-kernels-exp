@@ -24,6 +24,10 @@ metadata:
   labels: {cross-node-access: allowed}
 spec:
   nodeSelector: {kubernetes.io/hostname: kexp-kind-profile-control-plane}
+  tolerations:
+  - key: node-role.kubernetes.io/control-plane
+    operator: Exists
+    effect: NoSchedule
   containers:
   - name: curl
     image: curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7
@@ -37,6 +41,10 @@ metadata:
   labels: {cross-node-access: denied}
 spec:
   nodeSelector: {kubernetes.io/hostname: kexp-kind-profile-control-plane}
+  tolerations:
+  - key: node-role.kubernetes.io/control-plane
+    operator: Exists
+    effect: NoSchedule
   containers:
   - name: curl
     image: curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7
