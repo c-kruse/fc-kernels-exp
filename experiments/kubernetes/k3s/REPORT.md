@@ -11,8 +11,11 @@ strict pass. Its compact identities are:
 | `provenance.json` | `d4317ee587e87fa022b8fbf14da1d8800ddd58c61882f8af0da37ba5e13bea72` |
 | `result.json` | `3c52fa8ddedd6ee95232e2acf94afc3c7efc2aa3bbefbbdc112dab16d986d670` |
 | `SHA256SUMS` | `5cdf9e8dd3c72052cc7a612ee488622ca8bbaa8aaa2f8fad17c89d06296f6d33` |
+| Core validator | `1c7e22a4ac7085927d18ae55eb806c6c9f455d696e5e88c0e980e31fe16ce80c` |
+| Extended validator | `4107023c66e70527186efe24eb433f404cda9b5050928d6f949f195a0e44d7e1` |
 | Core result | `2f688598e82a6dd77faf16354943a42b0a8fa2ddfb80a8bf641ca89665a596f5` |
 | Extended result | `cb30f9073264cda836f468125ba8873506e1bd57fd0ebe26e778ac736090bd90` |
+| Pause platform descriptor | `89350d7ff29bda4c543e6e81fe3de47d67e5741f4d5d82f825476f533937b928` |
 
 The run booted kernel
 `08b924a04ccf6cdc7ec6acfbadbac380e509965064cc8639f5808f230ce414f8`
