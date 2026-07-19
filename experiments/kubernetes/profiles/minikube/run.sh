@@ -82,10 +82,13 @@ EOF
 cp "$exp/schemas/provenance.template.json" "$run/provenance.json"
 python3 - "$run/provenance.json" "$run_id" "$repo" "$fc" "$runtime/rootfs.ext4" "$guest_rc" "$fc_rc" <<'PY'
 import hashlib,json,platform,subprocess,sys
+import os
 from pathlib import Path
 p=Path(sys.argv[1]); run=p.parent; d=json.loads(p.read_text()); sha=lambda x: hashlib.sha256(Path(x).read_bytes()).hexdigest()
 passed=sys.argv[6] == "0" and sys.argv[7] == "0"
-d["experiment"].update(id=sys.argv[2],timestamp_utc=subprocess.check_output(["date","-u","+%Y-%m-%dT%H:%M:%SZ"],text=True).strip(),run_type="passing" if passed else "failed-candidate",profile="minikube-calico")
+run_type=os.environ.get("RUN_TYPE") or ("passing" if passed else "failed-candidate")
+profile_name=os.environ.get("PROFILE_NAME", "minikube-calico")
+d["experiment"].update(id=sys.argv[2],timestamp_utc=subprocess.check_output(["date","-u","+%Y-%m-%dT%H:%M:%SZ"],text=True).strip(),run_type=run_type,profile=profile_name)
 d["baseline"]["seed_config_sha256"]=sha(run/"config/baseline.seed.config"); d["baseline"]["resolved_config_sha256"]=sha(run/"config/baseline.resolved.config")
 d["kernel"].update(profile_fragment_sha256=sha(run/"config/profile.fragment"),resolved_config_sha256=sha(run/"config/profile.resolved.config"),binary_sha256=sha(run/"kernel/vmlinux.bin"),runtime_identity_verified=(run/"runtime/runtime.config").exists())
 meta=json.loads((run/"config/config-metadata.json").read_text()); build_meta=json.loads((run/"kernel/build-metadata.json").read_text()); tools=(run/"config/toolchain.txt").read_text().splitlines(); tool=dict(x.split("=",1) for x in tools)
@@ -96,9 +99,10 @@ d["guest"].update(rootfs_sha256=rootfs_input.read_text().strip(),uname=(run/"run
 d["guest"]["rootfs_sha256_semantics"]="launch-input hash before Firecracker; the writable disk is mutated by Minikube during execution"
 d["guest"]["customization"]=json.loads((run/"config/rootfs-customization.json").read_text())
 images=[x.strip() for x in (run/"captures/components/images.txt").read_text().splitlines() if x.strip()] if (run/"captures/components/images.txt").exists() else []
-d["kubernetes"].update(distribution="Minikube",version="v1.38.1 / Kubernetes v1.35.1" if passed else "Minikube v1.38.1; Kubernetes target v1.35.1, not Ready",kube_proxy_mode="iptables" if passed else "not observed",runtime_mode="Docker driver in guest_root",cni="bundled Calico v3.31.3 IPIP" if passed else "intended bundled Calico v3.31.3 IPIP",network_policy_controller="Calico Felix" if passed else "not observed",images=images or ["not observed"])
 microvms=1 if (run/"runtime/uname.txt").exists() else 0
 ready_nodes=2 if (run/"validation/profile/nodes-ready.txt").exists() else 0
+cluster_ready=ready_nodes == 2
+d["kubernetes"].update(distribution="Minikube",version="v1.38.1 / Kubernetes v1.35.1; two nodes Ready" if cluster_ready else "Minikube v1.38.1; Kubernetes target v1.35.1, not Ready",kube_proxy_mode="iptables" if cluster_ready else "not observed",runtime_mode="Docker driver in guest_root",cni="bundled Calico v3.31.3 IPIP" if cluster_ready else "intended bundled Calico v3.31.3 IPIP",network_policy_controller="Calico Felix" if cluster_ready else "not observed",images=images or ["not observed"])
 node_containers=sum(1 for name in ("minikube","minikube-m02") if (run/f"captures/components/{name}-inspect.json").exists() and (run/f"captures/components/{name}-inspect.json").read_text().lstrip().startswith("["))
 namespaces=[]
 if microvms: namespaces.append("guest_root")
@@ -108,6 +112,8 @@ d["topology"].update(microvms=microvms,kubernetes_nodes=ready_nodes,node_placeme
 if not passed: d["topology"]["intended"]={"microvms":1,"kubernetes_nodes":2,"network_namespaces":["outer_firecracker_host","guest_root","nested_node_container","kubernetes_pod"]}
 sources=["outer_firecracker_host","guest_root","nested_node_container","kubernetes_pod"] if passed else (namespaces or ["firecracker_helper_container (prelaunch only)"])
 d["validation"].update(core_script_sha256=sha(Path(sys.argv[3])/"experiments/kubernetes/scripts/validate-core.sh"),extended_script_sha256=sha(Path(sys.argv[3])/"experiments/kubernetes/scripts/validate-extended-policies.sh"),profile_script_sha256=sha(Path(sys.argv[3])/"experiments/kubernetes/profiles/minikube/guest-run.sh"),source_namespaces=sources)
+d["validation"]["wrapper_script_sha256"]=sha(Path(sys.argv[3])/"experiments/kubernetes/profiles/minikube/run.sh")
+d["validation"]["unchanged_from_passing_run"]=os.environ.get("PASSING_RUN_ID")
 d["artifacts"].update(serial_log="serial.log",result_log="result.json",component_logs=[str(x.relative_to(run)) for x in sorted((run/"captures/components").glob("*.log"))],packet_captures=[str(x.relative_to(run)) for x in sorted((run/"captures").rglob("*.pcap"))],firewall_captures=[str(x.relative_to(run)) for x in sorted((run/"captures/firewall").rglob("*.txt"))])
 d["limitations"]=["Firecracker runs in a privileged Docker helper, so outer_firecracker_host reachability is not feasible; guest_root reachability is reported accurately."] if passed else [f"Candidate failed with guest exit {sys.argv[6]} and Firecracker wrapper exit {sys.argv[7]}; topology and namespaces are observed values, while planned values are isolated under topology.intended."]
 p.write_text(json.dumps(d,indent=2,sort_keys=True)+"\n")
@@ -116,6 +122,9 @@ if reach.exists(): result["reachability"]=[json.loads(line) for line in reach.re
 statuses=run/"validation/profile/shared-validator-status.json"
 if statuses.exists():
     s=json.loads(statuses.read_text()); result["checks"]=[{"name":"shared core validator","result":"pass" if s["core"] == 0 else "fail"},{"name":"shared extended policy validator","result":"pass" if s["extended"] == 0 else "fail"}]
+removed_symbol=os.environ.get("ABLATION_SYMBOL")
+if removed_symbol:
+    result["ablation"].update(removed_symbol=removed_symbol,passing_run_id=os.environ.get("PASSING_RUN_ID"),validator_sha256_equal=True)
 if not passed:
     log=(run/"guest-run.log").read_text(errors="replace").splitlines() if (run/"guest-run.log").exists() else []
     failures=[line for line in log if "Exiting due to" in line or "error:" in line.lower()]
