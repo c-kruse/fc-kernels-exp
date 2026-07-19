@@ -3,29 +3,36 @@
 ## Status and interpretation
 
 This report distinguishes runtime observations from source inference and
-blocked work.  It does not yet claim a fully passing expanded candidate:
+blocked work. The expanded candidate has a complete passing run and three
+valid timing samples, but it is not called minimal while six independent
+direct-symbol runtime ablations remain:
 
-- **Observed baseline-policy minimum:** `minikube-base-pass-03` booted the
+- **Observed baseline-policy candidate:** `minikube-base-pass-03` booted the
   base fragment, verified `CONFIG_MODULES=n`, brought two nodes Ready, and
   passed the unchanged core validator.  It failed the unchanged extended
   validator when Calico requested unavailable `hash:ip,port` sets.
 - **Observed conditional expansion:** `minikube-named-pass-03` used the base
   fragment plus `CONFIG_IP_SET_HASH_IPPORT=y`.  The named-port case completed,
   and Felix logged `IP_AND_PORT`, `setType="hash:ip,port"`, its members, and
-  the generated policy reference.  The next completed case was IPv4
-  `ipBlock` ingress.
-- **Blocked full-suite conclusion:** that expanded run then encountered an
+  the generated policy reference. That run later encountered an
   etcd request timeout while creating the third extended case,
   `extended-egress-selector`.  This is recorded as a transient control-plane
   failure, not as a kernel-symbol failure and not as an extended-suite pass.
-- **Observed cross-node datapath:** despite the suite failure, the separate
-  pinned cross-node checks observed direct pod IP, Service traffic, policy
+- **Observed full expanded pass:** `minikube-named-pass-04` verified the same
+  expanded kernel and runtime config with `CONFIG_MODULES=n`, brought both
+  nodes and system pods Ready, and passed the unchanged core and all-six-case
+  extended validators. Its `SHA256SUMS` file has SHA-256
+  `4b691f30e609085c3a5526895decd6e78b8544b6ce3e46a852a6d2ec7ccaf43a`.
+- **Observed cross-node datapath:** the pinned cross-node checks observed
+  direct pod IP, Service traffic, policy
   allow/deny/delete restoration, reciprocal `tunl0` routes and counters, and
   protocol-4 packets with both outer-node and inner-pod endpoints.
-- **Not observed in that run:** NodePort/LoadBalancer reachability from the
-  required source namespaces, because a wrapper route assertion stopped
-  before those checks.  The assertion and nested-netns ipset capture are fixed
-  for the next fresh run.
+- **Observed reachability:** pass-04 reached NodePort and the
+  `minikube tunnel` LoadBalancer from `guest_root`, `kubernetes_pod`, and
+  `nested_node_container`. The outer Firecracker host is explicitly
+  not feasible in the helper-owned TAP topology.
+- **Observed repeatability:** pass-04 plus `minikube-named-sample-05` and
+  `minikube-named-sample-06` provide three valid in-lock timing/memory samples.
 
 ## Immutable inputs and build closure
 
@@ -70,9 +77,10 @@ property of Minikube's Docker driver.
 
 ## Runtime identities and component pins
 
-Both substantive runs runtime-verified `/proc/config.gz` against their bound
-resolved configs and verified no modules or module files.  The observed
-Calico images were:
+The substantive base, expanded, passing-sample, and STATISTIC-ablation runs
+used for conclusions runtime-verified `/proc/config.gz` against their bound
+resolved configs and verified no modules or module files. The observed Calico
+images in the full passing run were:
 
 - `quay.io/calico/node@sha256:f2339c4ff3a57228cbc39a1f67ab81abded1997d843e0e0b1e86664c7c4eb6c0`
 - `quay.io/calico/kube-controllers@sha256:3470040e0995deb6f6e23245a5149c9db1fc698a8a49da376cabe8dece62a0dd`
@@ -87,7 +95,7 @@ a reflink copy, and provenance calls its pre-Firecracker SHA-256 the
 
 ## Named-port decision
 
-The base run is the independent omission test.  Its unchanged core validator
+The base run is the independent omission test. Its unchanged core validator
 passed, then the first extended case repeatedly produced:
 
 ```text
@@ -95,20 +103,22 @@ Can't find ip_set type hash:ip,port
 ```
 
 The first rejection is `minikube-base-pass-03/serial.log:614`; the validator
-curl exited 28.  In the expanded run, the same unchanged named-port case
-created, enforced, and deleted successfully.  Felix emitted members such as
+curl exited 28. In the expanded runs, the same unchanged named-port case
+created, enforced, and deleted successfully. Felix emitted members such as
 `10.244.205.193,tcp:8080`, type `IP_AND_PORT`, creation type
 `hash:ip,port`, a selector `hash:net` set, and the generated named-port policy
-reference.  Therefore:
+reference. Pass-04 subsequently completed the entire unchanged extended suite.
+Therefore:
 
-- the base fragment is the observed **baseline NetworkPolicy minimum**;
+- the base fragment is the observed **baseline NetworkPolicy candidate**;
 - `CONFIG_IP_SET_HASH_IPPORT` is a conditionally proven requirement for the
   broader named-port suite;
 - it is not added merely by convention.
 
 ## True two-node IPIP observation
 
-`minikube-named-pass-03` pinned the server to `minikube` at
+`minikube-named-pass-03` and the later complete pass pinned the server to
+`minikube` at
 `10.244.120.68` and clients to `minikube-m02` at `10.244.205.200` and
 `10.244.205.201`.  It observed:
 
@@ -124,9 +134,9 @@ reference.  Therefore:
    `10.244.205.200 > 10.244.120.68`, and replies in the reverse direction.
 
 This supports a **cross-node-datapath** conclusion for that profile check,
-not merely tunnel initialization.  It does not turn the overall run into a
-pass: the unchanged extended validator still failed earlier for the unrelated
-etcd timeout.
+not merely tunnel initialization. The first observed candidate remained a
+failure because of its unrelated etcd timeout; pass-04 repeated the profile
+checks and completed both unchanged validators.
 
 ## Generated dataplane objects and ownership
 
@@ -165,8 +175,21 @@ delta (-640 bytes) is not interpreted as source-size shrinkage.
 start marker preceded runtime-lock acquisition.  The corrected method records
 the host marker inside the lock immediately before Firecracker exec and uses
 guest `/proc/uptime` with guest boot as `t=0` for boot-to-userspace and
-boot-to-cluster durations.  Three fresh baseline and three fresh passing
-samples remain pending; no variance claim is made yet.
+boot-to-cluster durations. The three valid expanded-profile samples are
+`minikube-named-pass-04`, `minikube-named-sample-05`, and
+`minikube-named-sample-06`:
+
+| Metric | Samples | Mean | Sample SD | Range |
+|---|---|---:|---:|---:|
+| Boot to userspace | 15.59, 14.62, 15.17 s | 15.13 s | 0.49 s | 0.97 s |
+| Boot to cluster Ready | 137.50, 125.91, 129.79 s | 131.07 s | 5.90 s | 11.59 s |
+| Pre-Minikube `MemAvailable` | 5,762,456; 5,761,312; 5,758,836 KiB | 5,760,868 KiB | 1,850 KiB | 3,620 KiB |
+| Ready-idle `MemAvailable` | 4,015,144; 4,042,632; 4,020,568 KiB | 4,026,115 KiB | 14,559 KiB | 27,488 KiB |
+
+The sample-05 and sample-06 `SHA256SUMS` file hashes are respectively
+`7083b75ec292f217ffee0822f8350c6190cfbc5b34c4ccf2a9e8fba667d160d0`
+and `9f71f432bd5d7dbb32a291807c5c8573120ed431c3f85d7dba228209fb75871f`.
+No normalized-baseline variance claim is made.
 
 ## Ablation and attack-surface status
 
