@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "profile": "k3s-wireguard-native",
+  "measurement": "observed reproducible build artifacts",
+  "build_identity": {
+    "kernel_source_commit": "f25518b8776ed1c6cb9b599f2d425d94b2996a49",
+    "kernel_patch_sha256": "a817adea1cfbcb4984a73ddacaf947cf7323edf66130384d092b4b49eda01b51",
+    "builder_image_id": "sha256:3f68d5f534066e9a3780ea9b0d425c2f8145a39c7a608a1316be46a1d63a877a",
+    "build_command": "make -s -C /src O=/work ARCH=x86_64 -j8 vmlinux"
+  },
+  "baseline": {
+    "resolved_config_path": "/home/christian/fc-kernels-exp-results/shared/services/config/baseline.resolved.config",
+    "resolved_config_sha256": "cf9783393cb375e85003890927f3dde8b0d8cc6e5eb0c3d9b734a30d259772da",
+    "kernel_path": "/home/christian/fc-kernels-exp-results/shared/baseline/kernel/vmlinux.bin",
+    "kernel_sha256": "8262a650ada0256021da68c0a149f8192a9fbd355878a09d2695e20fda73d23e",
+    "kernel_bytes": 55961032,
+    "gzip_n9_bytes": 14661435,
+    "build_metadata_path": "/home/christian/fc-kernels-exp-results/shared/baseline/kernel/build-metadata.json",
+    "sections_path": "/home/christian/fc-kernels-exp-results/shared/baseline/kernel/sections.txt",
+    "elf_sections_path": "/home/christian/fc-kernels-exp-results/shared/baseline/kernel/elf-sections.txt"
+  },
+  "profile_build": {
+    "resolved_config_sha256": "2666ee9596ac42d2e6f0b680f9938d34daf32475da46e04bc22001575a6f1bb4",
+    "kernel_path": "/home/christian/fc-kernels-exp-results/k3s/builds/wireguard/vmlinux.bin",
+    "kernel_sha256": "be48a1c1bf10b6fc1d973737144fb0b443284856f1b523f5e3ac19065bf3ef2e",
+    "kernel_bytes": 56052648,
+    "gzip_n9_bytes": 14732564,
+    "build_metadata_path": "/home/christian/fc-kernels-exp-results/k3s/builds/wireguard/build-metadata.json",
+    "sections_path": "/home/christian/fc-kernels-exp-results/k3s/builds/wireguard/sections.txt",
+    "elf_sections_path": "/home/christian/fc-kernels-exp-results/k3s/builds/wireguard/elf-sections.txt"
+  },
+  "delta_from_baseline": {
+    "kernel_bytes": 91616,
+    "kernel_percent": 0.163714,
+    "gzip_n9_bytes": 71129,
+    "gzip_n9_percent": 0.485144
+  },
+  "runtime_baseline_sampling": {
+    "status": "not-run-global-stop",
+    "kernel_path": "/home/christian/fc-kernels-exp-results/shared/baseline/kernel/vmlinux.bin",
+    "kernel_sha256": "8262a650ada0256021da68c0a149f8192a9fbd355878a09d2695e20fda73d23e",
+    "rootfs_method": "Boot the baseline kernel against the exact immutable prepared rootfs used by the paired K3s profile sample; record that rootfs path and SHA-256 in each runtime sample rather than preparing a baseline-only rootfs."
+  }
+}
