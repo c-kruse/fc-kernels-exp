@@ -1,0 +1,25 @@
+{
+  "ablation": {
+    "kconfig_collateral": [],
+    "passing_run_id": null,
+    "removed_symbol": null,
+    "validator_sha256_equal": null
+  },
+  "checks": [
+    {
+      "evidence": "serial.log",
+      "name": "Firecracker launch",
+      "result": "fail"
+    }
+  ],
+  "experiment_id": "minikube-named-pass-01",
+  "first_relevant_failure": "wrapper attempted to copy the pinned bundled Calico manifest before creating captures/components; cp failed and Firecracker did not launch",
+  "overlay": {
+    "backend": "Calico IPIP",
+    "classification": "not-tested",
+    "evidence": []
+  },
+  "reachability": [],
+  "schema_version": 1,
+  "status": "fail"
+}

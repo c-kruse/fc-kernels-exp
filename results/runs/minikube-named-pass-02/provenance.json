@@ -1,0 +1,123 @@
+{
+  "artifacts": {
+    "component_logs": [],
+    "firewall_captures": [],
+    "packet_captures": [],
+    "result_log": "result.json",
+    "serial_log": "serial.log"
+  },
+  "baseline": {
+    "commit": "73169668f5d988f55c86ba8f3c2a0e3a7ef0500a",
+    "config_path": "configs/x86_64/6.1.158.config",
+    "repository": "https://github.com/c-kruse/fc-kernels-exp",
+    "resolved_config_sha256": "cf9783393cb375e85003890927f3dde8b0d8cc6e5eb0c3d9b734a30d259772da",
+    "seed_config_sha256": "77ee21da28aa02b21a8df6134623686409236829dfa3328a1d447de4bdffd370"
+  },
+  "builder": {
+    "build_command": "make -s -C /src O=/work ARCH=x86_64 -j8 vmlinux",
+    "compiler": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "dockerfile_sha256": "8a3cda30f95a313d1ad5314fad7eeda455c50d26c85cb0f72ea3c62c29c876f4",
+    "host_architecture": "x86_64",
+    "host_os": "Linux-6.19.14-108.fc42.x86_64-x86_64-with-glibc2.41",
+    "image_id": "sha256:3f68d5f534066e9a3780ea9b0d425c2f8145a39c7a608a1316be46a1d63a877a",
+    "linker": "GNU ld (GNU Binutils for Debian) 2.40",
+    "make": "GNU Make 4.3",
+    "pahole": "v1.24"
+  },
+  "experiment": {
+    "id": "minikube-named-pass-02",
+    "profile": "minikube-calico-named-port",
+    "run_type": "failed-candidate",
+    "timestamp_utc": "2026-07-19T18:03:10Z"
+  },
+  "firecracker": {
+    "binary_sha256": "2fd0171309af7e24cf8dafc8a6f921c1434c49b5f9349bb996b7ed0a4deb8aa7",
+    "boot_args": "console=ttyS0 reboot=k panic=1 pci=off root=/dev/vda rw init=/sbin/init systemd.unified_cgroup_hierarchy=1",
+    "config_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "memory_mib": 6144,
+    "vcpu_count": 4,
+    "version": "v1.16.1"
+  },
+  "guest": {
+    "cgroup_mode": "v2",
+    "customization": {
+      "fixture_path": "/home/christian/github.com/e2b-dev/fc-kernels-exp/wt/profile-minikube/builds/minikube/rootfs-base.ext4",
+      "fixture_sha256": "13f6623b7794b5324d0203366178096666559a8f2399a2f65448700210fa6404",
+      "helper_image_digest": "debian@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818",
+      "helper_image_id": "sha256:cae69e86e0b024efa293e7ae0c5760d765422473437056e03d7d941fdf24dd8e",
+      "helper_image_requested": "debian:bookworm-slim",
+      "installed_packages": [
+        "ipset=7.17-1",
+        "jq=1.6-2.1+deb12u2",
+        "sudo=1.9.13p3-1+deb12u4",
+        "tcpdump=4.99.3-1"
+      ],
+      "minikube_sha256": "099477eaf248bcb5bcea8ce78a2898e93ac01461c35189da1848c3de82ecd22e",
+      "preparation_script_sha256": "e10f920499c9efe12788ecaa7771d078a6a61c6610a5b0cad1153ddab73b5612"
+    },
+    "distribution": "Debian Bookworm",
+    "init": "systemd",
+    "rootfs_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "rootfs_sha256_semantics": "unavailable: prelaunch wrapper failure occurred before a launch-input disk was finalized",
+    "runtime_config_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "uname": "unavailable: Firecracker did not launch"
+  },
+  "kernel": {
+    "architecture": "x86_64",
+    "binary_sha256": "5866ad3512fbb6d224b26dea7b4b58493124b5749c2e461987ca615ab0ba8f31",
+    "modules": false,
+    "patch_sha256": "a817adea1cfbcb4984a73ddacaf947cf7323edf66130384d092b4b49eda01b51",
+    "profile_fragment_sha256": "0811b7db1e4aaab1d2374517420bdd999bb7095e6c94fd5cad6d693180d24797",
+    "release": "6.1.158",
+    "resolved_config_sha256": "5c2b2462e975c1758ca2170d18aac14c03600182ac2aac7da9828562810faa38",
+    "runtime_identity_verified": false,
+    "source_commit": "f25518b8776ed1c6cb9b599f2d425d94b2996a49",
+    "source_repository": "https://github.com/amazonlinux/linux",
+    "source_tag": "kernel-6.1.158-180.293.amzn2"
+  },
+  "kubernetes": {
+    "cni": "not observed: intended bundled Calico v3.31.3 IPIP",
+    "distribution": "not observed: prelaunch failure",
+    "images": [
+      "not observed: prelaunch failure"
+    ],
+    "kube_proxy_mode": "not observed",
+    "network_policy_controller": "not observed",
+    "runtime_mode": "intended Docker driver in guest_root",
+    "version": "not observed: intended Minikube v1.38.1 / Kubernetes v1.35.1"
+  },
+  "limitations": [
+    "Prelaunch fixture failure: rootfs config-injection Docker command received a relative bind source and Docker rejected it as an invalid volume name; Firecracker did not launch. No microVM, guest, Kubernetes node, CNI, validator, or dataplane was observed. Intended topology is isolated under topology.intended."
+  ],
+  "schema_version": 1,
+  "topology": {
+    "intended": {
+      "kubernetes_nodes": 2,
+      "microvms": 1,
+      "network_namespaces": [
+        "outer_firecracker_host",
+        "guest_root",
+        "nested_node_container",
+        "kubernetes_pod"
+      ],
+      "node_placement": "two nested Docker-driver node containers"
+    },
+    "kubernetes_nodes": 0,
+    "microvms": 0,
+    "network_namespaces": [
+      "prelaunch_host_process (no experiment network namespace created)"
+    ],
+    "node_placement": "none observed; wrapper failed before Firecracker launch",
+    "underlay": "not created"
+  },
+  "validation": {
+    "core_script_sha256": "1c7e22a4ac7085927d18ae55eb806c6c9f455d696e5e88c0e980e31fe16ce80c",
+    "extended_script_sha256": "4107023c66e70527186efe24eb433f404cda9b5050928d6f949f195a0e44d7e1",
+    "profile_script_sha256": "cf81be20047b545a4f067c4b2e820946cd2b1beb8d4cb4fa9acedf91f6a00c80",
+    "source_namespaces": [
+      "prelaunch_host_process (no experiment network namespace created)"
+    ],
+    "unchanged_from_passing_run": null,
+    "wrapper_script_sha256": "2725697c1b3a40b4f31c62a58eeee4b06f0cdbc02d22e367fce1ff30f4625d32"
+  }
+}

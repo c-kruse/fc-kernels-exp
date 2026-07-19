@@ -1,0 +1,1 @@
+PRELAUNCH FAILURE: wrapper attempted to copy the pinned bundled Calico manifest before creating captures/components; cp failed and Firecracker did not launch
