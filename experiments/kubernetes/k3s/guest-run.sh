@@ -208,8 +208,27 @@ for image in "${images[@]}"; do
   [[ $pulled == true ]]
 done
 "${ctr[@]}" images list >"$out/captures/components/container-images-pre-validation.txt"
-awk -v image="$pause" -v digest="$pause_linux_amd64" '$1 == image && $3 == digest {found=1} END {exit !found}' \
-  "$out/captures/components/container-images-pre-validation.txt"
+pause_index=$(awk -v image="$pause" '$1 == image {print $3; found=1; exit} END {exit !found}' \
+  "$out/captures/components/container-images-pre-validation.txt")
+[[ $pause_index =~ ^sha256:[0-9a-f]{64}$ ]]
+"${ctr[@]}" content get "$pause_index" >"$out/captures/components/pause-image-index.json"
+[[ $(sha256sum "$out/captures/components/pause-image-index.json" | cut -d' ' -f1) == "${pause_index#sha256:}" ]]
+python3 - "$out/captures/components/pause-image-index.json" "$pause_index" "$pause_linux_amd64" \
+  "$out/validation/profile/pause-image-platform.json" <<'PY'
+import json, sys
+source, index_digest, expected_manifest, output = sys.argv[1:]
+with open(source, encoding="utf-8") as stream:
+    index = json.load(stream)
+matches = [descriptor for descriptor in index.get("manifests", [])
+           if descriptor.get("platform", {}).get("os") == "linux"
+           and descriptor.get("platform", {}).get("architecture") == "amd64"]
+if len(matches) != 1 or matches[0].get("digest") != expected_manifest:
+    raise SystemExit("pause image index does not select the expected linux/amd64 manifest")
+with open(output, "w", encoding="utf-8") as stream:
+    json.dump({"index_digest": index_digest, "selected_descriptor": matches[0]},
+              stream, indent=2, sort_keys=True)
+    stream.write("\n")
+PY
 
 # API readiness alone does not establish a usable node datapath.
 /usr/local/bin/k3s kubectl wait --for=condition=Ready node --all --timeout=5m

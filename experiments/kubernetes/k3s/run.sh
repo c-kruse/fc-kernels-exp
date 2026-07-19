@@ -39,6 +39,7 @@ finish() {
         -s $run/runtime/containerd-preload-target.txt && -s $run/runtime/containerd-socket.txt &&
         -s $run/runtime/rootless-runtime-resolv-before.txt && -s $run/runtime/rootless-runtime-resolv-final.txt &&
         -s $run/runtime/rootless-runtime-registry-dns.txt && -s $run/runtime/rootless-runtime-registry-v2.txt &&
+        -s $run/captures/components/pause-image-index.json && -s $run/validation/profile/pause-image-platform.json &&
         -s $run/runtime/outer-firecracker-host-network.txt && -s $run/runtime/firecracker-launcher-network.txt &&
         -s $run/runtime/guest-run-context.txt && -s $run/measurements/host-timestamps.csv &&
         -s $run/measurements/guest-timestamps.csv && -s $run/measurements/memavailable.csv ]] &&
