@@ -42,11 +42,13 @@ cp --reflink=always -- "$rootfs_base" "$runtime/rootfs.ext4"
 # Inject the run-bound resolved config without ever mounting on the unprivileged host.
 docker run --rm --privileged --security-opt label=disable \
   -v "$runtime/rootfs.ext4:/image/rootfs.ext4" -v "$resolved:/input/profile.resolved.config:ro" \
+  -v "$exp/profiles/minikube/guest-run.sh:/input/guest-run.sh:ro" \
   debian:bookworm-slim bash -Eeuo pipefail -c '
     mkdir /mnt/rootfs; mount -o loop /image/rootfs.ext4 /mnt/rootfs
     trap "umount /mnt/rootfs" EXIT
     mkdir -p /mnt/rootfs/input /mnt/rootfs/var/lib/kexp/output
     cp /input/profile.resolved.config /mnt/rootfs/input/profile.resolved.config
+    install -m 0755 /input/guest-run.sh /mnt/rootfs/usr/local/sbin/kexp-minikube-guest-run
     rm -rf /mnt/rootfs/var/lib/kexp/output/*
   '
 sha256sum "$runtime/rootfs.ext4" | awk '{print $1}' >"$runtime/rootfs-input.sha256"

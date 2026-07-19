@@ -54,7 +54,6 @@ capture_all() {
     capture_cmd "$out/captures/overlay/$node/tunl0.txt" docker exec "$node" ip -s -d link show tunl0
     capture_cmd "$out/captures/components/$node-inspect.json" docker inspect "$node"
     capture_cmd "$out/captures/components/$node-runtime.txt" docker exec "$node" sh -c 'docker --version; crictl version; uname -a'
-    docker cp "$node:/etc/kubernetes/addons/calico.yaml" "$out/captures/components/calico-bundled-manifest-$node.yaml" 2>"$out/captures/components/calico-bundled-manifest-$node.error" || true
   done
   capture_cmd "$out/captures/components/calico-ippools.yaml" kubectl get ippools.crd.projectcalico.org -o yaml
 }
