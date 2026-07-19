@@ -5,9 +5,9 @@
 This experiment starts from E2B's immutable x86_64 Linux 6.1.158 config,
 normalizes it with `olddefconfig`, keeps `CONFIG_MODULES=n`, and tests
 distribution-specific built-in additions inside Firecracker. The evidence at
-this checkpoint supports one narrow default change and two opt-in compatibility
-profiles, but it does **not** support calling any complete distribution profile
-globally minimal yet.
+this checkpoint supports one narrow default change and three opt-in
+compatibility candidates, but it does **not** support calling any complete
+distribution profile globally minimal yet.
 
 The smallest independently measured default improvement is:
 
@@ -24,28 +24,27 @@ ClusterIP request. The normalized baseline-to-STATISTIC-only build delta is
 +1,176 stripped ELF bytes; the deterministic gzip proxy changed by -640 bytes,
 which is treated as compression noise rather than shrinkage.
 
-Two broader profiles have complete functional passes:
+Three broader profiles have complete functional passes:
 
 - **Kind v0.29.0/default kindnet:** one Firecracker VM, rootless Podman, two
   Kind nodes, complete core and extended policy validation, direct-routed
   cross-node traffic, and a bounded NFQUEUE no-listener fail-open test. Its
   three direct requests have built full-minus-one kernels, but their runtime
-  ablations and two additional timing samples remain blocked by disk limits.
+  ablations and two additional timing samples remain pending.
 - **Minikube v1.38.1/bundled Calico v3.31.3:** one Firecracker VM, two nested
   Docker nodes, complete core and extended policy validation, NodePort and
   LoadBalancer validation, real protocol-4 cross-node IPIP traffic, and three
   passing timing/memory samples. STATISTIC and conditional HASH_IPPORT have
   independent negative runtime evidence. Six other direct-symbol runtime
-  ablations remain blocked.
-
-K3s v1.36.2+k3s1 has reproducible VXLAN and wireguard-native builds and source
-traces, but no passing profile run. The first VXLAN attempt verified the exact
-runtime config and `CONFIG_MODULES=n`, then timed out because the rootless
-container runtime repeatedly failed DNS while pulling the pause image. It is a
-fixture/image-availability failure, not kernel-symbol evidence. Official K3s
-rootless constraints also limit this topology to one node, so its VXLAN and
-WireGuard claims can only be initialization claims, never cross-node packet
-claims. No K3s profile is recommended from this checkpoint.
+  ablations remain pending.
+- **K3s v1.36.2+k3s1/Flannel VXLAN:** one Firecracker VM, one rootless K3s
+  node, complete core and extended policy validation, and NodePort and
+  LoadBalancer checks from the namespaces where the adapter exposes them. The
+  strict pass verifies exact runtime config identity and deterministic cgroup,
+  resolver, image-platform, and runtime-namespace preconditions. Official K3s
+  rootless constraints limit this topology to one node, so VXLAN evidence is
+  initialization-only, never cross-node packet evidence. WireGuard and every
+  direct-symbol ablation remain untested.
 
 ## Immutable baseline and terminology
 
@@ -222,27 +221,55 @@ traffic in both directions. `tunl0` aggregate counters increased from 2,880 to
 2,990 and reciprocal BIRD routes were retained. This is actual cross-node IPIP
 evidence, not interface initialization.
 
-### K3s negative attempt
+### K3s VXLAN pass and retained negative attempts
 
-Run `k3s-vxlan-pass-20260719T175434Z`, whose `SHA256SUMS` file has SHA-256
+Run `k3s-vxlan-ocifix-20260719T224546Z` binds:
+
+- kernel `08b924a04ccf6cdc7ec6acfbadbac380e509965064cc8639f5808f230ce414f8`;
+- resolved/runtime config
+  `ecc400aea1fd4cae67343c8a08b89dc7e93ffb534d48240d0dbd250cfe5ff2ab`;
+- strict `SHA256SUMS`
+  `5cdf9e8dd3c72052cc7a612ee488622ca8bbaa8aaa2f8fad17c89d06296f6d33`;
+- unchanged core validator
+  `1c7e22a4ac7085927d18ae55eb806c6c9f455d696e5e88c0e980e31fe16ce80c`;
+- unchanged extended validator
+  `4107023c66e70527186efe24eb433f404cda9b5050928d6f949f195a0e44d7e1`.
+
+The strict validator passed. The run booted one microVM and one Ready rootless
+K3s node, proved byte-identical `/proc/config.gz`, `CONFIG_MODULES=n`, no
+`=m` values, and complete cgroup-v2 delegation through `kubepods`. Core
+validation observed three Ready endpoints, all three identities over 90 new
+connections, selected allow, unselected deny, and restoration after policy
+deletion. All six extended cases passed: named ingress port, ingress and egress
+`ipBlock`, selector egress, namespace selector, and combined namespace plus pod
+selector.
+
+The adapter selected the actual rootless containerd user, network, and mount
+namespace tuple and verified its socket before preload. The locally pulled
+pause tag resolved to OCI index
+`74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893`;
+its exactly one Linux/amd64 descriptor selected manifest
+`c2280d2f5f56cf9c9a01bb64b2db4651e35efd6d62a54dcfc12049fe6449c5e4`.
+Rootless-runtime NodePort and LoadBalancer checks passed, as did the guest-root
+LoadBalancer check. Guest-root NodePort loopback was unreachable. No inbound
+port was forwarded from the outer host, which is recorded as not tested/not
+reachable rather than relabeled guest evidence.
+
+The requested Flannel backend was VXLAN and initialization artifacts were
+retained, but a one-node rootless cluster cannot exercise a cross-node overlay.
+This pass therefore establishes profile/runtime viability and policy/Service
+behavior only; it does not establish encapsulated VXLAN traffic, WireGuard
+viability, or direct-symbol minimality.
+
+Earlier evidence remains negative. `k3s-vxlan-pass-20260719T175434Z`, whose
+`SHA256SUMS` file has SHA-256
 `554d38199dbfa9818d03f22b3194b4a9d7ea5cca7b860b6ffee58f193320d9ce`,
-booted kernel
-`08b924a04ccf6cdc7ec6acfbadbac380e509965064cc8639f5808f230ce414f8`,
-verified runtime config
-`ecc400aea1fd4cae67343c8a08b89dc7e93ffb534d48240d0dbd250cfe5ff2ab`
-and `CONFIG_MODULES=n`, and reached one Ready rootless node. System and test
-pods remained `ContainerCreating` while containerd repeatedly failed DNS for
-`registry-1.docker.io` when pulling `rancher/mirrored-pause:3.6`. The unchanged
-core validator timed out on `backend-0`. This run is a retained failure, not
-evidence against a kernel symbol.
-
-The later `k3s-vxlan-retry-20260719T180700Z`, whose `SHA256SUMS` file has
+reached one Ready node but failed while the fixture resolver prevented pause
+image pulls. `k3s-vxlan-retry-20260719T180700Z`, whose `SHA256SUMS` file has
 SHA-256 `11da95e91751a9b0b7c7daac687befd585bc07ccd369e7d332336a4cee67a1f9`,
-was terminated before Firecracker launch while waiting for the runtime lock.
-It is correctly `blocked` with zero microVMs/nodes and no runtime identity.
-The K3s adapter now gates pass status on complete runtime artifacts.
-Deterministic rootless resolver checks, image preload, system readiness, and
-transient dataplane sampling are prepared but have not been runtime-tested.
+was terminated before Firecracker launch while waiting for the runtime lock
+and is correctly `blocked` with zero microVMs/nodes and no runtime identity.
+Neither run is kernel-symbol evidence.
 
 ## Ablation matrix
 
@@ -269,14 +296,14 @@ requirements and are not assigned artificial independent ablations.
 
 | Capability | Kind | Minikube/Calico | K3s |
 |---|---|---|---|
-| Multi-endpoint Services, iptables mode | Pass; STATISTIC observed | Pass; STATISTIC exact ablation fails | Not completed |
-| Baseline ingress NetworkPolicy | Pass | Pass with base and expanded profiles | Not completed |
-| Named-port policy | Pass through NFQUEUE controller | Pass only with conditional HASH_IPPORT | Not completed |
-| Ingress/egress `ipBlock` | Pass | Pass | Not completed |
-| Selector egress | Pass | Pass | Not completed |
-| Namespace and namespace+pod selectors | Pass | Pass | Not completed |
+| Multi-endpoint Services, iptables mode | Pass; STATISTIC observed | Pass; STATISTIC exact ablation fails | Pass; no K3s-specific ablation |
+| Baseline ingress NetworkPolicy | Pass | Pass with base and expanded profiles | Pass |
+| Named-port policy | Pass through NFQUEUE controller | Pass only with conditional HASH_IPPORT | Pass |
+| Ingress/egress `ipBlock` | Pass | Pass | Pass |
+| Selector egress | Pass | Pass | Pass |
+| Namespace and namespace+pod selectors | Pass | Pass | Pass |
 | Cross-node datapath | Direct routed; not overlay | IPIP protocol 4 proven | Unsupported in tested rootless topology |
-| VXLAN packets | Not applicable | Manifest disables VXLAN | Not tested; initialization candidate only |
+| VXLAN packets | Not applicable | Manifest disables VXLAN | Initialization only; no cross-node packet test |
 | WireGuard peers/handshake/counters | Not applicable | Not applicable | Not tested; initialization candidate only |
 
 ## Reachability matrix
@@ -294,7 +321,9 @@ requirements and are not assigned artificial independent ablations.
 | Minikube `nested_node_container` | Pass | Pass |
 | Minikube `rootless_runtime` | Not applicable | Not applicable |
 | Minikube `outer_firecracker_host` | Not feasible in helper-owned TAP topology | Not feasible |
-| K3s sources | Not completed | Not completed |
+| K3s `rootless_runtime` | Pass at `10.41.0.100:30080` | Pass at `127.0.0.1:8080` |
+| K3s `guest_root` | Loopback unreachable | Pass at `127.0.0.1:8080` |
+| K3s `outer_firecracker_host` | Not forwarded/not tested | Not forwarded/not tested |
 
 The privileged Firecracker helper/container namespace is never mislabeled as
 the Fedora outer host.
@@ -332,7 +361,9 @@ and `9f71f432bd5d7dbb32a291807c5c8573120ed431c3f85d7dba228209fb75871f`.
 
 Kind has only one valid sample: 2.09 seconds to userspace, 90.00 seconds to
 cluster Ready, and 5,818,056/5,128,496 KiB available before Kubernetes/at
-Ready. K3s has no passing runtime sample. Neither has a variance claim.
+Ready. K3s also has only one valid passing sample: 3.45 seconds to userspace,
+59.89 seconds to cluster Ready, and 5,817,400/4,241,192 KiB available before
+K3s/at Ready. Neither profile has a variance claim.
 
 ## Security and attack-surface notes
 
@@ -364,10 +395,11 @@ Ready. K3s has no passing runtime sample. Neither has a variance claim.
    measured build cost.
 2. **Documented lightweight K3s wireguard-native profile — do not recommend
    yet:** its build is smaller than stock VXLAN and the required WireGuard
-   closure is already baseline, but no complete K3s run passed.
-3. **Stock K3s VXLAN compatibility — do not recommend yet:** source/build
-   evidence exists; passing runtime and independent policy-symbol ablations do
-   not.
+   closure is already baseline, but no complete wireguard-native run passed.
+3. **Stock K3s VXLAN compatibility — viable one-node opt-in candidate, not
+   minimal:** exact runtime identity and the complete policy/Service suites
+   passed. The supported rootless topology proves initialization only, not
+   cross-node VXLAN traffic; all direct-symbol ablations remain outstanding.
 4. **Broader Kind support — viable opt-in candidate, not minimal:** the full
    profile passed with precise NFQUEUE and direct cross-node evidence. Runtime
    ablations and repeated measurements remain outstanding.
@@ -406,15 +438,17 @@ and seed/resolved terminology are in `README.md`.
 
 ## Limitations and completion blockers
 
-- Disk is currently resource-gated. No mutable run disk may be removed without
-  explicit approval; no new runtime/build is authorized at this checkpoint.
+- Expensive work remains serialized after earlier host OOM kills. New large
+  mutable artifacts should use the mounted NFS share; no evidence disk may be
+  removed without explicit approval, and no new runtime/build is authorized at
+  this checkpoint.
 - Kind has one of three required passing timing samples and no direct-symbol
   runtime ablations.
 - Minikube has three passing samples and two exact negative ablations, but six
   direct-symbol runtime ablations remain.
-- K3s has no passing run. Its deterministic rootless image-preload path is not
-  runtime-tested, and its rootless topology cannot prove cross-node VXLAN or
-  WireGuard traffic.
+- K3s has one strict VXLAN pass but no repeated timing sample or direct-symbol
+  runtime ablation. WireGuard remains untested, and the supported rootless
+  topology cannot prove cross-node VXLAN or WireGuard traffic.
 - Outer-host reachability is unavailable in the helper-owned TAP topologies;
   guest or launcher reachability is not substituted for it.
 - Debian package repositories were not snapshot-pinned for profile rootfs
