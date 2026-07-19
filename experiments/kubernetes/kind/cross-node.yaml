@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: kernel-exp-cross-node}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  namespace: kernel-exp-cross-node
+  name: server-worker
+  labels: {app: cross-node-server}
+spec:
+  nodeSelector: {kubernetes.io/hostname: kexp-kind-profile-worker}
+  containers:
+  - name: echo
+    image: hashicorp/http-echo@sha256:2c213d6c05a0f68adfe9c7fe1a78a314e5c4fee783e2ee8592d49f10d0c4513f
+    args: ["-listen=:8080", "-text=cross-node-worker"]
+    ports: [{name: http, containerPort: 8080, protocol: TCP}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  namespace: kernel-exp-cross-node
+  name: client-control-plane
+  labels: {cross-node-access: allowed}
+spec:
+  nodeSelector: {kubernetes.io/hostname: kexp-kind-profile-control-plane}
+  containers:
+  - name: curl
+    image: curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7
+    command: ["sleep", "86400"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  namespace: kernel-exp-cross-node
+  name: denied-control-plane
+  labels: {cross-node-access: denied}
+spec:
+  nodeSelector: {kubernetes.io/hostname: kexp-kind-profile-control-plane}
+  containers:
+  - name: curl
+    image: curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7
+    command: ["sleep", "86400"]
+---
+apiVersion: v1
+kind: Service
+metadata: {namespace: kernel-exp-cross-node, name: cross-node-service}
+spec:
+  selector: {app: cross-node-server}
+  ports: [{name: http, port: 80, targetPort: http, protocol: TCP}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {namespace: kernel-exp-cross-node, name: cross-node-ingress}
+spec:
+  podSelector: {matchLabels: {app: cross-node-server}}
+  policyTypes: [Ingress]
+  ingress:
+  - from: [{podSelector: {matchLabels: {cross-node-access: allowed}}}]
+    ports: [{protocol: TCP, port: 8080}]
