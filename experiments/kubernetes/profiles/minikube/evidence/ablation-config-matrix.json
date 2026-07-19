@@ -17,31 +17,36 @@
         {"symbol": "CONFIG_NET_FOU_IP_TUNNELS", "before": "n", "after": "absent"}
       ],
       "config_path": "builds/minikube-ablations/net-ipip/config",
-      "build_status": "not-started"
+      "build_status": "complete",
+      "kernel_sha256": "c03886c367fd25e0f55837842f2610bf74347e0412ad1d15717fc86ce286974d"
     },
     {
       "removed_symbol": "CONFIG_IP_SET",
       "resolved_collateral_summary": "All IP_SET menu entries disappear, including directly retained y requests CONFIG_IP_SET_HASH_IP, CONFIG_IP_SET_HASH_IPPORT, CONFIG_IP_SET_HASH_NET, and CONFIG_NETFILTER_XT_SET. Their unresolved requests are preserved in config-delta.json as expected proof, not stripped from the fragment.",
       "config_path": "builds/minikube-ablations/ip-set/config",
-      "build_status": "not-started"
+      "build_status": "complete",
+      "kernel_sha256": "6af2e3b315f549f1918476cd6335d10fbee3cba2f86bda760ace4eb401a12856"
     },
     {
       "removed_symbol": "CONFIG_IP_SET_HASH_IP",
       "resolved_collateral": [],
       "config_path": "builds/minikube-ablations/ip-set-hash-ip/config",
-      "build_status": "not-started"
+      "build_status": "complete",
+      "kernel_sha256": "b5c25cf445d89e3eb9b36a7bcad2e31b7c945127dd60372708211a71c430c45a"
     },
     {
       "removed_symbol": "CONFIG_IP_SET_HASH_NET",
       "resolved_collateral": [],
       "config_path": "builds/minikube-ablations/ip-set-hash-net/config",
-      "build_status": "not-started"
+      "build_status": "complete",
+      "kernel_sha256": "1ff1103f630fc5b4c1bb32032f7b5381ef4b4b85eec9d0a05928ec3dc43e0330"
     },
     {
       "removed_symbol": "CONFIG_NETFILTER_XT_SET",
       "resolved_collateral": [],
       "config_path": "builds/minikube-ablations/netfilter-xt-set/config",
-      "build_status": "not-started"
+      "build_status": "complete",
+      "kernel_sha256": "429e653966174faa5a40b4c376e793f373ada4eb2ced916748e0a106cf31ab3c"
     },
     {
       "removed_symbol": "CONFIG_IP_NF_MATCH_RPFILTER",
