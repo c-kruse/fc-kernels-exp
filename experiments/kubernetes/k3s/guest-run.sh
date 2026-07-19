@@ -134,3 +134,4 @@ open(sys.argv[1], "w").write(json.dumps(data, indent=2, sort_keys=True)+"\n")
 if data["kube_proxy_mode"] != "iptables" or not data["network_policy_enabled"] or not data["servicelb_enabled"]:
     raise SystemExit("required rootless-runtime kube-proxy/policy/ServiceLB evidence is absent")
 PY
+touch "$out/runtime/guest-success"

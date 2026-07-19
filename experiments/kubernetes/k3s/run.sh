@@ -20,7 +20,22 @@ run=$(realpath -m -- "$results/$run_id"); [[ ! -e $run ]] || { echo "error: immu
 mkdir -p "$run"/{config,kernel,firecracker,runtime,validation/{core,extended,profile},captures/{components,firewall,overlay},measurements,source-traces}
 status=fail; first_failure=null
 finish() {
-  rc=$?; trap - EXIT; [[ $rc == 0 ]] && status=pass && first_failure=null
+  rc=$?; trap - EXIT
+  runtime_verified=false
+  if [[ -s $run/runtime/runtime.config && -f $run/runtime/expected-runtime.diff && ! -s $run/runtime/expected-runtime.diff ]] &&
+     grep -Fxq '# CONFIG_MODULES is not set' "$run/runtime/runtime.config" &&
+     ! grep -Eq '^CONFIG_[A-Z0-9_]+=m$' "$run/runtime/runtime.config"; then
+    runtime_verified=true
+  fi
+  if [[ $rc == 0 && $runtime_verified == true && -f $run/runtime/guest-success &&
+        -s $run/validation/core/core-result.json && -s $run/validation/extended/extended-policy-result.json &&
+        -s $run/validation/profile/actual.json && -s $run/validation/profile/exposure.json &&
+        -s $run/captures/components/nodes.json && -s $run/runtime/rootless-network-namespaces.txt &&
+        -s $run/runtime/outer-firecracker-host-network.txt && -s $run/runtime/firecracker-launcher-network.txt &&
+        -s $run/runtime/guest-run-context.txt ]] &&
+     python3 -c 'import json,sys; nodes=json.load(open(sys.argv[1])).get("items",[]); raise SystemExit(len(nodes) != 1)' "$run/captures/components/nodes.json"; then
+    status=pass
+  fi
   python3 - "$run" "$run_id" "$profile" "$status" "$first_failure" "$source_rootfs" "$expected_fc" "$shared" <<'PY'
 import datetime, glob, hashlib, json, os, platform, sys
 r,rid,p,status,failure,source,fc,shared=sys.argv[1:]
@@ -50,6 +65,7 @@ images=[line for line in text(r+'/captures/components/container-images.txt','').
 if not images: images=['hashicorp/http-echo@sha256:2c213d6c05a0f68adfe9c7fe1a78a314e5c4fee783e2ee8592d49f10d0c4513f','curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7']
 runtime_config=r+'/runtime/runtime.config'
 uname=text(r+'/runtime/uname.txt')
+runtime_verified=os.path.isfile(runtime_config) and os.path.isfile(r+'/runtime/expected-runtime.diff') and os.path.getsize(r+'/runtime/expected-runtime.diff') == 0 and '# CONFIG_MODULES is not set' in text(runtime_config,'').splitlines() and not any(line.endswith('=m') for line in text(runtime_config,'').splitlines())
 match=__import__('re').search(r'-ablate-(CONFIG_[A-Z0-9_]+)$',config.get('profile',''))
 ablation_symbol=match.group(1) if match else os.environ.get('K3S_ABLATION_SYMBOL')
 run_type='ablation' if ablation_symbol else ('passing' if status == 'pass' else 'attempt')
@@ -62,7 +78,7 @@ if os.path.isfile(r+'/runtime/rootless-network-namespaces.txt'): observed_namesp
 if os.path.isfile(r+'/validation/core/core-result.json'): observed_namespaces.append('kubernetes_pod')
 prov={"schema_version":1,"experiment":{"id":rid,"timestamp_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"run_type":run_type,"profile":"k3s-"+p},
  "baseline":{"repository":config.get('baseline_repository'),"commit":config.get('baseline_commit'),"config_path":config.get('baseline_config_path'),"seed_config_sha256":h(r+'/config/baseline.seed.config'),"resolved_config_sha256":h(r+'/config/baseline.resolved.config')},
- "kernel":{"source_repository":config.get('kernel_source_repository'),"source_commit":config.get('kernel_source_commit'),"source_tag":config.get('kernel_source_tag'),"patch_sha256":config.get('kernel_patch_sha256'),"release":"6.1.158","architecture":config.get('architecture'),"modules":False,"profile_fragment_sha256":h(r+'/config/profile.fragment'),"resolved_config_sha256":h(r+'/config/profile.resolved.config'),"binary_sha256":h(r+'/kernel/vmlinux.bin'),"runtime_identity_verified":status=='pass'},
+ "kernel":{"source_repository":config.get('kernel_source_repository'),"source_commit":config.get('kernel_source_commit'),"source_tag":config.get('kernel_source_tag'),"patch_sha256":config.get('kernel_patch_sha256'),"release":"6.1.158","architecture":config.get('architecture'),"modules":False,"profile_fragment_sha256":h(r+'/config/profile.fragment'),"resolved_config_sha256":h(r+'/config/profile.resolved.config'),"binary_sha256":h(r+'/kernel/vmlinux.bin'),"runtime_identity_verified":runtime_verified},
  "builder":{"image_id":build.get('builder_image_id'),"dockerfile_sha256":h(shared+'/builder.Dockerfile'),"compiler":toolchain.get('compiler'),"linker":toolchain.get('linker'),"make":toolchain.get('make'),"pahole":toolchain.get('pahole'),"build_command":build.get('build_command'),"host_os":platform.platform(),"host_architecture":platform.machine()},
  "firecracker":{"version":"v1.16.1","binary_sha256":h(fc),"config_sha256":h(r+'/firecracker/config.json'),"boot_args":fc_config.get('boot-source',{}).get('boot_args'),"vcpu_count":fc_config.get('machine-config',{}).get('vcpu_count'),"memory_mib":fc_config.get('machine-config',{}).get('mem_size_mib')},
  "guest":{"distribution":"Debian Bookworm fixture, freshly K3s-provisioned","rootfs_source_sha256":h(source),"rootfs_sha256":rootfs.get('rootfs_copy_sha256_after_prepare'),"init":"systemd","cgroup_mode":"v2","uname":uname,"runtime_config_sha256":h(runtime_config) if os.path.isfile(runtime_config) else None,"runtime_config_artifact":"runtime/runtime.config"},
@@ -92,7 +108,7 @@ failure_source=text(r+'/captures/components/guest-run.log') or text(r+'/runtime/
 failure_detail=None
 if status != 'pass' and failure_source:
     lines=failure_source.splitlines()
-    relevant=[line for line in lines if __import__('re').search(r'error|fail|fatal|panic|timed out|not found|denied|unavailable',line,__import__('re').I)]
+    relevant=[line for line in lines if __import__('re').search(r'error|fail|fatal|panic|timed out|not found|denied|unavailable|terminated|cancel',line,__import__('re').I)]
     failure_detail=(relevant[0] if relevant else lines[-1])[:2000]
 result_status='pass' if status == 'pass' else ('fail' if os.path.isfile(r+'/captures/components/guest-run.log') else 'blocked')
 result={"schema_version":1,"experiment_id":rid,"status":result_status,"first_relevant_failure":failure_detail,"checks":[{"name":"core","result":"pass" if os.path.isfile(r+'/validation/core/core-result.json') else "not-completed"},{"name":"extended-policies","result":"pass" if os.path.isfile(r+'/validation/extended/extended-policy-result.json') else "not-completed"},{"name":"runtime-kernel-identity","result":"pass" if os.path.isfile(runtime_config) else "not-completed"}],"reachability":reachability,"overlay":{"backend":p,"classification":"initialization-only","evidence":relative(glob.glob(r+'/captures/overlay/*'))},"ablation":{"removed_symbol":ablation_symbol,"kconfig_collateral":collateral,"passing_run_id":passing_id,"validator_sha256_equal":validator_equal}}
