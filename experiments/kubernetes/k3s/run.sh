@@ -153,7 +153,10 @@ iptables -A FORWARD -i tap0 -o kexpk30 -m conntrack --ctstate ESTABLISHED,RELATE
 } >"$run/runtime/firecracker-launcher-network.txt"
 "$fc" --no-api --config-file "$run/firecracker/config.json" >"$run/serial.log" 2>&1 & fcpid=$!
 trap "kill $fcpid 2>/dev/null || true; wait $fcpid 2>/dev/null || true" EXIT
-ssh=(ssh -i "$run/runtime/ssh-key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=2 k3s@172.20.12.2)
+# Host-owned Fedora client configuration appears as overflow UID 65534 inside
+# this mapped user namespace and is therefore rejected by OpenSSH. The run
+# needs no host configuration; use only the explicit command-line settings.
+ssh=(ssh -F /dev/null -i "$run/runtime/ssh-key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=2 k3s@172.20.12.2)
 ssh_ready=false
 for _ in $(seq 1 180); do if "${ssh[@]}" true >/dev/null 2>&1; then ssh_ready=true; break; fi; sleep 1; done
 if [[ $ssh_ready != true ]]; then
@@ -163,7 +166,7 @@ fi
 set +e
 "${ssh[@]}" /opt/kernel-exp/k3s/guest-run.sh "$profile" /home/k3s/evidence
 guest_rc=$?
-scp -q -i "$run/runtime/ssh-key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -r k3s@172.20.12.2:/home/k3s/evidence/. "$run/"
+scp -q -F /dev/null -i "$run/runtime/ssh-key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -r k3s@172.20.12.2:/home/k3s/evidence/. "$run/"
 copy_rc=$?
 set -e
 if (( copy_rc != 0 )); then
