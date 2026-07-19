@@ -1,0 +1,60 @@
+{
+  "expanded_candidate_config_sha256": "5c2b2462e975c1758ca2170d18aac14c03600182ac2aac7da9828562810faa38",
+  "expanded_candidate_kernel_sha256": "5866ad3512fbb6d224b26dea7b4b58493124b5749c2e461987ca615ab0ba8f31",
+  "status_note": "Config preparation is complete. No ablation runtime has been queued. Runtime outcomes remain unobserved.",
+  "ablations": [
+    {
+      "removed_symbol": "CONFIG_NETFILTER_XT_MATCH_STATISTIC",
+      "resolved_collateral": [],
+      "config_path": "builds/minikube-ablations/netfilter-xt-match-statistic/config",
+      "build_status": "complete",
+      "kernel_sha256": "ec1bc9128b36363669a8f46c649b0db4ac8e6d4e5a2f546995fab101e440d917"
+    },
+    {
+      "removed_symbol": "CONFIG_NET_IPIP",
+      "resolved_collateral": [
+        {"symbol": "CONFIG_INET_TUNNEL", "before": "y", "after": "absent"},
+        {"symbol": "CONFIG_NET_FOU_IP_TUNNELS", "before": "n", "after": "absent"}
+      ],
+      "config_path": "builds/minikube-ablations/net-ipip/config",
+      "build_status": "not-started"
+    },
+    {
+      "removed_symbol": "CONFIG_IP_SET",
+      "resolved_collateral_summary": "All IP_SET menu entries disappear, including directly retained y requests CONFIG_IP_SET_HASH_IP, CONFIG_IP_SET_HASH_IPPORT, CONFIG_IP_SET_HASH_NET, and CONFIG_NETFILTER_XT_SET. Their unresolved requests are preserved in config-delta.json as expected proof, not stripped from the fragment.",
+      "config_path": "builds/minikube-ablations/ip-set/config",
+      "build_status": "not-started"
+    },
+    {
+      "removed_symbol": "CONFIG_IP_SET_HASH_IP",
+      "resolved_collateral": [],
+      "config_path": "builds/minikube-ablations/ip-set-hash-ip/config",
+      "build_status": "not-started"
+    },
+    {
+      "removed_symbol": "CONFIG_IP_SET_HASH_NET",
+      "resolved_collateral": [],
+      "config_path": "builds/minikube-ablations/ip-set-hash-net/config",
+      "build_status": "not-started"
+    },
+    {
+      "removed_symbol": "CONFIG_NETFILTER_XT_SET",
+      "resolved_collateral": [],
+      "config_path": "builds/minikube-ablations/netfilter-xt-set/config",
+      "build_status": "not-started"
+    },
+    {
+      "removed_symbol": "CONFIG_IP_NF_MATCH_RPFILTER",
+      "resolved_collateral": [],
+      "config_path": "builds/minikube-ablations/ip-nf-match-rpfilter/config",
+      "build_status": "not-started"
+    },
+    {
+      "removed_symbol": "CONFIG_IP_SET_HASH_IPPORT",
+      "resolved_collateral": [],
+      "config_path": "builds/minikube-ablations/ip-set-hash-ipport/config",
+      "build_status": "not-started",
+      "independent_runtime_evidence": "minikube-base-pass-03 omitted this symbol, passed core, then failed the unchanged extended named-port case with repeated missing hash:ip,port errors"
+    }
+  ]
+}
