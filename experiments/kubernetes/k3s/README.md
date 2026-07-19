@@ -8,8 +8,11 @@ never make a cross-node datapath claim.
 
 Prerequisites are the paths bound in `run.sh`, Docker for rootfs customization,
 `slirp4netns`, unprivileged user namespaces, writable `/dev/kvm`, and built
-kernel/config artifact directories. No source rootfs is modified. Each run uses `cp --reflink=always`,
-records hashes of source and copy, and holds
+kernel/config artifact directories. No source rootfs is modified. Each run uses
+`cp --reflink=auto --sparse=always`: local filesystems may share reflinked
+blocks, while filesystems such as NFS receive a sparse independent copy. The
+copy command and destination filesystem are recorded without asserting that
+physical sharing occurred. Each run records hashes of source and copy and holds
 `/tmp/fc-kernels-exp-runtime.lock` throughout runtime activity. The privileged
 Docker helper only customizes that copy. Apt installs from the image's Debian
 Bookworm repositories and records exact package versions inside the image and

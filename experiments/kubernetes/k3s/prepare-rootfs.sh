@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-usage() { echo "usage: $0 <reflink-rootfs-copy> <k3s-binary> <ssh-public-key> <resolved-config> <metadata-json>" >&2; exit 2; }
+usage() { echo "usage: $0 <per-run-rootfs-copy> <k3s-binary> <ssh-public-key> <resolved-config> <metadata-json>" >&2; exit 2; }
 [[ $# == 5 ]] || usage
 image=$(realpath -- "$1"); k3s=$(realpath -- "$2"); pub=$(realpath -- "$3"); config=$(realpath -- "$4"); metadata=$5
 [[ -f $image && -f $k3s && -f $pub && -f $config ]] || usage
@@ -14,7 +14,7 @@ helper_image=debian:bookworm-slim@sha256:63a496b5d3b99214b39f5ed70eb71a61e590a77
 docker image inspect "$helper_image" >/dev/null 2>&1 || docker pull "$helper_image" >/dev/null
 helper_image_id=$(docker image inspect "$helper_image" --format '{{.Id}}')
 
-# The source fixture is never mounted: the caller supplies its per-run reflink.
+# The source fixture is never mounted: the caller supplies its per-run copy.
 docker run --rm --privileged --security-opt label=disable \
   -v "$image_dir:/image" -v "$k3s:/inputs/k3s:ro" -v "$pub:/inputs/key.pub:ro" -v "$config:/inputs/profile.resolved.config:ro" \
   -v "$exp:/inputs/experiment:ro" "$helper_image" bash -Eeuo pipefail -c '

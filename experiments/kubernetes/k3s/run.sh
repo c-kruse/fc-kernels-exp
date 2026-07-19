@@ -135,7 +135,24 @@ exec > >(tee -a "$run/runtime/adapter.log") 2>&1
 # Install the result trap before any run mutation so provisioning and other
 # prelaunch failures retain the observable provenance and exact failure.
 cp -a "$config"/. "$run/config/"; cp -a "$kernel_dir"/. "$run/kernel/"
-cp --reflink=always "$source_rootfs" "$run/rootfs.ext4"
+cp --reflink=auto --sparse=always "$source_rootfs" "$run/rootfs.ext4"
+python3 - "$source_rootfs" "$run/rootfs.ext4" "$run/runtime/rootfs-copy.json" <<'PY'
+import json, subprocess, sys
+source, destination, output = sys.argv[1:]
+data = {
+    "command": "cp --reflink=auto --sparse=always SOURCE DESTINATION",
+    "source": source,
+    "destination": destination,
+    "destination_filesystem": subprocess.check_output(
+        ["stat", "-f", "-c", "%T", destination], text=True
+    ).strip(),
+    "reflink_mode": "auto; physical block sharing is not asserted",
+    "sparse_mode": "always",
+}
+with open(output, "w", encoding="utf-8") as stream:
+    json.dump(data, stream, indent=2, sort_keys=True)
+    stream.write("\n")
+PY
 sha256sum "$source_rootfs" "$run/rootfs.ext4" >"$run/rootfs.SHA256SUMS"
 ssh-keygen -q -t ed25519 -N '' -f "$run/runtime/ssh-key"
 "$script_dir/prepare-rootfs.sh" "$run/rootfs.ext4" "$k3s" "$run/runtime/ssh-key.pub" \
