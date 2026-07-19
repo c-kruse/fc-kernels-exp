@@ -28,6 +28,12 @@ chroot "$m" apt-get update
 DEBIAN_FRONTEND=noninteractive chroot "$m" apt-get install -y --no-install-recommends \
   openssh-server rootlesskit slirp4netns uidmap dbus-user-session fuse-overlayfs \
   iproute2 iptables nftables ipset wireguard-tools curl ca-certificates python3 procps util-linux
+# The fixture may carry numeric ownership that is meaningful only in its
+# original image. OpenSSH rejects included client configuration unless every
+# path is root-owned and non-writable by group/other.
+chown 0:0 "$m/etc/ssh" "$m/etc/ssh/ssh_config" "$m/etc/ssh/ssh_config.d"
+find "$m/etc/ssh/ssh_config.d" -type f -exec chown 0:0 {} + -exec chmod 0644 {} +
+chmod 0755 "$m/etc/ssh" "$m/etc/ssh/ssh_config.d"; chmod 0644 "$m/etc/ssh/ssh_config"
 chroot "$m" useradd -m -u 1000 -s /bin/bash k3s
 echo k3s:100000:65536 >>"$m/etc/subuid"; echo k3s:100000:65536 >>"$m/etc/subgid"
 mkdir -p "$m/home/k3s/.ssh" "$m/opt/kernel-exp/config"; cat /inputs/key.pub >"$m/home/k3s/.ssh/authorized_keys"
