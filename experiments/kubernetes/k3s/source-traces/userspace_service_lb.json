@@ -1,0 +1,36 @@
+{
+  "classification": "source-inferred",
+  "component": {
+    "dependency_version": "v1.36.2+k3s1",
+    "distribution_version": "K3s v1.36.2+k3s1",
+    "name": "K3s ServiceLB",
+    "source_permalink": "https://github.com/k3s-io/k3s/blob/01b6f04aaa69e8b09303f0393d4b4f1811da23aa/pkg/cloudprovider/servicelb.go#L405-L450"
+  },
+  "configuration": {
+    "additional_source_permalinks": [
+      "https://github.com/k3s-io/k3s/blob/01b6f04aaa69e8b09303f0393d4b4f1811da23aa/pkg/cloudprovider/servicelb.go#L228-L258",
+      "https://github.com/k3s-io/k3s/blob/01b6f04aaa69e8b09303f0393d4b4f1811da23aa/pkg/rootlessports/controller.go#L130-L162"
+    ],
+    "owner": "K3s ServiceLB",
+    "source_status": "observed source at immutable commit; runtime and ablation evidence populated per run"
+  },
+  "evidence": {
+    "ablation_performed": false,
+    "failure_artifact": "PENDING_PER_ABLATION_RUN",
+    "failure_without": "LoadBalancer remains without a ready svclb DaemonSet/ingress exposure",
+    "passing_artifact": "PENDING_PER_PASSING_RUN",
+    "passing_kernel_sha256": "PENDING_PER_PASSING_RUN"
+  },
+  "kconfig": {
+    "collateral_when_removed": [],
+    "requested": "not directly requested / userspace",
+    "resolved": "PENDING_PER_CONFIG_RUN",
+    "selected_dependencies": []
+  },
+  "kernel_operation": {
+    "kernel_facility": "userspace ServiceLB exposure plus kube-proxy/host ports",
+    "userspace_rule_or_operation": "LoadBalancer Service creates a klipper-lb DaemonSet and patches status from ready pods"
+  },
+  "profile": "both",
+  "symbol": "USERSPACE_SERVICE_LB"
+}

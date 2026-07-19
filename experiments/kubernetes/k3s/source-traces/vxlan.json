@@ -1,0 +1,36 @@
+{
+  "classification": "tested-profile requirement",
+  "component": {
+    "dependency_version": "v0.28.4",
+    "distribution_version": "K3s v1.36.2+k3s1",
+    "name": "Flannel",
+    "source_permalink": "https://github.com/flannel-io/flannel/blob/3adfe3e04407869b9f84be0a68a6cebb73df9c6e/pkg/backend/vxlan/device.go#L59-L86"
+  },
+  "configuration": {
+    "additional_source_permalinks": [
+      "https://github.com/flannel-io/flannel/blob/3adfe3e04407869b9f84be0a68a6cebb73df9c6e/pkg/backend/vxlan/device.go#L185-L194",
+      "https://github.com/flannel-io/flannel/blob/3adfe3e04407869b9f84be0a68a6cebb73df9c6e/pkg/backend/vxlan/vxlan_network.go#L350-L378"
+    ],
+    "owner": "Flannel",
+    "source_status": "observed source at immutable commit; runtime and ablation evidence populated per run"
+  },
+  "evidence": {
+    "ablation_performed": false,
+    "failure_artifact": "PENDING_PER_ABLATION_RUN",
+    "failure_without": "Flannel cannot create its VXLAN link; no VXLAN overlay datapath exists",
+    "passing_artifact": "PENDING_PER_PASSING_RUN",
+    "passing_kernel_sha256": "PENDING_PER_PASSING_RUN"
+  },
+  "kconfig": {
+    "collateral_when_removed": [],
+    "requested": "direct fragment assignment",
+    "resolved": "PENDING_PER_CONFIG_RUN",
+    "selected_dependencies": []
+  },
+  "kernel_operation": {
+    "kernel_facility": "VXLAN netdevice, FDB and route datapath",
+    "userspace_rule_or_operation": "netlink.LinkAdd(Vxlan); NeighSet(AF_BRIDGE) FDB; RouteReplace for remote pod subnet"
+  },
+  "profile": "vxlan",
+  "symbol": "CONFIG_VXLAN"
+}

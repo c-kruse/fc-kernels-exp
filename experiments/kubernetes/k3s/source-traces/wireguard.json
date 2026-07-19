@@ -1,0 +1,36 @@
+{
+  "classification": "selected dependency",
+  "component": {
+    "dependency_version": "v0.28.4",
+    "distribution_version": "K3s v1.36.2+k3s1",
+    "name": "Flannel",
+    "source_permalink": "https://github.com/flannel-io/flannel/blob/3adfe3e04407869b9f84be0a68a6cebb73df9c6e/pkg/backend/wireguard/device.go#L135-L167"
+  },
+  "configuration": {
+    "additional_source_permalinks": [
+      "https://github.com/flannel-io/flannel/blob/3adfe3e04407869b9f84be0a68a6cebb73df9c6e/pkg/backend/wireguard/device.go#L237-L263",
+      "https://github.com/flannel-io/flannel/blob/3adfe3e04407869b9f84be0a68a6cebb73df9c6e/pkg/backend/wireguard/device.go#L280-L320"
+    ],
+    "owner": "Flannel",
+    "source_status": "observed source at immutable commit; runtime and ablation evidence populated per run"
+  },
+  "evidence": {
+    "ablation_performed": false,
+    "failure_artifact": "PENDING_PER_ABLATION_RUN",
+    "failure_without": "Flannel cannot create/configure the wireguard-native link or peers",
+    "passing_artifact": "PENDING_PER_PASSING_RUN",
+    "passing_kernel_sha256": "PENDING_PER_PASSING_RUN"
+  },
+  "kconfig": {
+    "collateral_when_removed": [],
+    "requested": "not directly requested / userspace",
+    "resolved": "PENDING_PER_CONFIG_RUN",
+    "selected_dependencies": []
+  },
+  "kernel_operation": {
+    "kernel_facility": "in-kernel WireGuard netdevice and encrypted tunnel",
+    "userspace_rule_or_operation": "netlink wireguard link plus wgctrl ConfigureDevice; peers use endpoint and AllowedIPs"
+  },
+  "profile": "wireguard-native",
+  "symbol": "CONFIG_WIREGUARD"
+}

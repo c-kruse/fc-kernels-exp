@@ -1,0 +1,32 @@
+{
+  "classification": "tested-profile requirement",
+  "component": {
+    "dependency_version": "v2.6.3-k3s1",
+    "distribution_version": "K3s v1.36.2+k3s1",
+    "name": "K3s embedded kube-router",
+    "source_permalink": "https://github.com/k3s-io/kube-router/blob/b10430db10865ddd989bace8864c0cde31464d80/pkg/controllers/netpol/network_policy_controller.go#L785-L800"
+  },
+  "configuration": {
+    "owner": "K3s embedded kube-router",
+    "source_status": "observed source at immutable commit; runtime and ablation evidence populated per run"
+  },
+  "evidence": {
+    "ablation_performed": false,
+    "failure_artifact": "PENDING_PER_ABLATION_RUN",
+    "failure_without": "controller fatally reports failed ipset initialization or cannot restore policy sets",
+    "passing_artifact": "PENDING_PER_PASSING_RUN",
+    "passing_kernel_sha256": "PENDING_PER_PASSING_RUN"
+  },
+  "kconfig": {
+    "collateral_when_removed": [],
+    "requested": "direct fragment assignment",
+    "resolved": "PENDING_PER_CONFIG_RUN",
+    "selected_dependencies": []
+  },
+  "kernel_operation": {
+    "kernel_facility": "kernel ipset core",
+    "userspace_rule_or_operation": "ipset Save startup/cleanup check and policy set lifecycle"
+  },
+  "profile": "both",
+  "symbol": "CONFIG_IP_SET"
+}

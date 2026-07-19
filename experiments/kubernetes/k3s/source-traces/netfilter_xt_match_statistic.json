@@ -1,0 +1,32 @@
+{
+  "classification": "tested-profile requirement",
+  "component": {
+    "dependency_version": "Kubernetes v1.36.2-k3s1",
+    "distribution_version": "K3s v1.36.2+k3s1",
+    "name": "kube-proxy",
+    "source_permalink": "https://github.com/kubernetes/kubernetes/blob/5ecab45c278646c9134b656fee70e891da51d0cb/pkg/proxy/iptables/proxier.go#L1469-L1488"
+  },
+  "configuration": {
+    "owner": "kube-proxy",
+    "source_status": "observed source at immutable commit; runtime and ablation evidence populated per run"
+  },
+  "evidence": {
+    "ablation_performed": false,
+    "failure_artifact": "PENDING_PER_ABLATION_RUN",
+    "failure_without": "iptables-restore reports an unavailable statistic match and service endpoint load-balancing rules cannot be installed",
+    "passing_artifact": "PENDING_PER_PASSING_RUN",
+    "passing_kernel_sha256": "PENDING_PER_PASSING_RUN"
+  },
+  "kconfig": {
+    "collateral_when_removed": [],
+    "requested": "direct fragment assignment",
+    "resolved": "PENDING_PER_CONFIG_RUN",
+    "selected_dependencies": []
+  },
+  "kernel_operation": {
+    "kernel_facility": "xt_statistic probabilistic packet match",
+    "userspace_rule_or_operation": "-m statistic --mode random --probability for all but the final endpoint"
+  },
+  "profile": "both",
+  "symbol": "CONFIG_NETFILTER_XT_MATCH_STATISTIC"
+}
