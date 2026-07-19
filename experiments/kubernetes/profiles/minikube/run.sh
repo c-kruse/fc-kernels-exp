@@ -53,12 +53,19 @@ sha256sum "$runtime/rootfs.ext4" | awk '{print $1}' >"$runtime/rootfs-input.sha2
 
 "$exp/scripts/render-firecracker-config.py" --output "$run/firecracker/config.json" \
   --tap kexpmk0 --mac 06:00:ac:14:0d:02 --kernel /vm/vmlinux.bin --rootfs /vm/rootfs.ext4
-cut -d' ' -f1 /proc/uptime >"$run/measurements/firecracker-start.monotonic-seconds"
+cat >"$run/measurements/timing-method.txt" <<'EOF'
+The host monotonic Firecracker-start marker is recorded inside the acquired
+runtime lock immediately before exec. Guest userspace-ready and cluster-ready
+are guest /proc/uptime values, with guest boot defined as t=0; boot-to-userspace
+and boot-to-cluster durations therefore use one guest clock domain and do not
+mix host and guest monotonic epochs.
+EOF
 set +e
 flock /tmp/fc-kernels-exp-runtime.lock docker run --rm --name "kexp-minikube-$run_id" \
   --privileged --security-opt seccomp=unconfined --security-opt label=disable --device /dev/kvm \
   -v "$kernel:/vm/vmlinux.bin:ro" -v "$runtime/rootfs.ext4:/vm/rootfs.ext4" \
   -v "$fc:/usr/local/bin/firecracker:ro" -v "$run/firecracker/config.json:/vm/config.json:ro" \
+  -v "$run/measurements:/measurements" \
   fc-kind-helper:bookworm bash -Eeuo pipefail -c '
     ip tuntap add dev kexpmk0 mode tap
     ip addr add 172.20.13.1/24 dev kexpmk0
@@ -68,6 +75,7 @@ flock /tmp/fc-kernels-exp-runtime.lock docker run --rm --name "kexp-minikube-$ru
     nft "add chain ip kexp_minikube postrouting { type nat hook postrouting priority srcnat; policy accept; }"
     nft "add chain ip kexp_minikube forward { type filter hook forward priority filter; policy accept; }"
     nft add rule ip kexp_minikube postrouting oifname eth0 ip saddr 172.20.13.0/24 masquerade
+    cut -d" " -f1 /proc/uptime >/measurements/firecracker-start.host-monotonic-seconds
     exec /usr/local/bin/firecracker --no-api --config-file /vm/config.json
   ' 2>&1 | tee "$run/serial.log"
 fc_rc=${PIPESTATUS[0]}

@@ -22,13 +22,13 @@
   "evidence": {
     "failure_without": "Observed in minikube-base-pass-03: the unchanged core validator passed, then the unchanged extended validator's first named-port case failed while the kernel repeatedly logged 'Can't find ip_set type hash:ip,port'.",
     "failure_artifact": "results/runs/minikube-base-pass-03/serial.log; results/runs/minikube-base-pass-03/validation/extended/extended-policy-validation.log; results/runs/minikube-base-pass-03/validation/profile/extended-dataplane-watch.txt; results/runs/minikube-base-pass-03/validation/profile/shared-validator-status.json",
-    "passing_kernel_sha256": "not established",
-    "passing_artifact": "none; named-port policy and ipset-save runtime evidence remain required",
-    "ablation_performed": false
+    "passing_kernel_sha256": "5866ad3512fbb6d224b26dea7b4b58493124b5749c2e461987ca615ab0ba8f31",
+    "passing_artifact": "results/runs/minikube-named-pass-03/validation/extended/extended-policy-validation.log (named-port create/probe/delete completed); validation/profile/named-port-felix-ipset-excerpt.log observes IP_AND_PORT members, setType=hash:ip,port, selector hash:net, and the generated named-port policy reference",
+    "ablation_performed": true
   },
   "kconfig": {
     "requested": "CONFIG_IP_SET_HASH_IPPORT=y only in experiments/kubernetes/profiles/minikube-calico-named-port.fragment",
-    "resolved": "not established by this source-only artifact",
+    "resolved": "CONFIG_IP_SET_HASH_IPPORT=y in minikube-named-pass-03 runtime config SHA-256 5c2b2462e975c1758ca2170d18aac14c03600182ac2aac7da9828562810faa38",
     "selected_dependencies": [],
     "collateral_when_removed": []
   }

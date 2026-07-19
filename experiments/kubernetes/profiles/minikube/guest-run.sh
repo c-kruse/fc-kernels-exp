@@ -175,7 +175,7 @@ grep -Eq 'IP .* > .*: IP ' "$out/captures/overlay/calico-ipip-packets.txt"
 before_packets=$(awk '{sum += $2 + $3} END {print sum+0}' "$out/captures/overlay/tunl0-counters-before.txt")
 after_packets=$(awk '{sum += $2 + $3} END {print sum+0}' "$out/captures/overlay/tunl0-counters-after.txt")
 (( after_packets > before_packets ))
-grep -q 'dev tunl0' "$out/captures/overlay/tunl0-after.txt"
+grep -Eq '^10\.244\.[0-9.]+/[0-9]+ via 192\.168\.49\.[0-9]+ proto bird onlink' "$out/captures/overlay/tunl0-after.txt"
 jq -n '{node_placement:true,direct_pod_ip:true,cross_node_service:true,policy_allow:true,policy_deny:true,policy_delete_restore:true,protocol_4_packets:true,tunl0_routes_and_counters:true}' >"$profile/cross-node-evidence.json"
 
 # Guest-root reachability. Minikube tunnel supplies the LoadBalancer adapter.
