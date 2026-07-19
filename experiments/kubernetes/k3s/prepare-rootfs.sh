@@ -22,6 +22,7 @@ img=/image/'"$image_base"'; m=$(mktemp -d); trap "umount $m 2>/dev/null || true;
 mount -o loop "$img" "$m"
 mount --bind /dev "$m/dev"; mount -t proc proc "$m/proc"; mount -t sysfs sys "$m/sys"
 trap "umount -R $m/dev $m/proc $m/sys 2>/dev/null || true; umount $m 2>/dev/null || true; rmdir $m" EXIT
+rm -f "$m/etc/resolv.conf"
 cp /etc/resolv.conf "$m/etc/resolv.conf"
 chroot "$m" apt-get update
 DEBIAN_FRONTEND=noninteractive chroot "$m" apt-get install -y --no-install-recommends \
