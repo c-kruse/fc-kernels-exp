@@ -7,6 +7,7 @@ builds=$repo/builds/minikube
 base=$builds/rootfs-base.ext4
 minikube=$builds/downloads/minikube-linux-amd64
 output=${1:-$builds/rootfs-minikube.ext4}
+output=$(realpath -m -- "$output")
 
 [[ -f $base && -f $minikube ]] || {
   echo "error: expected $base and $minikube" >&2
