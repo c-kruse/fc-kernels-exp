@@ -1,0 +1,35 @@
+{
+  "symbol": "CONFIG_IP_NF_MATCH_RPFILTER",
+  "classification": "source-inferred",
+  "profile": "Minikube v1.38.1 Docker driver + bundled Calico v3.31.3",
+  "component": {
+    "name": "Calico Felix static raw-table anti-spoof rules",
+    "distribution_version": "Minikube v1.38.1",
+    "dependency_version": "Calico v3.31.3",
+    "source_permalink": "https://github.com/projectcalico/calico/blob/2e3c880bcabff580ddd7a08340878ede207f37be/felix/rules/static.go#L1350-L1429"
+  },
+  "configuration": {
+    "raw_table_path": "felix/rules/static.go:1350-1384 builds ChainRawPrerouting and applies RPFilter to workload packets to prevent IP spoofing; lines 1387-1429 construct the failed-RPF drop rule.",
+    "rendered_match": "felix/iptables/match_builder.go:131-134 renders RPFCheckFailed as -m rpfilter --invert --validmark.",
+    "file_sha256": "static.go 55a262d440e29cd4aa945162e99f7bb8828f015f957e9f6444300ac1201c60af; match_builder.go 83de2a697c2eb349ba6e7a31eca24726c6468da2777d28775896251aedf65df3",
+    "claim_scope": "Source-inferred Felix static-rule behavior. This does not claim that an experiment captured the raw-table rule or tested spoofing.",
+    "attack_surface": "Adds IPv4 rpfilter packet matching in the raw table. It is a defensive anti-spoof primitive but still additional reachable netfilter code; CONFIG_MODULES=n prevents later module loading, not use of the built-in matcher."
+  },
+  "kernel_operation": {
+    "userspace_rule_or_operation": "Felix places an inverted validmark rpfilter match in its raw PREROUTING chain and drops failed checks for workload-originated traffic.",
+    "kernel_facility": "IPv4 xt_rpfilter match in the raw table"
+  },
+  "evidence": {
+    "failure_without": "Not established by ablation; expected loss/rejection of Felix's static anti-spoof rule is not presented as observed fact.",
+    "failure_artifact": "none; source trace only",
+    "passing_kernel_sha256": "not established",
+    "passing_artifact": "none; runtime raw-table capture and spoof test remain required",
+    "ablation_performed": false
+  },
+  "kconfig": {
+    "requested": "CONFIG_IP_NF_MATCH_RPFILTER=y in experiments/kubernetes/profiles/minikube-calico.fragment",
+    "resolved": "not established by this source-only artifact",
+    "selected_dependencies": [],
+    "collateral_when_removed": []
+  }
+}

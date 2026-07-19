@@ -1,0 +1,36 @@
+{
+  "symbol": "CONFIG_NET_IPIP",
+  "classification": "source-inferred",
+  "profile": "Minikube v1.38.1 Docker driver + bundled Calico v3.31.3",
+  "component": {
+    "name": "Minikube-bundled Calico manifest and Calico Felix (not the Docker driver)",
+    "distribution_version": "Minikube v1.38.1",
+    "dependency_version": "Calico v3.31.3",
+    "source_permalink": "https://github.com/kubernetes/minikube/blob/c93a4cb9311efc66b90d33ea03f75f2c4120e9b0/pkg/minikube/cni/calico.yaml#L7185-L7196"
+  },
+  "configuration": {
+    "manifest_evidence": "pkg/minikube/cni/calico.yaml:7188-7193 sets CALICO_IPV4POOL_IPIP=Always and CALICO_IPV4POOL_VXLAN=Never (file SHA-256 c7c07205a2c973f1537364785dcd1045880e7faa69796980ccc55cf075049090).",
+    "felix_evidence": "Calico felix/calc/encapsulation_resolver.go:31-34 calculates whether IPIP/VXLAN encapsulation is enabled from pools; felix/fv/ipip_test.go:71-88 identifies tunl0 as created when Felix enables IPIP.",
+    "felix_permalink": "https://github.com/projectcalico/calico/blob/2e3c880bcabff580ddd7a08340878ede207f37be/felix/calc/encapsulation_resolver.go#L31-L34",
+    "tunl0_permalink": "https://github.com/projectcalico/calico/blob/2e3c880bcabff580ddd7a08340878ede207f37be/felix/fv/ipip_test.go#L71-L88",
+    "claim_scope": "The immutable sources establish Calico/Felix's configured IPIP path and expected tunl0 device, not that this experiment observed tunl0, routes, or protocol-4 packets.",
+    "attack_surface": "Builds the IPv4-in-IPv4 tunnel implementation into the kernel. CONFIG_MODULES=n prevents runtime module loading, but this built-in parser remains reachable by suitable traffic/configuration; no categorical safety claim is made."
+  },
+  "kernel_operation": {
+    "userspace_rule_or_operation": "Calico's Always IPIP pool causes Felix's IPIP dataplane path to use tunl0; VXLAN is explicitly Never.",
+    "kernel_facility": "IPv4 IP-in-IP tunnel device and protocol-4 encapsulation/decapsulation"
+  },
+  "evidence": {
+    "failure_without": "Not established by ablation; source implies failure to provide the configured IPIP dataplane/tunl0, but runtime collateral is unknown.",
+    "failure_artifact": "none; source trace only",
+    "passing_kernel_sha256": "not established; no runtime result is bound",
+    "passing_artifact": "none; two-node tunl0 routes and protocol-4 packet capture remain required",
+    "ablation_performed": false
+  },
+  "kconfig": {
+    "requested": "CONFIG_NET_IPIP=y in experiments/kubernetes/profiles/minikube-calico.fragment",
+    "resolved": "not established by this source-only artifact",
+    "selected_dependencies": [],
+    "collateral_when_removed": []
+  }
+}

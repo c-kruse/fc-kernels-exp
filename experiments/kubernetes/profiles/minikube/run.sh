@@ -23,10 +23,11 @@ docker image inspect fc-kind-helper:bookworm >/dev/null || {
   echo "error: fc-kind-helper:bookworm is required for TAP/NAT (see the existing rootfs builder)" >&2
   exit 1
 }
-mkdir -p "$run"/{config,kernel,firecracker,validation,captures,measurements} "$runtime"
+mkdir -p "$run"/{config,kernel,firecracker,validation,captures,measurements,source-traces} "$runtime"
 cp -a "$config_dir"/. "$run/config/"
 cp "$rootfs_customization" "$run/config/rootfs-customization.json"
 cp -a "$(dirname -- "$kernel")"/. "$run/kernel/"
+cp -a "$exp/profiles/minikube/source-traces"/. "$run/source-traces/"
 cp --reflink=always -- "$rootfs_base" "$runtime/rootfs.ext4"
 
 # Inject the run-bound resolved config without ever mounting on the unprivileged host.

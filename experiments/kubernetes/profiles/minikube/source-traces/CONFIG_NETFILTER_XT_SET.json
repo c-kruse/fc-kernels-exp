@@ -1,0 +1,34 @@
+{
+  "symbol": "CONFIG_NETFILTER_XT_SET",
+  "classification": "source-inferred",
+  "profile": "Minikube v1.38.1 Docker driver + bundled Calico v3.31.3",
+  "component": {
+    "name": "Calico Felix iptables renderer",
+    "distribution_version": "Minikube v1.38.1",
+    "dependency_version": "Calico v3.31.3",
+    "source_permalink": "https://github.com/projectcalico/calico/blob/2e3c880bcabff580ddd7a08340878ede207f37be/felix/iptables/match_builder.go#L238-L270"
+  },
+  "configuration": {
+    "source_evidence": "felix/iptables/match_builder.go:238-270 renders source/destination IP-set matches as -m set [!] --match-set <name> src|dst; felix/rules/policy.go consumes policy IP-set IDs.",
+    "test_evidence": "felix/rules/policy_test.go:46-51 and 78-83 expect -m set --match-set rules for source and destination sets.",
+    "claim_scope": "Source-inferred Felix iptables behavior, not Docker-driver behavior and not a runtime iptables-save observation.",
+    "attack_surface": "Adds xt_set matching that connects iptables traversal to ipset lookups. CONFIG_MODULES=n blocks loading additional xtables modules but leaves this requested built-in path reachable."
+  },
+  "kernel_operation": {
+    "userspace_rule_or_operation": "Felix renders iptables -m set --match-set references to its ipsets.",
+    "kernel_facility": "xt_set iptables match"
+  },
+  "evidence": {
+    "failure_without": "Not established by ablation; generated -m set rules are expected to be rejected/unavailable without xt_set.",
+    "failure_artifact": "none; source trace only",
+    "passing_kernel_sha256": "not established",
+    "passing_artifact": "none; runtime iptables-save and ipset-save correlation remain required",
+    "ablation_performed": false
+  },
+  "kconfig": {
+    "requested": "CONFIG_NETFILTER_XT_SET=y in experiments/kubernetes/profiles/minikube-calico.fragment",
+    "resolved": "not established by this source-only artifact",
+    "selected_dependencies": [],
+    "collateral_when_removed": []
+  }
+}
