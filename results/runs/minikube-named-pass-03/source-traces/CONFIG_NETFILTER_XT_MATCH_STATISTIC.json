@@ -1,0 +1,36 @@
+{
+  "symbol": "CONFIG_NETFILTER_XT_MATCH_STATISTIC",
+  "classification": "source-inferred",
+  "profile": "Minikube v1.38.1 Docker driver, Kubernetes v1.35.1, bundled Calico v3.31.3",
+  "component": {
+    "name": "kube-proxy (distribution owner: Kubernetes/Minikube, not Calico or the Docker driver)",
+    "distribution_version": "Minikube v1.38.1 / Kubernetes v1.35.1",
+    "dependency_version": "Linux xt_statistic",
+    "source_permalink": "https://github.com/kubernetes/kubernetes/blob/8fea90b45245ef5c8ba54e7ae044d3e777c22500/pkg/proxy/iptables/proxier.go#L1575-L1583"
+  },
+  "configuration": {
+    "source_commit": "8fea90b45245ef5c8ba54e7ae044d3e777c22500",
+    "source_lines": "pkg/proxy/iptables/proxier.go:1575-1583",
+    "file_sha256": "0119fd3b6f31b0b21854529711ac29ebeeac1956d97a667ee1a592a391f890c1",
+    "source_quote": "For every endpoint except the last, kube-proxy appends -m statistic --mode random --probability proxier.probability(numEndpoints-i).",
+    "claim_scope": "Source-inferred rule generation for kube-proxy iptables mode; this is not a Calico/CNI claim and is not observed runtime evidence.",
+    "attack_surface": "Enables the in-kernel xt_statistic packet matcher. CONFIG_MODULES=n prevents adding further match modules at runtime, but does not make this built-in matcher unreachable or establish that it is safe."
+  },
+  "kernel_operation": {
+    "userspace_rule_or_operation": "kube-proxy emits probabilistic KUBE-SVC endpoint-selection rules using -m statistic --mode random --probability.",
+    "kernel_facility": "xt_statistic random-mode packet matching"
+  },
+  "evidence": {
+    "failure_without": "Not established by source inspection; expected failure is rejection/unavailability of generated statistic rules, but no ablation result is claimed.",
+    "failure_artifact": "none; source trace only",
+    "passing_kernel_sha256": "not established; no runtime result is bound to this source trace",
+    "passing_artifact": "none; runtime iptables-save capture remains required",
+    "ablation_performed": false
+  },
+  "kconfig": {
+    "requested": "CONFIG_NETFILTER_XT_MATCH_STATISTIC=y in experiments/kubernetes/profiles/minikube-calico.fragment",
+    "resolved": "not established by this source-only artifact",
+    "selected_dependencies": [],
+    "collateral_when_removed": []
+  }
+}

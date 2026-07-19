@@ -1,0 +1,79 @@
+There are 70 section headers, starting at offset 0x23d33880:
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        ffffffff81000000 200000 e03d72 00  AX  0   0 4096
+  [ 2] .rela.text        RELA            0000000000000000 106c4688 9a3c08 18   I 67   1  8
+  [ 3] .rodata           PROGBITS        ffffffff82000000 1200000 2bf236 00  WA  0   0 4096
+  [ 4] .rela.rodata      RELA            0000000000000000 11068290 154a88 18   I 67   3  8
+  [ 5] .pci_fixup        PROGBITS        ffffffff822bf240 14bf240 000220 00   A  0   0 16
+  [ 6] .rela.pci_fixup   RELA            0000000000000000 111bcd18 000330 18   I 67   5  8
+  [ 7] __param           PROGBITS        ffffffff822bf460 14bf460 002760 00   A  0   0  8
+  [ 8] .rela__param      RELA            0000000000000000 111bd048 004668 18   I 67   7  8
+  [ 9] __modver          PROGBITS        ffffffff822c1bc0 14c1bc0 0001f8 00  WA  0   0  8
+  [10] .rela__modver     RELA            0000000000000000 111c16b0 0002a0 18   I 67   9  8
+  [11] __ex_table        PROGBITS        ffffffff822c1dc0 14c1dc0 002ed4 00   A  0   0  4
+  [12] .rela__ex_table   RELA            0000000000000000 111c1950 00bb50 18   I 67  11  8
+  [13] .notes            NOTE            ffffffff822c4c94 14c4c94 000088 00   A  0   0  4
+  [14] .rela.notes       RELA            0000000000000000 111cd4a0 000018 18   I 67  13  8
+  [15] .BTF              PROGBITS        ffffffff822c4d1c 14c4d1c 47d786 00   A  0   0  1
+  [16] .BTF_ids          PROGBITS        ffffffff827424a4 19424a4 0002e0 00   A  0   0  1
+  [17] .data             PROGBITS        ffffffff82800000 1a00000 245780 00  WA  0   0 8192
+  [18] .rela.data        RELA            0000000000000000 111cd4b8 111dc8 18   I 67  17  8
+  [19] __bug_table       PROGBITS        ffffffff82a45780 1c45780 017304 00  WA  0   0  1
+  [20] .rela__bug_table  RELA            0000000000000000 112df280 05cc10 18   I 67  19  8
+  [21] .vvar             PROGBITS        ffffffff82a5d000 1c5d000 001000 00  WA  0   0 16
+  [22] .data..percpu     PROGBITS        0000000000000000 1e00000 02cfe8 00  WA  0   0 4096
+  [23] .rela.data..percpu RELA            0000000000000000 1133be90 0001c8 18   I 67  22  8
+  [24] .init.text        PROGBITS        ffffffff82a8b000 1e8b000 04d616 00  AX  0   0 16
+  [25] .rela.init.text   RELA            0000000000000000 1133c058 099b28 18   I 67  24  8
+  [26] .altinstr_aux     PROGBITS        ffffffff82ad8616 1ed8616 001116 00  AX  0   0  1
+  [27] .rela.altinstr_aux RELA            0000000000000000 113d5b80 004458 18   I 67  26  8
+  [28] .init.data        PROGBITS        ffffffff82ada000 1eda000 204e78 00  WA  0   0 8192
+  [29] .rela.init.data   RELA            0000000000000000 113d9fd8 12b8e0 18   I 67  28  8
+  [30] .x86_cpu_dev.init PROGBITS        ffffffff82cdee78 20dee78 000028 00   A  0   0  8
+  [31] .rela.x86_cpu_dev.init RELA            0000000000000000 115058b8 000078 18   I 67  30  8
+  [32] .parainstructions PROGBITS        ffffffff82cdeea0 20deea0 000e20 00   A  0   0  8
+  [33] .rela.parainstructions RELA            0000000000000000 11505930 001530 18   I 67  32  8
+  [34] .retpoline_sites  PROGBITS        ffffffff82cdfcc0 20dfcc0 009700 00   A  0   0  1
+  [35] .rela.retpoline_sites RELA            0000000000000000 11506e60 038a00 18   I 67  34  8
+  [36] .return_sites     PROGBITS        ffffffff82ce93c0 20e93c0 044de8 00   A  0   0  1
+  [37] .rela.return_sites RELA            0000000000000000 1153f860 19d370 18   I 67  36  8
+  [38] .altinstructions  PROGBITS        ffffffff82d2e1a8 212e1a8 003a68 00   A  0   0  1
+  [39] .rela.altinstructions RELA            0000000000000000 116dcbd0 00e9a0 18   I 67  38  8
+  [40] .altinstr_replacement PROGBITS        ffffffff82d31c10 2131c10 001030 00  AX  0   0  1
+  [41] .rela.altinstr_replacement RELA            0000000000000000 116eb570 002d18 18   I 67  40  8
+  [42] .apicdrivers      PROGBITS        ffffffff82d32c40 2132c40 000020 00  WA  0   0  8
+  [43] .rela.apicdrivers RELA            0000000000000000 116ee288 000060 18   I 67  42  8
+  [44] .exit.text        PROGBITS        ffffffff82d32c60 2132c60 001dd1 00  AX  0   0  1
+  [45] .rela.exit.text   RELA            0000000000000000 116ee2e8 0063a8 18   I 67  44  8
+  [46] .smp_locks        PROGBITS        ffffffff82d35000 2135000 00a000 00   A  0   0  4
+  [47] .rela.smp_locks   RELA            0000000000000000 116f4690 03bc70 18   I 67  46  8
+  [48] .data_nosave      PROGBITS        ffffffff82d3f000 213f000 001000 00  WA  0   0  4
+  [49] .bss              NOBITS          ffffffff82d40000 2140000 2c0000 00  WA  0   0 4096
+  [50] .brk              NOBITS          ffffffff83000000 2140000 02c000 00  WA  0   0  1
+  [51] .debug_aranges    PROGBITS        0000000000000000 2140000 0282f0 00      0   0 16
+  [52] .rela.debug_aranges RELA            0000000000000000 11730300 02f070 18   I 67  51  8
+  [53] .debug_info       PROGBITS        0000000000000000 21682f0 a83a6d0 00      0   0  1
+  [54] .rela.debug_info  RELA            0000000000000000 1175f370 1057a8c8 18   I 67  53  8
+  [55] .debug_abbrev     PROGBITS        0000000000000000 c9a29c0 51c5b9 00      0   0  1
+  [56] .debug_line       PROGBITS        0000000000000000 cebef79 11cd695 00      0   0  1
+  [57] .rela.debug_line  RELA            0000000000000000 21cd9c38 896958 18   I 67  56  8
+  [58] .debug_frame      PROGBITS        0000000000000000 e08c610 2d8ed8 00      0   0  8
+  [59] .rela.debug_frame RELA            0000000000000000 22570590 272af0 18   I 67  58  8
+  [60] .debug_str        PROGBITS        0000000000000000 e3654e8 37013a 01  MS  0   0  1
+  [61] .debug_line_str   PROGBITS        0000000000000000 e6d5622 015f11 01  MS  0   0  1
+  [62] .debug_loclists   PROGBITS        0000000000000000 e6eb533 189ebf6 00      0   0  1
+  [63] .rela.debug_loclists RELA            0000000000000000 227e3080 1196988 18   I 67  62  8
+  [64] .debug_rnglists   PROGBITS        0000000000000000 ff8a129 35c292 00      0   0  1
+  [65] .rela.debug_rnglists RELA            0000000000000000 23979a08 3b9c10 18   I 67  64  8
+  [66] .comment          PROGBITS        0000000000000000 102e63bb 000027 01  MS  0   0  1
+  [67] .symtab           SYMTAB          0000000000000000 102e63e8 21b0d0 18     68 60745  8
+  [68] .strtab           STRTAB          0000000000000000 105014b8 1c31d0 00      0   0  1
+  [69] .shstrtab         STRTAB          0000000000000000 23d33618 000265 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), l (large), p (processor specific)

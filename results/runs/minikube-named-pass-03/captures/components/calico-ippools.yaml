@@ -1,0 +1,26 @@
+apiVersion: v1
+items:
+- apiVersion: crd.projectcalico.org/v1
+  kind: IPPool
+  metadata:
+    annotations:
+      projectcalico.org/metadata: '{"creationTimestamp":"2026-07-19T18:11:38Z"}'
+    creationTimestamp: "2026-07-19T18:11:38Z"
+    generation: 1
+    name: default-ipv4-ippool
+    resourceVersion: "609"
+    uid: 593d1cd9-4a22-4267-9906-ac9396fe00d3
+  spec:
+    allowedUses:
+    - Workload
+    - Tunnel
+    assignmentMode: Automatic
+    blockSize: 26
+    cidr: 10.244.0.0/16
+    ipipMode: Always
+    natOutgoing: true
+    nodeSelector: all()
+    vxlanMode: Never
+kind: List
+metadata:
+  resourceVersion: ""

@@ -1,0 +1,329 @@
+{
+  "effective_resolved_delta": [
+    {
+      "after": "y",
+      "before": "absent",
+      "symbol": "CONFIG_INET_TUNNEL"
+    },
+    {
+      "after": "y",
+      "before": "n",
+      "symbol": "CONFIG_IP_NF_MATCH_RPFILTER"
+    },
+    {
+      "after": "y",
+      "before": "n",
+      "symbol": "CONFIG_IP_SET"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_BITMAP_IP"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_BITMAP_IPMAC"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_BITMAP_PORT"
+    },
+    {
+      "after": "y",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_IP"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_IPMAC"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_IPMARK"
+    },
+    {
+      "after": "y",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_IPPORT"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_IPPORTIP"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_IPPORTNET"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_MAC"
+    },
+    {
+      "after": "y",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_NET"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_NETIFACE"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_NETNET"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_NETPORT"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_NETPORTNET"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_LIST_SET"
+    },
+    {
+      "after": "256",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_MAX"
+    },
+    {
+      "after": "y",
+      "before": "n",
+      "symbol": "CONFIG_NETFILTER_XT_MATCH_STATISTIC"
+    },
+    {
+      "after": "y",
+      "before": "absent",
+      "symbol": "CONFIG_NETFILTER_XT_SET"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_NET_EMATCH_IPSET"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_NET_FOU_IP_TUNNELS"
+    },
+    {
+      "after": "y",
+      "before": "n",
+      "symbol": "CONFIG_NET_IPIP"
+    }
+  ],
+  "invariants": {
+    "config_modules": "n",
+    "errors": [],
+    "module_valued_symbols": []
+  },
+  "kconfig_closure": [
+    {
+      "after": "y",
+      "before": "absent",
+      "symbol": "CONFIG_INET_TUNNEL"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_BITMAP_IP"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_BITMAP_IPMAC"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_BITMAP_PORT"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_IPMAC"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_IPMARK"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_IPPORTIP"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_IPPORTNET"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_MAC"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_NETIFACE"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_NETNET"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_NETPORT"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_NETPORTNET"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_LIST_SET"
+    },
+    {
+      "after": "256",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_MAX"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_NET_EMATCH_IPSET"
+    },
+    {
+      "after": "n",
+      "before": "absent",
+      "symbol": "CONFIG_NET_FOU_IP_TUNNELS"
+    }
+  ],
+  "requested": [
+    {
+      "baseline_resolved": "n",
+      "baseline_seed": "n",
+      "profile_resolved": "y",
+      "profile_seed": "y",
+      "requested": "y",
+      "symbol": "CONFIG_IP_NF_MATCH_RPFILTER"
+    },
+    {
+      "baseline_resolved": "n",
+      "baseline_seed": "n",
+      "profile_resolved": "y",
+      "profile_seed": "y",
+      "requested": "y",
+      "symbol": "CONFIG_IP_SET"
+    },
+    {
+      "baseline_resolved": "absent",
+      "baseline_seed": "absent",
+      "profile_resolved": "y",
+      "profile_seed": "y",
+      "requested": "y",
+      "symbol": "CONFIG_IP_SET_HASH_IP"
+    },
+    {
+      "baseline_resolved": "absent",
+      "baseline_seed": "absent",
+      "profile_resolved": "y",
+      "profile_seed": "y",
+      "requested": "y",
+      "symbol": "CONFIG_IP_SET_HASH_IPPORT"
+    },
+    {
+      "baseline_resolved": "absent",
+      "baseline_seed": "absent",
+      "profile_resolved": "y",
+      "profile_seed": "y",
+      "requested": "y",
+      "symbol": "CONFIG_IP_SET_HASH_NET"
+    },
+    {
+      "baseline_resolved": "n",
+      "baseline_seed": "n",
+      "profile_resolved": "y",
+      "profile_seed": "y",
+      "requested": "y",
+      "symbol": "CONFIG_NETFILTER_XT_MATCH_STATISTIC"
+    },
+    {
+      "baseline_resolved": "absent",
+      "baseline_seed": "absent",
+      "profile_resolved": "y",
+      "profile_seed": "y",
+      "requested": "y",
+      "symbol": "CONFIG_NETFILTER_XT_SET"
+    },
+    {
+      "baseline_resolved": "n",
+      "baseline_seed": "n",
+      "profile_resolved": "y",
+      "profile_seed": "y",
+      "requested": "y",
+      "symbol": "CONFIG_NET_IPIP"
+    }
+  ],
+  "seed_delta": [
+    {
+      "after": "y",
+      "before": "n",
+      "symbol": "CONFIG_IP_NF_MATCH_RPFILTER"
+    },
+    {
+      "after": "y",
+      "before": "n",
+      "symbol": "CONFIG_IP_SET"
+    },
+    {
+      "after": "y",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_IP"
+    },
+    {
+      "after": "y",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_IPPORT"
+    },
+    {
+      "after": "y",
+      "before": "absent",
+      "symbol": "CONFIG_IP_SET_HASH_NET"
+    },
+    {
+      "after": "y",
+      "before": "n",
+      "symbol": "CONFIG_NETFILTER_XT_MATCH_STATISTIC"
+    },
+    {
+      "after": "y",
+      "before": "absent",
+      "symbol": "CONFIG_NETFILTER_XT_SET"
+    },
+    {
+      "after": "y",
+      "before": "n",
+      "symbol": "CONFIG_NET_IPIP"
+    }
+  ]
+}

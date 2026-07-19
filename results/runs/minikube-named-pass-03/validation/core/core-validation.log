@@ -1,0 +1,19 @@
+node/minikube condition met
+node/minikube-m02 condition met
+namespace/kernel-exp created
+pod/backend-0 created
+pod/backend-1 created
+pod/backend-2 created
+pod/client-selected created
+pod/client-unselected created
+service/backend-clusterip created
+service/backend-nodeport created
+service/backend-loadbalancer created
+pod/backend-0 condition met
+pod/backend-1 condition met
+pod/backend-2 condition met
+pod/client-selected condition met
+pod/client-unselected condition met
+networkpolicy.networking.k8s.io/baseline-ingress created
+networkpolicy.networking.k8s.io "baseline-ingress" deleted
+PASS common core validation

@@ -1,0 +1,35 @@
+{
+  "symbol": "CONFIG_IP_SET_HASH_NET",
+  "classification": "source-inferred",
+  "profile": "Minikube v1.38.1 Docker driver + bundled Calico v3.31.3",
+  "component": {
+    "name": "Calico Felix CIDR/selector/pool ipsets",
+    "distribution_version": "Minikube v1.38.1",
+    "dependency_version": "Calico v3.31.3",
+    "source_permalink": "https://github.com/projectcalico/calico/blob/2e3c880bcabff580ddd7a08340878ede207f37be/felix/dataplane/linux/masq_mgr.go#L55-L73"
+  },
+  "configuration": {
+    "pool_mapping": "felix/dataplane/linux/masq_mgr.go:55-73 creates all-pools and NAT-outgoing masquerade-pools sets as hash:net.",
+    "cidr_selector_mapping": "felix/calc/rule_scanner.go:139-150 emits ordinary selector data as NET; felix/dataplane/ipsets/ipsets_mgr.go:101-104 maps NET to hash:net.",
+    "network_mapping": "felix/dataplane/linux/ipset_hosts_mgr.go:52-63 uses hash:net for configured network members.",
+    "claim_scope": "Source-inferred Felix behavior; exact runtime set population is not claimed.",
+    "attack_surface": "Adds hash:net CIDR set parsing/storage and lookup. CONFIG_MODULES=n blocks later module loading but not use of this built-in facility by privileged guest software."
+  },
+  "kernel_operation": {
+    "userspace_rule_or_operation": "Felix creates hash:net sets for selectors/CIDRs, pools, masquerade pools, and configured networks.",
+    "kernel_facility": "ipset hash:net type"
+  },
+  "evidence": {
+    "failure_without": "Not established by ablation; hash:net create operations would lack their kernel type.",
+    "failure_artifact": "none; source trace only",
+    "passing_kernel_sha256": "not established",
+    "passing_artifact": "none; runtime ipset-save remains required",
+    "ablation_performed": false
+  },
+  "kconfig": {
+    "requested": "CONFIG_IP_SET_HASH_NET=y in experiments/kubernetes/profiles/minikube-calico.fragment",
+    "resolved": "not established by this source-only artifact",
+    "selected_dependencies": [],
+    "collateral_when_removed": []
+  }
+}

@@ -1,0 +1,11 @@
+# Minikube v1.38.1 Docker driver + bundled Calico v3.31.3 (IPIP Always).
+CONFIG_NETFILTER_XT_MATCH_STATISTIC=y
+CONFIG_NET_IPIP=y
+CONFIG_IP_SET=y
+CONFIG_IP_SET_HASH_IP=y
+CONFIG_IP_SET_HASH_NET=y
+CONFIG_NETFILTER_XT_SET=y
+CONFIG_IP_NF_MATCH_RPFILTER=y
+# Conditional extension to minikube-calico.fragment. It is a requirement only
+# if the unchanged named-port policy test proves Calico creates hash:ip,port.
+CONFIG_IP_SET_HASH_IPPORT=y

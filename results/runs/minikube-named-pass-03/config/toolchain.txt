@@ -1,0 +1,4 @@
+compiler=gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+linker=GNU ld (GNU Binutils for Debian) 2.40
+make=GNU Make 4.3
+pahole=v1.24

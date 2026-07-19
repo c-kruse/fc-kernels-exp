@@ -1,0 +1,69 @@
+apiVersion: v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.244.205.194
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: minikube-m02
+    targetRef:
+      kind: Pod
+      name: backend-2
+      namespace: kernel-exp
+      uid: 74623ac8-e992-43c4-a792-ac62a53b5319
+  - addresses:
+    - 10.244.205.193
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: minikube-m02
+    targetRef:
+      kind: Pod
+      name: backend-1
+      namespace: kernel-exp
+      uid: c2e16962-f386-4b7d-b3ef-87f4a613820f
+  - addresses:
+    - 10.244.205.197
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: minikube-m02
+    targetRef:
+      kind: Pod
+      name: backend-0
+      namespace: kernel-exp
+      uid: d7eafe26-056e-4307-a93c-9bb32aafb1c5
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-07-19T18:14:03Z"
+    creationTimestamp: "2026-07-19T18:13:57Z"
+    generateName: backend-clusterip-
+    generation: 4
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: backend-clusterip
+    name: backend-clusterip-qsh6f
+    namespace: kernel-exp
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: backend-clusterip
+      uid: 8009181a-c72c-463e-9b50-a5383af197ba
+    resourceVersion: "957"
+    uid: 07b3361e-3d49-4160-b5a2-8eae77e1f958
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+kind: List
+metadata:
+  resourceVersion: ""

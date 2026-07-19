@@ -1,0 +1,17 @@
+unicast default via 192.168.49.1 dev eth0 table main proto boot scope global 
+blackhole 10.244.120.64/26 table main proto bird scope global 
+unicast 10.244.120.65 dev cali8ad6d7f272d table main proto boot scope link 
+unicast 10.244.120.66 dev cali14f5123d4dc table main proto boot scope link 
+unicast 10.244.120.67 dev caliecd6e9ab21b table main proto boot scope link 
+unicast 10.244.120.68 dev calib94c3eb6514 table main proto boot scope link 
+unicast 10.244.205.192/26 via 192.168.49.3 dev tunl0 table main proto bird scope global onlink 
+unicast 172.17.0.0/16 dev docker0 table main proto kernel scope link src 172.17.0.1 linkdown 
+unicast 192.168.49.0/24 dev eth0 table main proto kernel scope link src 192.168.49.2 
+local 10.244.120.64 dev tunl0 table local proto kernel scope host src 10.244.120.64 
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 
+local 172.17.0.1 dev docker0 table local proto kernel scope host src 172.17.0.1 
+broadcast 172.17.255.255 dev docker0 table local proto kernel scope link src 172.17.0.1 linkdown 
+local 192.168.49.2 dev eth0 table local proto kernel scope host src 192.168.49.2 
+broadcast 192.168.49.255 dev eth0 table local proto kernel scope link src 192.168.49.2 

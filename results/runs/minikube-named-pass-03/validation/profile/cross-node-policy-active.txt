@@ -1,0 +1,2 @@
+selected=allowed
+unselected=denied

@@ -1,0 +1,16 @@
+2: tunl0@NONE: <NOARP,UP,LOWER_UP> mtu 1480 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0 promiscuity 0  allmulti 0 minmtu 0 maxmtu 0 
+    ipip any remote any local any ttl inherit nopmtudisc addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+    RX:  bytes packets errors dropped  missed   mcast           
+         79467     753      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+        143703     742      0       0       0       0 
+10.244.205.192/26 via 192.168.49.3 proto bird onlink 
+2: tunl0@NONE: <NOARP,UP,LOWER_UP> mtu 1480 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0 promiscuity 0  allmulti 0 minmtu 0 maxmtu 0 
+    ipip any remote any local any ttl inherit nopmtudisc addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+    RX:  bytes packets errors dropped  missed   mcast           
+        143703     742      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+         79467     753      0       0       0       0 
+10.244.120.64/26 via 192.168.49.2 proto bird onlink 

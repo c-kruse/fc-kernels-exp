@@ -1,0 +1,2 @@
+OCI runtime exec failed: exec failed: unable to start container process: exec: "ipset": executable file not found in $PATH: unknown
+command failed (126): docker\ exec\ minikube\ ipset\ save

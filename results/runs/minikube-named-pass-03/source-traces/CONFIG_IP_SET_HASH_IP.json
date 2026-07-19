@@ -1,0 +1,35 @@
+{
+  "symbol": "CONFIG_IP_SET_HASH_IP",
+  "classification": "source-inferred",
+  "profile": "Minikube v1.38.1 Docker driver + bundled Calico v3.31.3",
+  "component": {
+    "name": "Calico Felix endpoint/host-address ipsets",
+    "distribution_version": "Minikube v1.38.1",
+    "dependency_version": "Calico v3.31.3",
+    "source_permalink": "https://github.com/projectcalico/calico/blob/2e3c880bcabff580ddd7a08340878ede207f37be/felix/dataplane/ipsets/ipsets_mgr.go#L96-L111"
+  },
+  "configuration": {
+    "generic_mapping": "felix/dataplane/ipsets/ipsets_mgr.go:96-111 maps IP updates to hash:ip.",
+    "host_mapping": "felix/dataplane/linux/hostip_mgr.go:94-102 creates the host-IP set as hash:ip.",
+    "selector_note": "RuleScanner selector sets are emitted as NET at felix/calc/rule_scanner.go:139-150, then mapped to hash:net; therefore this record does not incorrectly label selector sets hash:ip.",
+    "claim_scope": "Source-inferred Felix behavior, not observed runtime and not Docker-driver behavior.",
+    "attack_surface": "Adds hash:ip set parsing/storage and lookup. With CONFIG_MODULES=n it cannot be loaded later, but compiling it in makes it available to privileged in-guest netfilter configuration."
+  },
+  "kernel_operation": {
+    "userspace_rule_or_operation": "Felix materializes IP-typed endpoint updates and a host-interface address set as hash:ip.",
+    "kernel_facility": "ipset hash:ip type"
+  },
+  "evidence": {
+    "failure_without": "Not established by ablation; hash:ip create operations would lack their kernel type.",
+    "failure_artifact": "none; source trace only",
+    "passing_kernel_sha256": "not established",
+    "passing_artifact": "none; runtime set names/members remain required",
+    "ablation_performed": false
+  },
+  "kconfig": {
+    "requested": "CONFIG_IP_SET_HASH_IP=y in experiments/kubernetes/profiles/minikube-calico.fragment",
+    "resolved": "not established by this source-only artifact",
+    "selected_dependencies": [],
+    "collateral_when_removed": []
+  }
+}

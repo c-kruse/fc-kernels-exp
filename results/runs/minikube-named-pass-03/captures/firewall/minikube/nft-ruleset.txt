@@ -1,0 +1,739 @@
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+table ip nat {
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		 counter packets 781 bytes 63861 jump cali-PREROUTING
+		 counter packets 782 bytes 63921 jump KUBE-SERVICES
+		ip daddr 192.168.49.1 counter packets 1 bytes 83 jump DOCKER_OUTPUT
+		fib daddr type local counter packets 410 bytes 24681 jump DOCKER
+	}
+
+	chain INPUT {
+		type nat hook input priority 100; policy accept;
+	}
+
+	chain OUTPUT {
+		type nat hook output priority -100; policy accept;
+		 counter packets 1807 bytes 109576 jump cali-OUTPUT
+		 counter packets 1961 bytes 118892 jump KUBE-SERVICES
+		ip daddr 192.168.49.1 counter packets 105 bytes 7660 jump DOCKER_OUTPUT
+		ip daddr != 127.0.0.0/8 fib daddr type local counter packets 592 bytes 35520 jump DOCKER
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		 counter packets 2324 bytes 157569 jump KUBE-POSTROUTING
+		oifname != "docker0" ip saddr 172.17.0.0/16 counter packets 0 bytes 0 masquerade
+		ip daddr 192.168.49.1 counter packets 0 bytes 0 jump DOCKER_POSTROUTING
+		 counter packets 2075 bytes 142553 jump cali-POSTROUTING
+	}
+
+	chain DOCKER_OUTPUT {
+		ip daddr 192.168.49.1 tcp dport 53 counter packets 0 bytes 0 dnat to 127.0.0.11:42265
+		ip daddr 192.168.49.1 udp dport 53 counter packets 106 bytes 7743 dnat to 127.0.0.11:40264
+	}
+
+	chain DOCKER_POSTROUTING {
+		ip saddr 127.0.0.11 tcp sport 42265 counter packets 0 bytes 0 snat to 192.168.49.1:53
+		ip saddr 127.0.0.11 udp sport 40264 counter packets 0 bytes 0 snat to 192.168.49.1:53
+	}
+
+	chain DOCKER {
+	}
+
+	chain KUBE-KUBELET-CANARY {
+	}
+
+	chain KUBE-PROXY-CANARY {
+	}
+
+	chain KUBE-SERVICES {
+		meta l4proto tcp ip daddr 10.98.227.130  tcp dport 80 counter packets 0 bytes 0 jump KUBE-SVC-B6MG3F647IFY375L
+		meta l4proto tcp ip daddr 10.103.30.171  tcp dport 8080 counter packets 0 bytes 0 jump KUBE-SVC-QH5S3VDTBB22B662
+		meta l4proto tcp ip daddr 10.111.49.108  tcp dport 80 counter packets 0 bytes 0 jump KUBE-SVC-6HSNYPSTT5BWLQSH
+		meta l4proto tcp ip daddr 10.96.0.1  tcp dport 443 counter packets 86 bytes 5160 jump KUBE-SVC-NPX46M4PTMTKRN6Y
+		meta l4proto tcp ip daddr 10.96.0.10  tcp dport 53 counter packets 0 bytes 0 jump KUBE-SVC-ERIFXISQEP7F7OF4
+		meta l4proto tcp ip daddr 10.96.0.10  tcp dport 9153 counter packets 0 bytes 0 jump KUBE-SVC-JD5MR3NA4I4DYORP
+		meta l4proto udp ip daddr 10.96.0.10  udp dport 53 counter packets 0 bytes 0 jump KUBE-SVC-TCOU7JCQXEZGVUNU
+		meta l4proto tcp ip daddr 10.109.196.244  tcp dport 80 counter packets 0 bytes 0 jump KUBE-SVC-TTC3F6NHZRGUB2LS
+		 fib daddr type local counter packets 732 bytes 43920 jump KUBE-NODEPORTS
+	}
+
+	chain KUBE-POSTROUTING {
+		meta mark & 0x00004000 != 0x00004000 counter packets 668 bytes 40150 return
+		counter packets 80 bytes 4800 meta mark set mark xor 0x4000
+		 counter packets 80 bytes 4800 masquerade fully-random
+	}
+
+	chain KUBE-NODEPORTS {
+		meta l4proto tcp  tcp dport 30080 counter packets 0 bytes 0 jump KUBE-EXT-B6MG3F647IFY375L
+		meta l4proto tcp  tcp dport 30387 counter packets 0 bytes 0 jump KUBE-EXT-QH5S3VDTBB22B662
+	}
+
+	chain KUBE-MARK-MASQ {
+		counter packets 160 bytes 9600 meta mark set mark or 0x4000
+	}
+
+	chain KUBE-SVC-NPX46M4PTMTKRN6Y {
+		meta l4proto tcp ip saddr != 10.244.0.0/16 ip daddr 10.96.0.1  tcp dport 443 counter packets 105 bytes 6300 jump KUBE-MARK-MASQ
+		 counter packets 115 bytes 6900 jump KUBE-SEP-VPILYQBSPPXYB66K
+	}
+
+	chain KUBE-SEP-VPILYQBSPPXYB66K {
+		ip saddr 192.168.49.2  counter packets 105 bytes 6300 jump KUBE-MARK-MASQ
+		meta l4proto tcp   counter packets 115 bytes 6900 dnat to 192.168.49.2:8443
+	}
+
+	chain cali-PREROUTING {
+		 counter packets 781 bytes 63861 jump cali-fip-dnat
+	}
+
+	chain cali-fip-dnat {
+	}
+
+	chain cali-POSTROUTING {
+		 counter packets 2075 bytes 142553 jump cali-fip-snat
+		 counter packets 2075 bytes 142553 jump cali-nat-outgoing
+		oifname "tunl0"  fib saddr . oif type != local fib saddr type local counter packets 0 bytes 0 masquerade fully-random
+	}
+
+	chain cali-fip-snat {
+	}
+
+	chain cali-nat-outgoing {
+		 xt match set xt match set counter packets 0 bytes 0 masquerade fully-random
+	}
+
+	chain cali-OUTPUT {
+		 counter packets 1807 bytes 109576 jump cali-fip-dnat
+	}
+
+	chain KUBE-SVC-ERIFXISQEP7F7OF4 {
+		meta l4proto tcp ip saddr != 10.244.0.0/16 ip daddr 10.96.0.10  tcp dport 53 counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		 counter packets 0 bytes 0 jump KUBE-SEP-MQRFABSM4QAAI454
+	}
+
+	chain KUBE-SEP-MQRFABSM4QAAI454 {
+		ip saddr 10.244.120.65  counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		meta l4proto tcp   counter packets 0 bytes 0 dnat to 10.244.120.65:53
+	}
+
+	chain KUBE-SVC-JD5MR3NA4I4DYORP {
+		meta l4proto tcp ip saddr != 10.244.0.0/16 ip daddr 10.96.0.10  tcp dport 9153 counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		 counter packets 0 bytes 0 jump KUBE-SEP-EISGZ7LXUEK3H2AA
+	}
+
+	chain KUBE-SEP-EISGZ7LXUEK3H2AA {
+		ip saddr 10.244.120.65  counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		meta l4proto tcp   counter packets 0 bytes 0 dnat to 10.244.120.65:9153
+	}
+
+	chain KUBE-SVC-TCOU7JCQXEZGVUNU {
+		meta l4proto udp ip saddr != 10.244.0.0/16 ip daddr 10.96.0.10  udp dport 53 counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		 counter packets 0 bytes 0 jump KUBE-SEP-GRHDFAQR5COOLLBC
+	}
+
+	chain KUBE-SEP-GRHDFAQR5COOLLBC {
+		ip saddr 10.244.120.65  counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		meta l4proto udp   counter packets 0 bytes 0 dnat to 10.244.120.65:53
+	}
+
+	chain KUBE-EXT-QH5S3VDTBB22B662 {
+		 counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		counter packets 0 bytes 0 jump KUBE-SVC-QH5S3VDTBB22B662
+	}
+
+	chain KUBE-SVC-QH5S3VDTBB22B662 {
+		meta l4proto tcp ip saddr != 10.244.0.0/16 ip daddr 10.103.30.171  tcp dport 8080 counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		 meta random & 2147483647 < 715827883 counter packets 0 bytes 0 jump KUBE-SEP-KIQ463SRRKMMPEJS
+		 meta random & 2147483647 < 1073741824 counter packets 0 bytes 0 jump KUBE-SEP-U3YJHFBYXHMNKYCK
+		 counter packets 0 bytes 0 jump KUBE-SEP-YI7SQN53AAJK5ECL
+	}
+
+	chain KUBE-SEP-U3YJHFBYXHMNKYCK {
+		ip saddr 10.244.205.194  counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		meta l4proto tcp   counter packets 0 bytes 0 dnat to 10.244.205.194:8080
+	}
+
+	chain KUBE-SVC-TTC3F6NHZRGUB2LS {
+		meta l4proto tcp ip saddr != 10.244.0.0/16 ip daddr 10.109.196.244  tcp dport 80 counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		 meta random & 2147483647 < 715827883 counter packets 0 bytes 0 jump KUBE-SEP-I4JCCJ6MRRHCZVGW
+		 meta random & 2147483647 < 1073741824 counter packets 0 bytes 0 jump KUBE-SEP-WAEQXTC6BMBWSJMX
+		 counter packets 0 bytes 0 jump KUBE-SEP-6MYW44PR37E5F74B
+	}
+
+	chain KUBE-SEP-I4JCCJ6MRRHCZVGW {
+		ip saddr 10.244.205.193  counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		meta l4proto tcp   counter packets 0 bytes 0 dnat to 10.244.205.193:8080
+	}
+
+	chain KUBE-SEP-WAEQXTC6BMBWSJMX {
+		ip saddr 10.244.205.194  counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		meta l4proto tcp   counter packets 0 bytes 0 dnat to 10.244.205.194:8080
+	}
+
+	chain KUBE-EXT-B6MG3F647IFY375L {
+		 counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		counter packets 0 bytes 0 jump KUBE-SVC-B6MG3F647IFY375L
+	}
+
+	chain KUBE-SVC-B6MG3F647IFY375L {
+		meta l4proto tcp ip saddr != 10.244.0.0/16 ip daddr 10.98.227.130  tcp dport 80 counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		 meta random & 2147483647 < 715827883 counter packets 0 bytes 0 jump KUBE-SEP-2TOZCX5KAW2QYJQE
+		 meta random & 2147483647 < 1073741824 counter packets 0 bytes 0 jump KUBE-SEP-JXMOSIHLSJER7LL4
+		 counter packets 0 bytes 0 jump KUBE-SEP-F7PIXZM65LNBJMZX
+	}
+
+	chain KUBE-SEP-2TOZCX5KAW2QYJQE {
+		ip saddr 10.244.205.193  counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		meta l4proto tcp   counter packets 0 bytes 0 dnat to 10.244.205.193:8080
+	}
+
+	chain KUBE-SEP-JXMOSIHLSJER7LL4 {
+		ip saddr 10.244.205.194  counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		meta l4proto tcp   counter packets 0 bytes 0 dnat to 10.244.205.194:8080
+	}
+
+	chain KUBE-SEP-KIQ463SRRKMMPEJS {
+		ip saddr 10.244.205.193  counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		meta l4proto tcp   counter packets 0 bytes 0 dnat to 10.244.205.193:8080
+	}
+
+	chain KUBE-SEP-6MYW44PR37E5F74B {
+		ip saddr 10.244.205.197  counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		meta l4proto tcp   counter packets 0 bytes 0 dnat to 10.244.205.197:8080
+	}
+
+	chain KUBE-SEP-F7PIXZM65LNBJMZX {
+		ip saddr 10.244.205.197  counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		meta l4proto tcp   counter packets 0 bytes 0 dnat to 10.244.205.197:8080
+	}
+
+	chain KUBE-SEP-YI7SQN53AAJK5ECL {
+		ip saddr 10.244.205.197  counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		meta l4proto tcp   counter packets 0 bytes 0 dnat to 10.244.205.197:8080
+	}
+
+	chain KUBE-SVC-6HSNYPSTT5BWLQSH {
+		meta l4proto tcp ip saddr != 10.244.0.0/16 ip daddr 10.111.49.108  tcp dport# Warning: table ip filter is managed by iptables-nft, do not touch!
+ 80 counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		 counter packets 0 bytes 0 jump KUBE-SEP-IQQXDX7KXHY3CAOZ
+	}
+
+	chain KUBE-SEP-IQQXDX7KXHY3CAOZ {
+		ip saddr 10.244.120.68  counter packets 0 bytes 0 jump KUBE-MARK-MASQ
+		meta l4proto tcp   counter packets 0 bytes 0 dnat to 10.244.120.68:8080
+	}
+}
+table ip filter {
+	chain DOCKER-FORWARD {
+		counter packets 627 bytes 67064 jump DOCKER-CT
+		counter packets 627 bytes 67064 jump DOCKER-INTERNAL
+		counter packets 627 bytes 67064 jump DOCKER-BRIDGE
+		iifname "docker0" counter packets 0 bytes 0 accept
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy accept;
+		 counter packets 1495 bytes 223170 # Warning: table ip6 nat is managed by iptables-nft, do not touch!
+jump cali-FORWARD
+		ct state new  counter packets 627 bytes 67064 jump KUBE-PROXY-FIREWALL
+		 counter packets 627 bytes 67064 jump KUBE-FORWARD
+		ct state new  counter packets 627 bytes 67064 jump KUBE-SERVICES
+		ct state new  counter packets 627 bytes 67064 jump KUBE-EXTERNAL-SERVICES
+		counter packets 627 bytes 67064 jump DOCKER-USER
+		counter packets 627 bytes 67064 jump DOCKER-FORWARD
+		  meta mark & 0x00010000 == 0x00010000 counter packets 627 bytes 67064 accept
+		 counter packets 0 bytes 0 meta mark set mark or 0x10000
+	}
+
+	chain DOCKER-USER {
+	}
+
+	chain DOCKER {
+		iifname != "docker0" oifname "docker0" counter packets 0 bytes 0 drop
+	}
+
+	chain DOCKER-BRIDGE {
+		oifname "docker0" counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain DOCKER-CT {
+		oifname "docker0" ct state related,established counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER-INTERNAL {
+	}
+
+	chain KUBE-FIREWALL {
+		ip saddr != 127.0.0.0/8 ip daddr 127.0.0.0/8  ct status dnat counter packets 0 bytes 0 drop
+	}
+
+	chain OUTPUT {
+		type filter hook output priority filter; policy accept;
+		 counter packets 119824 bytes 38813658 jump cali-OUTPUT
+		ct state new  counter packets 1963 bytes 119012 jump KUBE-PROXY-FIREWALL
+		ct state new  counter packets 1973 bytes 119672 jump KUBE-SERVICES
+		counter packets 158496 bytes 61885815 jump KUBE-FIREWALL
+	}
+
+	chain INPUT {
+		type filter hook input priority filter; policy accept;
+		 counter packets 125050 bytes 101535795 jump cali-INPUT
+		ct state new  counter packets 2135 bytes 129352 jump KUBE-PROXY-FIREWALL
+		 counter packets 159001 bytes 338105510 jump KUBE-NODEPORTS
+		ct state new  counter packets 2140 bytes 129692 jump KUBE-EXTERNAL-SERVICES
+		counter packets 184764 bytes 357106495 jump KUBE-FIREWALL
+	}
+
+	chain KUBE-KUBELET-CANARY {
+	}
+
+	chain KUBE-PROXY-CANARY {
+	}
+
+	chain KUBE-EXTERNAL-SERVICES {
+	}
+
+	chain KUBE-NODEPORTS {
+	}
+
+	chain KUBE-SERVICES {
+	}
+
+	chain KUBE-FORWARD {
+		ct state invalid counter packets 0 bytes 0 drop
+		 meta mark & 0x00004000 == 0x00004000 counter packets 0 bytes 0 accept
+		 ct state related,established counter packets 0 bytes 0 accept
+	}
+
+	chain KUBE-PROXY-FIREWALL {
+	}
+
+	chain cali-from-hep-forward {
+	}
+
+	chain cali-to-wl-dispatch {
+		oifname "cali14f5123d4dc"  counter packets 0 bytes 0 goto cali-tw-cali14f5123d4dc
+		oifname "cali8ad6d7f272d"  counter packets 2 bytes 180 goto cali-tw-cali8ad6d7f272d
+		oifname "calib94c3eb6514"  counter packets 31 bytes 2067 goto cali-tw-calib94c3eb6514
+		oifname "caliecd6e9ab21b"  counter packets 0 bytes 0 goto cali-tw-caliecd6e9ab21b
+		  counter packets 0 bytes 0 drop
+	}
+
+	chain cali-wl-to-host {
+		 counter packets 1322 bytes 150219 jump cali-from-wl-dispatch
+		  counter packets 11 bytes 683 accept
+	}
+
+	chain cali-OUTPUT {
+		 meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 accept
+		oifname "cali*"  counter packets 1372 bytes 922960 return
+		meta l4proto ipencap   xt match set fib saddr type local counter packets 742 bytes 158543 accept
+		 counter packets 117710 bytes 37732155 meta mark set mark and 0xffe4ffff
+		 ct status dnat counter packets 112834 bytes 35386588 jump cali-to-host-endpoint
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 accept
+	}
+
+	chain cali-to-host-endpoint {
+	}
+
+	chain cali-FORWARD {
+		 counter packets 1495 bytes 223170 meta mark set mark and 0xffe5ffff
+		 meta mark & 0x00010000 == 0x00000000 counter packets 1495 bytes 223170 jump cali-from-hep-forward
+		iifname "cali*"  counter packets 742 bytes 143703 jump cali-from-wl-dispatch
+		oifname "cali*"  counter packets 753 bytes 79467 jump cali-to-wl-dispatch
+		 counter packets 627 bytes 67064 jump cali-to-hep-forward
+		 counter packets 627 bytes 67064 jump cali-cidr-block
+	}
+
+	chain cali-from-wl-dispatch {
+		iifname "cali14f5123d4dc"  counter packets 258 bytes 29585 goto cali-fw-cali14f5123d4dc
+		iifname "cali8ad6d7f272d"  counter packets 247 bytes 28210 goto cali-fw-cali8ad6d7f272d
+		iifname "calib94c3eb6514"  counter packets 20 bytes 1980 goto cali-fw-calib94c3eb6514
+		iifname "caliecd6e9ab21b"  counter packets 0 bytes 0 goto cali-fw-caliecd6e9ab21b
+		  counter packets 0 bytes 0 drop
+	}
+
+	chain cali-to-hep-forward {
+	}
+
+	chain cali-cidr-block {
+	}
+
+	chain cali-INPUT {
+		meta l4proto ipencap   xt match set fib daddr type local counter packets 753 bytes 94527 accept
+		meta l4proto ipencap   counter packets 0 bytes 0 drop
+		iifname "cali*"  counter packets 1322 bytes 150219 goto cali-wl-to-host
+		 meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 accept
+		 counter packets 122975 bytes 101291049 meta mark set mark and 0xffe4ffff
+		 counter packets 122975 bytes 101291049 jump cali-from-host-endpoint
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 accept
+	}
+
+	chain cali-from-host-endpoint {
+	}
+
+	chain cali-fw-cali8ad6d7f272d {
+		 ct state related,established counter packets 1201 bytes 193875 accept
+		 ct state invalid counter packets 0 bytes 0 drop
+		 counter packets 10 bytes 623 meta mark set mark and 0xfffcffff
+		meta l4proto udp   udp dport 4789 counter packets 0 bytes 0 drop
+		meta l4proto ipencap   counter packets 0 bytes 0 drop
+		 counter packets 10 bytes 623 jump cali-pro-kns.kube-system
+		  meta mark & 0x00010000 == 0x00010000 counter packets 10 bytes 623 return
+		 counter packets 0 bytes 0 jump cali-pro-_u2Tn2rSoAPffvE7JO6
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 return
+		  counter packets 0 bytes 0 drop
+	}
+
+	chain cali-pro-kns.kube-system {
+		  counter packets 11 bytes 683 meta mark set mark or 0x10000
+	}
+
+	chain cali-pro-_u2Tn2rSoAPffvE7JO6 {
+		  counter packets 0 bytes 0
+	}
+
+	chain cali-tw-cali8ad6d7f272d {
+		 ct state related,established counter packets 100 bytes 10636 accept
+		 ct state invalid counter packets 0 bytes 0 drop
+		 counter packets 622 bytes 66764 meta mark set mark and 0xfffcffff
+		 counter packets 622 bytes 66764 jump cali-pri-kns.kube-system
+		  meta mark & 0x00010000 == 0x00010000 counter packets 622 bytes 66764 return
+		 counter packets 0 bytes 0 jump cali-pri-_u2Tn2rSoAPffvE7JO6
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 return
+		  counter packets 0 bytes 0 drop
+	}
+
+	chain cali-pri-kns.kube-system {
+		  counter packets 622 bytes 66764 meta mark set mark or 0x10000
+	}
+
+	chain cali-pri-_u2Tn2rSoAPffvE7JO6 {
+		  counter packets 0 bytes 0
+	}
+
+	chain cali-fw-cali14f5123d4dc {
+		 ct state related,established counter packets 832 bytes 97384 accept
+		 ct state invalid counter packets 0 bytes 0 drop
+		 counter packets 1 bytes 60 meta mark set mark and 0xfffcffff
+		meta l4proto udp   udp dport 4789 counter packets 0 bytes 0 drop
+		meta l4proto ipencap   counter packets 0 bytes 0 drop
+		 counter packets 1 bytes 60 jump cali-pro-kns.kube-system
+		  meta mark & 0x00010000 == 0x00010000 counter packets 1 bytes 60 return
+		 counter packets 0 bytes 0 jump cali-pro-_PTRGc0U-L5Kz7V6ERW
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 return
+		  counter packets 0 bytes 0 drop
+	}
+
+	chain cali-pro-_PTRGc0U-L5Kz7V6ERW {
+		  counter packets 0 bytes 0
+	}
+
+	chain cali-tw-cali14f5123d4dc {
+		 ct state related,established counter packets 0 bytes 0 accept
+		 ct state invalid counter packets 0 bytes 0 drop
+		 counter packets 0 bytes 0 meta mark set mark and 0xfffcffff
+		 counter packets 0 bytes 0 jump cali-pri-kns.kube-system
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 return
+		 counter packets 0 bytes 0 jump cali-pri-_PTRGc0U-L5Kz7V6ERW
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 return
+		  counter packets 0 bytes 0 drop
+	}
+
+	chain cali-pri-_PTRGc0U-L5Kz7V6ERW {
+		  counter packets 0 bytes 0
+	}
+
+	chain cali-fw-caliecd6e9ab21b {
+		 ct state related,established counter packets 0 bytes 0 accept
+		 ct state invalid counter packets 0 bytes 0 drop
+		 counter packets 0 bytes 0 meta mark set mark and 0xfffcffff
+		meta l4proto udp   udp dport 4789 counter packets 0 bytes 0 drop
+		meta l4proto ipencap   counter packets 0 bytes 0 drop
+		 counter packets 0 bytes 0 jump cali-pro-_f1gQlNpo8afH4OgL3s
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 return
+		 counter packets 0 bytes 0 jump cali-pro-_Wvy-GIvDVW4FzpErO9
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 return
+		  counter packets 0 bytes 0 drop
+	}
+
+	chain cali-pro-_f1gQlNpo8afH4OgL3s {
+		  counter packets 0 bytes 0 meta mark set mark or 0x10000
+	}
+
+	chain cali-pro-_Wvy-GIvDVW4FzpErO9 {
+		  counter packets 0 bytes 0
+	}
+
+	chain cali-tw-caliecd6e9ab21b {
+		 ct state related,established counter packets 0 bytes 0 accept
+		 ct state invalid counter packets 0 bytes 0 drop
+		 counter packets 0 bytes 0 meta mark set mark and 0xfffcffff
+		 counter packets 0 bytes 0 jump cali-pri-_f1gQlNpo8afH4OgL3s
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 return
+		 counter packets 0 bytes 0 jump cali-pri-_Wvy-GIvDVW4FzpErO9
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 return
+		  counter packets 0 bytes 0 drop
+	}
+
+	chain cali-pri-_f1gQlNpo8afH4OgL3s {
+		  counter packets 0 bytes 0 meta mark set mark or 0x10000
+	}
+
+	chain cali-pri-_Wvy-GIvDVW4FzpErO9 {
+		  counter packets 0 bytes 0
+	}
+
+	chain cali-pri-_E40KkJRQk8X4L0srb0 {
+		  counter packets 0 bytes 0
+	}
+
+	chain cali-fw-calib94c3eb6514 {
+		 ct state related,established counter packets 20 bytes 1980 accept
+		 ct state invalid counter packets 0 bytes 0 drop
+		 counter packets 0 bytes 0 meta mark set mark and 0xfffcffff
+		meta l4proto udp   udp dport 4789 counter packets 0 bytes 0 drop
+		meta l4proto ipencap   counter packets 0 bytes 0 drop
+		 counter packets 0 bytes 0 jump cali-pro-kns.kernel-exp
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 return
+		 counter packets 0 bytes 0 jump cali-pro-_E40KkJRQk8X4L0srb0
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 return
+		  counter packets 0 bytes 0 drop
+	}
+
+	chain cali-pro-kns.kernel-exp {
+		  counter packets 0 bytes 0 meta mark set mark or 0x10000
+	}
+
+	chain cali-pro-_E40KkJRQk8X4L0srb0 {
+		  counter packets 0 bytes 0
+	}
+
+	chain cali-tw-calib94c3eb6514 {
+		 ct state related,established counter packets 5 bytes 342 accept
+		 ct state invalid counter packets 0 bytes 0 drop
+		 counter packets 1 bytes 60 meta mark set mark and 0xfffcffff
+		 counter packets 1 bytes 60 jump cali-pri-kns.kernel-exp
+		  meta mark & 0x00010000 == 0x00010000 counter packets 1 bytes 60 return
+		 counter packets 0 bytes 0 jump cali-pri-_E40KkJRQk8X4L0srb0
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 return
+		  counter packets 0 bytes 0 drop
+	}
+
+	chain cali-pri-kns.kernel-exp {
+		  counter packets 4 bytes 240 meta mark set mark or 0x10000
+	}
+}
+table ip6 nat {
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		 counter packets 0 bytes 0 jump KUBE-SERVICES
+		fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority -100; policy accept;
+		 counter packets 0 bytes 0 jump KUBE-SERVICES
+		ip6 daddr != ::1 fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain DOCKER {
+	}
+
+	chain KUBE-KUBELET-CANARY {
+	}
+
+	chain KUBE-PROXY-CANARY {
+	}
+
+	chain KUBE-SERVICES {
+		ip6 daddr != ::1  fib daddr type local counter packets 0 bytes 0 jump KUBE-NODEPORTS
+	}
+
+	chain KUBE-POSTROUTING {
+		meta mark & 0x00004000 != 0x00004000 counter packets 0 bytes 0 return
+		counter packets 0 bytes 0 meta mark set mark xor 0x4000
+		 counter packets 0 bytes 0 
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		 counter packets 0 bytes 0 jump KUBE-POSTROUTING
+	}
+
+	chain KUBE-NODEPORTS {
+	}
+
+	chain KUBE-MARK-MASQ {
+		counter packets 0 bytes 0 meta mark set mark or 0x4000
+	}
+}
+table ip6 filter {
+	chain DOCKER-FORWARD {
+		counter packets 0 bytes 0 jump DOCKER-CT
+		counter packets 0 bytes 0 jump DOCKER-INTERNAL
+		counter packets 0 bytes 0 jump DOCKER-BRIDGE
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy accept;
+		ct state new  counter packets 0 bytes 0 jump KUBE-PROXY-FIREWALL
+		 counter packets 0 bytes 0 jump KUBE-FORWARD
+		ct state new  counter packets 0 bytes 0 jump KUBE-SERVICES
+		ct state new  counter packets 0 bytes 0 jump KUBE-EXTERNAL-SERVICES
+		counter packets 0 bytes 0 jump DOCKER-USER
+		counter packets 0 bytes 0 jump DOCKER-FORWARD
+	}
+
+	chain DOCKER-USER {
+	}
+
+	chain DOCKER {
+	}
+
+	chain DOCKER-BRIDGE {
+	}
+
+	chain DOCKER-CT {
+	}
+
+	chain DOCKER-INTERNAL {
+	}
+
+	chain KUBE-KUBELET-CANARY {
+	}
+
+	chain KUBE-PROXY-CANARY {
+	}
+
+	chain KUBE-EXTERNAL-SERVICES {
+	}
+
+	chain INPUT {
+		type filter hook input priority filter; policy accept;
+		counter packets 0 bytes 0 jump KUBE-FIREWALL
+		ct state new  counter packets 0 bytes 0 jump KUBE-PROXY-FIREWALL
+		 counter packets 0 bytes 0 jump KUBE-NODEPORTS
+		ct state new  counter packets 0 bytes 0 jump KUBE-EXTERNAL-SERVICES
+	}
+
+	chain KUBE-NODEPORTS {
+	}
+
+	chain KUBE-SERVICES {
+	}
+
+	chain OUTPUT {
+		type filter hook output priority filter; policy accept;
+		counter packets 0 bytes 0 jump KUBE-FIREWALL
+		ct state new  counter packets 0 bytes 0 jump KUBE-PROXY-FIREWALL
+		ct state new  counter packets 0 bytes 0 jump KUBE-SERVICES
+	}
+
+	chain KUBE-FORWARD {
+		ct state invalid counter packets 0 bytes 0 drop
+		 meta mark & 0x00004000 == 0x00004000 counter packets 0 bytes 0 accept
+		 ct state related,established counter packets 0 bytes 0 accept
+	}
+
+	chain KUBE-PROXY-FIREWALL {
+	}
+
+	chain KUBE-FIREWALL {
+	}
+}
+table ip mangle {
+	chain KUBE-IPTABLES-HINT {
+	}
+
+	chain KUBE-KUBELET-CANARY {
+	}
+
+	chain KUBE-PROXY-CANARY {
+	}
+
+	chain cali-egress-dscp {
+	}
+
+	chain cali-to-host-endpoint {
+	}
+
+	chain cali-PREROUTING {
+		 ct state related,established counter packets 123920 bytes 101570672 accept
+		 meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 accept
+		 counter packets 2626 bytes 188345 jump cali-from-host-endpoint
+		  meta mark & 0x00010000 == 0x00010000 XT target MASQUERADE not found
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+# Warning: table ip mangle is managed by iptables-nft, do not touch!
+counter packets 0 bytes 0# Warning: table ip raw is managed by iptables-nft, do not touch!
+ accept
+	}
+
+	chain cali-from-host-endpoint {
+	}
+
+	chain cali-POSTROUTING {
+		  xt match set xt match set xt match set counter packets 0 bytes 0 jump cali-egress-dscp
+		 meta mark & 0x00010000 == 0x00010000 counter packets 627 bytes 67064 return
+		 counter packets 120692 bytes 38969756 meta mark set mark and 0xffe4ffff
+		 ct status dnat counter packets 5872 bytes 3240662 jump cali-to-host-endpoint
+		  meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 return
+	}
+
+	chain PREROUTING {
+		type filter hook prerouting priority mangle; policy accept;
+		 counter packets 126546 bytes 101759017 jump cali-PREROUTING
+	}
+
+	chain POSTROUTING {
+		type filter hook postrouting priority mangle; policy accept;
+		 counter packets 121319 bytes 39036820 jump cali-POSTROUTING
+	}
+}
+table ip6 mangle {
+	chain KUBE-IPTABLES-HINT {
+	}
+
+	chain KUBE-KUBELET-CANARY {
+	}
+
+	chain KUBE-PROXY-CANARY {
+	}
+}
+table ip raw {
+	chain cali-PREROUTING {
+		 counter packets 126530 bytes 101752522 meta mark set mark and 0xffe4ffff
+		iifname "cali*"  counter packets 2064 bytes 293922 meta mark set mark or 0x80000
+		 meta mark & 0x00080000 == 0x00080000 counter packets 2064 bytes 293922 jump cali-rpf-skip
+		 meta mark & 0x00080000 == 0x00080000 fib saddr . mark . iif oif 0 counter packets 0 bytes 0 drop
+		 meta mark & 0x00080000 == 0x00000000 counter packets 124466 bytes 101458600 jump cali-from-host-endpoint
+		 meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 accept
+	}
+
+	chain cali-rpf-skip {
+	}
+
+	chain cali-from-host-endpoint {
+	}
+
+	chain cali-OUTPUT {
+		 counter packets 119809 bytes 38807215 meta mark set mark and 0xffe4ffff
+		 counter packets 119809 bytes 38807215 jump cali-to-host-endpoint
+		 meta mark & 0x00010000 == 0x00010000 counter packets 0 bytes 0 accept
+	}
+
+	chain cali-to-host-endpoint {
+	}
+
+	chain PREROUTING {
+		type filter hook prerouting priority raw; policy accept;
+		 counter packets 126530 bytes 101752522 jump cali-PREROUTING
+	}
+
+	chain OUTPUT {
+		type filter hook output priority raw; policy accept;
+		 counter packets 119809 bytes 38807215 jump cali-OUTPUT
+	}
+}

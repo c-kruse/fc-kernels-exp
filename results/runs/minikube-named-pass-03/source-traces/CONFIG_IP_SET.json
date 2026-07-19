@@ -1,0 +1,35 @@
+{
+  "symbol": "CONFIG_IP_SET",
+  "classification": "source-inferred",
+  "profile": "Minikube v1.38.1 Docker driver + bundled Calico v3.31.3",
+  "component": {
+    "name": "Calico Felix ipset dataplane (not the Docker driver)",
+    "distribution_version": "Minikube v1.38.1",
+    "dependency_version": "Calico v3.31.3",
+    "source_permalink": "https://github.com/projectcalico/calico/blob/2e3c880bcabff580ddd7a08340878ede207f37be/felix/dataplane/ipsets/ipsets_mgr.go#L90-L117"
+  },
+  "configuration": {
+    "source_lines": "felix/dataplane/ipsets/ipsets_mgr.go:90-117",
+    "source_quote": "Felix maps IPSetUpdate IP, NET, and IP_AND_PORT messages to hash:ip, hash:net, and hash:ip,port metadata and calls AddOrReplaceIPSet.",
+    "file_sha256": "5138791c5c186aa33e781007801f1693a79d758c9663f60b36a3d09e48236a81",
+    "claim_scope": "Source-inferred Calico/Felix behavior; no ipset-save runtime observation is claimed.",
+    "attack_surface": "Enables the kernel ipset framework used by the separately traced set types. CONFIG_MODULES=n prevents runtime expansion by loading new ipset modules, while requested built-in types remain reachable."
+  },
+  "kernel_operation": {
+    "userspace_rule_or_operation": "Felix creates, replaces, and updates typed ipsets from calculation-graph messages.",
+    "kernel_facility": "kernel IP set framework"
+  },
+  "evidence": {
+    "failure_without": "Not established by ablation; userspace ipset create/update operations are expected to be unavailable without the framework.",
+    "failure_artifact": "none; source trace only",
+    "passing_kernel_sha256": "not established",
+    "passing_artifact": "none; runtime ipset-save remains required",
+    "ablation_performed": false
+  },
+  "kconfig": {
+    "requested": "CONFIG_IP_SET=y in experiments/kubernetes/profiles/minikube-calico.fragment",
+    "resolved": "not established by this source-only artifact",
+    "selected_dependencies": [],
+    "collateral_when_removed": []
+  }
+}

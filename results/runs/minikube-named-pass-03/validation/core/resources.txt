@@ -1,0 +1,35 @@
+NAME                STATUS   ROLES           AGE     VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+node/minikube       Ready    control-plane   3m41s   v1.35.1   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   6.1.158          docker://29.2.1
+node/minikube-m02   Ready    <none>          110s    v1.35.1   192.168.49.3   <none>        Debian GNU/Linux 12 (bookworm)   6.1.158          docker://29.2.1
+
+NAMESPACE     NAME                                           READY   STATUS    RESTARTS   AGE     IP               NODE           NOMINATED NODE   READINESS GATES
+kernel-exp    pod/backend-0                                  1/1     Running   0          36s     10.244.205.197   minikube-m02   <none>           <none>
+kernel-exp    pod/backend-1                                  1/1     Running   0          36s     10.244.205.193   minikube-m02   <none>           <none>
+kernel-exp    pod/backend-2                                  1/1     Running   0          36s     10.244.205.194   minikube-m02   <none>           <none>
+kernel-exp    pod/client-selected                            1/1     Running   0          36s     10.244.205.196   minikube-m02   <none>           <none>
+kernel-exp    pod/client-unselected                          1/1     Running   0          36s     10.244.205.195   minikube-m02   <none>           <none>
+kube-system   pod/calico-kube-controllers-565c89d6df-jnz9s   1/1     Running   0          3m29s   10.244.120.66    minikube       <none>           <none>
+kube-system   pod/calico-node-2wkpb                          1/1     Running   0          3m29s   192.168.49.2     minikube       <none>           <none>
+kube-system   pod/calico-node-9mkv4                          1/1     Running   0          110s    192.168.49.3     minikube-m02   <none>           <none>
+kube-system   pod/coredns-7d764666f9-smsr2                   1/1     Running   0          3m29s   10.244.120.65    minikube       <none>           <none>
+kube-system   pod/etcd-minikube                              1/1     Running   0          3m40s   192.168.49.2     minikube       <none>           <none>
+kube-system   pod/kube-apiserver-minikube                    1/1     Running   0          3m34s   192.168.49.2     minikube       <none>           <none>
+kube-system   pod/kube-controller-manager-minikube           1/1     Running   0          3m38s   192.168.49.2     minikube       <none>           <none>
+kube-system   pod/kube-proxy-5h6r6                           1/1     Running   0          3m29s   192.168.49.2     minikube       <none>           <none>
+kube-system   pod/kube-proxy-9xdhk                           1/1     Running   0          110s    192.168.49.3     minikube-m02   <none>           <none>
+kube-system   pod/kube-scheduler-minikube                    1/1     Running   0          3m40s   192.168.49.2     minikube       <none>           <none>
+kube-system   pod/storage-provisioner                        1/1     Running   0          3m25s   192.168.49.2     minikube       <none>           <none>
+
+NAMESPACE     NAME                           TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)                  AGE     SELECTOR
+default       service/kubernetes             ClusterIP      10.96.0.1        <none>        443/TCP                  3m36s   <none>
+kernel-exp    service/backend-clusterip      ClusterIP      10.109.196.244   <none>        80/TCP                   36s     app=kernel-exp-backend
+kernel-exp    service/backend-loadbalancer   LoadBalancer   10.103.30.171    <pending>     8080:30387/TCP           35s     app=kernel-exp-backend
+kernel-exp    service/backend-nodeport       NodePort       10.98.227.130    <none>        80:30080/TCP             35s     app=kernel-exp-backend
+kube-system   service/kube-dns               ClusterIP      10.96.0.10       <none>        53/UDP,53/TCP,9153/TCP   3m35s   k8s-app=kube-dns
+
+NAMESPACE     NAME                                                        ADDRESSTYPE   PORTS        ENDPOINTS                                      AGE
+default       endpointslice.discovery.k8s.io/kubernetes                   IPv4          8443         192.168.49.2                                   3m36s
+kernel-exp    endpointslice.discovery.k8s.io/backend-clusterip-qsh6f      IPv4          8080         10.244.205.194,10.244.205.193,10.244.205.197   35s
+kernel-exp    endpointslice.discovery.k8s.io/backend-loadbalancer-zfh7w   IPv4          8080         10.244.205.194,10.244.205.193,10.244.205.197   35s
+kernel-exp    endpointslice.discovery.k8s.io/backend-nodeport-d7d97       IPv4          8080         10.244.205.194,10.244.205.193,10.244.205.197   35s
+kube-system   endpointslice.discovery.k8s.io/kube-dns-ldbld               IPv4          53,53,9153   10.244.120.65                                  3m30s

@@ -1,0 +1,8 @@
+{
+  "patch_path": "patches/6.1.158/0001-virtio_balloon-Support-wait-on-ACK-for-hinting.patch",
+  "patch_sha256": "a817adea1cfbcb4984a73ddacaf947cf7323edf66130384d092b4b49eda01b51",
+  "source_commit": "f25518b8776ed1c6cb9b599f2d425d94b2996a49",
+  "source_repository": "https://github.com/amazonlinux/linux",
+  "source_tag": "kernel-6.1.158-180.293.amzn2",
+  "source_tree": "d01e8ad837ee0f3d3b5f83bab181cac922dacdf0"
+}

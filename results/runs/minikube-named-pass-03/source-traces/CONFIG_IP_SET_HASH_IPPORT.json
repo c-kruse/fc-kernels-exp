@@ -1,0 +1,35 @@
+{
+  "symbol": "CONFIG_IP_SET_HASH_IPPORT",
+  "classification": "conditional requirement",
+  "profile": "Minikube v1.38.1 Docker driver + bundled Calico v3.31.3 named-port extension",
+  "component": {
+    "name": "Calico Felix named-port policy path",
+    "distribution_version": "Minikube v1.38.1",
+    "dependency_version": "Calico v3.31.3",
+    "source_permalink": "https://github.com/projectcalico/calico/blob/2e3c880bcabff580ddd7a08340878ede207f37be/felix/calc/rule_scanner.go#L369-L430"
+  },
+  "configuration": {
+    "named_port_path": "felix/calc/rule_scanner.go:369-430 splits named from numeric ports, creates named-port IP sets, and DataplaneProtocolType at lines 139-150 emits IP_AND_PORT when a named-port protocol is present.",
+    "dataplane_mapping": "felix/dataplane/ipsets/ipsets_mgr.go:96-111 maps IP_AND_PORT to hash:ip,port.",
+    "file_sha256": "rule_scanner.go bab73f606aa316d98d3fa740c77f3a2e833969424db5d303cb52d919868ed291; ipsets_mgr.go 5138791c5c186aa33e781007801f1693a79d758c9663f60b36a3d09e48236a81",
+    "claim_scope": "Conditionally runtime-observed requirement: the unchanged extended validator activated this source-inferred path, and the base kernel repeatedly rejected hash:ip,port before that validator failed.",
+    "attack_surface": "Adds tuple (address, protocol, port) set handling. CONFIG_MODULES=n prevents runtime module expansion, but this compiled-in conditional facility is available when Felix activates the named-port path."
+  },
+  "kernel_operation": {
+    "userspace_rule_or_operation": "A policy named port is converted to an IP_AND_PORT update and then a hash:ip,port ipset.",
+    "kernel_facility": "ipset hash:ip,port type"
+  },
+  "evidence": {
+    "failure_without": "Observed in minikube-base-pass-03: the unchanged core validator passed, then the unchanged extended validator's first named-port case failed while the kernel repeatedly logged 'Can't find ip_set type hash:ip,port'.",
+    "failure_artifact": "results/runs/minikube-base-pass-03/serial.log; results/runs/minikube-base-pass-03/validation/extended/extended-policy-validation.log; results/runs/minikube-base-pass-03/validation/profile/extended-dataplane-watch.txt; results/runs/minikube-base-pass-03/validation/profile/shared-validator-status.json",
+    "passing_kernel_sha256": "5866ad3512fbb6d224b26dea7b4b58493124b5749c2e461987ca615ab0ba8f31",
+    "passing_artifact": "results/runs/minikube-named-pass-03/validation/extended/extended-policy-validation.log (named-port create/probe/delete completed); validation/profile/named-port-felix-ipset-excerpt.log observes IP_AND_PORT members, setType=hash:ip,port, selector hash:net, and the generated named-port policy reference",
+    "ablation_performed": true
+  },
+  "kconfig": {
+    "requested": "CONFIG_IP_SET_HASH_IPPORT=y only in experiments/kubernetes/profiles/minikube-calico-named-port.fragment",
+    "resolved": "CONFIG_IP_SET_HASH_IPPORT=y in minikube-named-pass-03 runtime config SHA-256 5c2b2462e975c1758ca2170d18aac14c03600182ac2aac7da9828562810faa38",
+    "selected_dependencies": [],
+    "collateral_when_removed": []
+  }
+}

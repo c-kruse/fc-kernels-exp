@@ -1,0 +1,97 @@
+# CONFIG_MODULES is not set
+{"commit":"c93a4cb9311efc66b90d33ea03f75f2c4120e9b0","minikubeVersion":"v1.38.1"}
+* minikube v1.38.1 on Debian 12.15
+  - KUBECONFIG=/root/.kube/config
+  - MINIKUBE_HOME=/root/.minikube
+! minikube skips various validations when --force is supplied; this may lead to unexpected behavior
+* Using the docker driver based on user configuration
+* The "docker" driver should not be used with root privileges. If you wish to continue as root, use --force.
+* If you are running minikube within a VM, consider using --driver=none:
+*   https://minikube.sigs.k8s.io/docs/reference/drivers/none/
+! Starting v1.39.0, minikube will default to "containerd" container runtime. See #21973 for more info.
+* Using Docker driver with root privileges
+* Starting "minikube" primary control-plane node in "minikube" cluster
+* Pulling base image v0.0.50 ...
+* Downloading Kubernetes v1.35.1 preload ...
+    > gcr.io/k8s-minikube/kicbase...:  1.60 KiB / 519.58 MiB [>_] 0.00% ? p/s ?    > gcr.io/k8s-minikube/kicbase...:  1.60 KiB / 519.58 MiB [>_] 0.00% ? p/s ?    > gcr.io/k8s-minikube/kicbase...:  497.75 KiB / 519.58 MiB [] 0.09% ? p/s ?    > gcr.io/k8s-minikube/kicbase...:  4.53 MiB / 519.58 MiB  0.87% 7.54 MiB p/    > gcr.io/k8s-minikube/kicbase...:  12.59 MiB / 519.58 MiB  2.42% 7.54 MiB p    > gcr.io/k8s-minikube/kicbase...:  19.42 MiB / 519.58 MiB  3.74% 7.54 MiB p    > gcr.io/k8s-minikube/kicbase...:  26.31 MiB / 519.58 MiB  5.06% 9.40 MiB p    > gcr.io/k8s-minikube/kicbase...:  33.32 MiB / 519.58 MiB  6.41% 9.40 MiB p    > gcr.io/k8s-minikube/kicbase...:  40.26 MiB / 519.58 MiB  7.75% 9.40 MiB p    > gcr.io/k8s-minikube/kicbase...:  47.32 MiB / 519.58 MiB  9.11% 11.05 MiB     > gcr.io/k8s-minikube/kicbase...:  54.28 MiB / 519.58 MiB  10.45% 11.05 MiB    > gcr.io/k8s-minikube/kicbase...:  59.45 MiB / 519.58 MiB  11.44% 11.05 MiB    > gcr.io/k8s-minikube/kicbase...:  67.97 MiB / 519.58 MiB  13.08% 12.56 MiB    > gcr.io/k8s-minikube/kicbase...:  76.33 MiB / 519.58 MiB  14.69% 12.56 MiB    > gcr.io/k8s-minikube/kicbase...:  84.34 MiB / 519.58 MiB  16.23% 12.56 MiB    > gcr.io/k8s-minikube/kicbase...:  93.03 MiB / 519.58 MiB  17.90% 14.44 MiB    > gcr.io/k8s-minikube/kicbase...:  101.83 MiB / 519.58 MiB  19.60% 14.44 Mi    > gcr.io/k8s-minikube/kicbase...:  110.27 MiB / 519.58 MiB  21.22% 14.44 Mi    > gcr.io/k8s-minikube/kicbase...:  118.56 MiB / 519.58 MiB  22.82% 16.26 Mi    > gcr.io/k8s-minikube/kicbase...:  127.21 MiB / 519.58 MiB  24.48% 16.26 Mi    > gcr.io/k8s-minikube/kicbase...:  136.50 MiB / 519.58 MiB  26.27% 16.26 Mi    > gcr.io/k8s-minikube/kicbase...:  145.17 MiB / 519.58 MiB  27.94% 18.07 Mi    > gcr.io/k8s-minikube/kicbase...:  153.61 MiB / 519.58 MiB  29.56% 18.07 Mi    > gcr.io/k8s-minikube/kicbase...:  163.25 MiB / 519.58 MiB  31.42% 18.07 Mi    > gcr.io/k8s-minikube/kicbase...:  172.29 MiB / 519.58 MiB  33.16% 19.82 Mi    > gcr.io/k8s-minikube/kicbase...:  181.60 MiB / 519.58 MiB  34.95% 19.82 Mi    > gcr.io/k8s-minikube/kicbase...:  189.04 MiB / 519.58 MiB  36.38% 19.82 Mi    > gcr.io/k8s-minikube/kicbase...:  196.24 MiB / 519.58 MiB  37.77% 21.12 Mi    > gcr.io/k8s-minikube/kicbase...:  203.78 MiB / 519.58 MiB  39.22% 21.12 Mi    > gcr.io/k8s-minikube/kicbase...:  211.28 MiB / 519.58 MiB  40.66% 21.12 Mi    > gcr.io/k8s-minikube/kicbase...:  218.98 MiB / 519.58 MiB  42.15% 22.20 Mi    > gcr.io/k8s-minikube/kicbase...:  226.31 MiB / 519.58 MiB  43.56% 22.20 Mi    > gcr.io/k8s-minikube/kicbase...:  232.16 MiB / 519.58 MiB  44.68% 22.20 Mi    > gcr.io/k8s-minikube/kicbase...:  239.68 MiB / 519.58 MiB  46.13% 22.99 Mi    > gcr.io/k8s-minikube/kicbase...:  246.67 MiB / 519.58 MiB  47.48% 22.99 Mi    > gcr.io/k8s-minikube/kicbase...:  254.29 MiB / 519.58 MiB  48.94% 22.99 Mi    > gcr.io/k8s-minikube/kicbase...:  261.66 MiB / 519.58 MiB  50.36% 23.88 Mi    > gcr.io/k8s-minikube/kicbase...:  268.85 MiB / 519.58 MiB  51.74% 23.88 Mi    > gcr.io/k8s-minikube/kicbase...:  275.93 MiB / 519.58 MiB  53.11% 23.88 Mi    > gcr.io/k8s-minikube/kicbase...:  284.60 MiB / 519.58 MiB  54.77% 24.80 Mi    > gcr.io/k8s-minikube/kicbase...:  293.42 MiB / 519.58 MiB  56.47% 24.80 Mi    > gcr.io/k8s-minikube/kicbase...:  303.22 MiB / 519.58 MiB  58.36% 24.80 Mi    > gcr.io/k8s-minikube/kicbase...:  312.87 MiB / 519.58 MiB  60.22% 26.23 Mi    > gcr.io/k8s-minikube/kicbase...:  320.00 MiB / 519.58 MiB  61.59% 26.23 Mi    > gcr.io/k8s-minikube/kicbase...:  328.88 MiB / 519.58 MiB  63.30% 26.23 Mi    > gcr.io/k8s-minikube/kicbase...:  339.32 MiB / 519.58 MiB  65.31% 27.37 Mi    > gcr.io/k8s-minikube/kicbase...:  349.66 MiB / 519.58 MiB  67.30% 27.37 Mi    > gcr.io/k8s-minikube/kicbase...:  362.30 MiB / 519.58 MiB  69.73% 27.37 Mi    > gcr.io/k8s-minikube/kicbase...:  376.82 MiB / 519.58 MiB  72.52% 29.67 Mi    > gcr.io/k8s-minikube/kicbase...:  389.77 MiB / 519.58 MiB  75.02% 29.67 Mi    > gcr.io/k8s-minikube/kicbase...:  404.51 MiB / 519.58 MiB  77.85% 29.67 Mi    > gcr.io/k8s-minikube/kicbase...:  416.00 MiB / 519.58 MiB  80.06% 31.96 Mi    > gcr.io/k8s-minikube/kicbase...:  428.28 MiB / 519.58 MiB  82.43% 31.96 Mi    > gcr.io/k8s-minikube/kicbase...:  438.09 MiB / 519.58 MiB  84.32% 31.96 Mi    > gcr.io/k8s-minikube/kicbase...:  451.28 MiB / 519.58 MiB  86.85% 33.70 Mi    > gcr.io/k8s-minikube/kicbase...:  465.94 MiB / 519.58 MiB  89.68% 33.70 Mi    > gcr.io/k8s-minikube/kicbase...:  479.50 MiB / 519.58 MiB  92.29% 33.70 Mi    > gcr.io/k8s-minikube/kicbase...:  492.54 MiB / 519.58 MiB  94.79% 35.95 Mi    > gcr.io/k8s-minikube/kicbase...:  506.10 MiB / 519.58 MiB  97.40% 35.95 Mi    > gcr.io/k8s-minikube/kicbase...:  519.39 MiB / 519.58 MiB  99.96% 44.02 Mi  - kube-proxy.mode=iptables
+* Configuring Calico (Container Networking Interface) ...
+* Verifying Kubernetes components...
+  - Using image gcr.io/k8s-minikube/storage-provisioner:v5
+* Enabled addons: storage-provisioner, default-storageclass
+
+* Starting "minikube-m02" worker node in "minikube" cluster
+* Pulling base image v0.0.50 ...
+* Found network options:
+  - NO_PROXY=192.168.49.2
+  - env NO_PROXY=192.168.49.2
+* Verifying Kubernetes components...
+
+! /usr/local/bin/kubectl is version 1.33.2, which may have incompatibilities with Kubernetes 1.35.1.
+  - Want kubectl v1.35.1? Try 'minikube kubectl -- get pods -A'
+* Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
+node/minikube condition met
+node/minikube-m02 condition met
+pod/calico-kube-controllers-565c89d6df-jnz9s condition met
+pod/calico-node-2wkpb condition met
+pod/calico-node-9mkv4 condition met
+pod/coredns-7d764666f9-smsr2 condition met
+pod/etcd-minikube condition met
+pod/kube-apiserver-minikube condition met
+pod/kube-controller-manager-minikube condition met
+pod/kube-proxy-5h6r6 condition met
+pod/kube-proxy-9xdhk condition met
+pod/kube-scheduler-minikube condition met
+pod/storage-provisioner condition met
+WARNING: version difference between client (1.33) and server (1.35) exceeds the supported minor version skew of +/-1
+node/minikube condition met
+node/minikube-m02 condition met
+namespace/kernel-exp created
+pod/backend-0 created
+pod/backend-1 created
+pod/backend-2 created
+pod/client-selected created
+pod/client-unselected created
+service/backend-clusterip created
+service/backend-nodeport created
+service/backend-loadbalancer created
+pod/backend-0 condition met
+pod/backend-1 condition met
+pod/backend-2 condition met
+pod/client-selected condition met
+pod/client-unselected condition met
+networkpolicy.networking.k8s.io/baseline-ingress created
+networkpolicy.networking.k8s.io "baseline-ingress" deleted
+PASS common core validation
+namespace/kernel-exp-allowed created
+namespace/kernel-exp-denied created
+pod/client-matching created
+pod/client-wrong-label created
+pod/client-wrong-namespace created
+pod/client-matching condition met
+pod/client-wrong-label condition met
+pod/client-wrong-namespace condition met
+networkpolicy.networking.k8s.io/extended-named-port created
+networkpolicy.networking.k8s.io "extended-named-port" deleted
+networkpolicy.networking.k8s.io/extended-ipblock-ingress created
+networkpolicy.networking.k8s.io "extended-ipblock-ingress" deleted
+Error from server: error when creating "STDIN": etcdserver: request timed out
+pod/overlay-server created
+pod/overlay-client created
+pod/overlay-denied created
+pod/overlay-server labeled
+pod/overlay-server condition met
+pod/overlay-client condition met
+pod/overlay-denied condition met
+overlay-server   1/1     Running   0          7s    10.244.120.68    minikube       <none>           <none>
+overlay-client   1/1     Running   0          7s    10.244.205.200   minikube-m02   <none>           <none>
+overlay-denied   1/1     Running   0          6s    10.244.205.201   minikube-m02   <none>           <none>
+service/overlay-service exposed
+tcpdump: data link type LINUX_SLL2
+tcpdump: listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144 bytes
+calico-cross-node
+calico-cross-node
+networkpolicy.networking.k8s.io/overlay-cross-node-policy created
+networkpolicy.networking.k8s.io "overlay-cross-node-policy" deleted
+110 packets captured
+110 packets received by filter
+0 packets dropped by kernel

@@ -1,0 +1,23 @@
+NAMESPACE            NAME                                           READY   STATUS    RESTARTS   AGE     IP               NODE           NOMINATED NODE   READINESS GATES
+kernel-exp-allowed   pod/client-matching                            1/1     Running   0          38s     10.244.205.198   minikube-m02   <none>           <none>
+kernel-exp-allowed   pod/client-wrong-label                         1/1     Running   0          38s     10.244.120.67    minikube       <none>           <none>
+kernel-exp-denied    pod/client-wrong-namespace                     1/1     Running   0          38s     10.244.205.199   minikube-m02   <none>           <none>
+kernel-exp           pod/backend-0                                  1/1     Running   0          78s     10.244.205.197   minikube-m02   <none>           <none>
+kernel-exp           pod/backend-1                                  1/1     Running   0          78s     10.244.205.193   minikube-m02   <none>           <none>
+kernel-exp           pod/backend-2                                  1/1     Running   0          78s     10.244.205.194   minikube-m02   <none>           <none>
+kernel-exp           pod/client-selected                            1/1     Running   0          78s     10.244.205.196   minikube-m02   <none>           <none>
+kernel-exp           pod/client-unselected                          1/1     Running   0          78s     10.244.205.195   minikube-m02   <none>           <none>
+kube-system          pod/calico-kube-controllers-565c89d6df-jnz9s   1/1     Running   0          4m11s   10.244.120.66    minikube       <none>           <none>
+kube-system          pod/calico-node-2wkpb                          1/1     Running   0          4m11s   192.168.49.2     minikube       <none>           <none>
+kube-system          pod/calico-node-9mkv4                          1/1     Running   0          2m32s   192.168.49.3     minikube-m02   <none>           <none>
+kube-system          pod/coredns-7d764666f9-smsr2                   1/1     Running   0          4m11s   10.244.120.65    minikube       <none>           <none>
+kube-system          pod/etcd-minikube                              1/1     Running   0          4m22s   192.168.49.2     minikube       <none>           <none>
+kube-system          pod/kube-apiserver-minikube                    1/1     Running   0          4m16s   192.168.49.2     minikube       <none>           <none>
+kube-system          pod/kube-controller-manager-minikube           1/1     Running   0          4m20s   192.168.49.2     minikube       <none>           <none>
+kube-system          pod/kube-proxy-5h6r6                           1/1     Running   0          4m11s   192.168.49.2     minikube       <none>           <none>
+kube-system          pod/kube-proxy-9xdhk                           1/1     Running   0          2m32s   192.168.49.3     minikube-m02   <none>           <none>
+kube-system          pod/kube-scheduler-minikube                    1/1     Running   0          4m22s   192.168.49.2     minikube       <none>           <none>
+kube-system          pod/storage-provisioner                        1/1     Running   0          4m7s    192.168.49.2     minikube       <none>           <none>
+
+NAMESPACE    NAME                                                       POD-SELECTOR                AGE
+kernel-exp   networkpolicy.networking.k8s.io/extended-egress-selector   kernel-exp-access=allowed   13s

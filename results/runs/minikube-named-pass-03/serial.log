@@ -1,0 +1,842 @@
+2026-07-19T18:08:19.761600075 [anonymous-instance:main] Running Firecracker v1.16.1
+2026-07-19T18:08:19.849275654 [anonymous-instance:main] Artificially kick devices
+2026-07-19T18:08:19.849466479 [anonymous-instance:fc_vcpu 2] Received a VcpuEvent::Resume message with immediate_exit enabled. immediate_exit was disabled before proceeding
+2026-07-19T18:08:19.849508097 [anonymous-instance:fc_vcpu 1] Received a VcpuEvent::Resume message with immediate_exit enabled. immediate_exit was disabled before proceeding
+2026-07-19T18:08:19.849579725 [anonymous-instance:fc_vcpu 0] Received a VcpuEvent::Resume message with immediate_exit enabled. immediate_exit was disabled before proceeding
+2026-07-19T18:08:19.849614821 [anonymous-instance:main] Successfully started microvm that was configured from one single json
+[    0.000000] Linux version 6.1.158 (@3e609deb2cb4) (gcc (Debian 12.2.0-14+deb12u1) 12.2.0, GNU ld (GNU Binutils for Debian) 2.40) #1 SMP PREEMPT_DYNAMIC Sun Jul 19 18:00:43 UTC 2026
+[    0.000000] Command line: console=ttyS0 reboot=k panic=1 pci=off root=/dev/vda rw init=/sbin/init systemd.unified_cgroup_hierarchy=1 pci=off root=/dev/vda rw virtio_mmio.device=4K@0xc0001000:5 virtio_mmio.device=4K@0xc0002000:6
+[    0.000000] KASLR disabled
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x00000000bfffffff] usable
+[    0.000000] BIOS-e820: [mem 0x00000000eec00000-0x00000000febfffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000100000000-0x00000001bfffffff] usable
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] DMI not present or invalid.
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000005] kvm-clock: using sched offset of 113601125 cycles
+[    0.000014] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000044] tsc: Detected 2995.200 MHz processor
+[    0.000386] last_pfn = 0x1c0000 max_arch_pfn = 0x400000000
+[    0.000536] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.000571] last_pfn = 0xc0000 max_arch_pfn = 0x400000000
+[    0.000632] Using GB pages for direct mapping
+[    0.000915] ACPI: Early table checksum verification disabled
+[    0.000996] ACPI: RSDP 0x00000000000E0000 000024 (v02 FIRECK)
+[    0.001017] ACPI: XSDT 0x00000000000A0189 00003C (v01 FIRECK FCMVXSDT 00000000 FCAT 20240119)
+[    0.001055] ACPI: FACP 0x000000000009FFE1 000114 (v06 FIRECK FCVMFADT 00000000 FCAT 20240119)
+[    0.001071] ACPI: DSDT 0x000000000009FD6C 000275 (v02 FIRECK FCVMDSDT 00000000 FCAT 20240119)
+[    0.001079] ACPI: APIC 0x00000000000A00F5 000058 (v06 FIRECK FCVMMADT 00000000 FCAT 20240119)
+[    0.001086] ACPI: MCFG 0x00000000000A014D 00003C (v01 FIRECK FCMVMCFG 00000000 FCAT 20240119)
+[    0.001092] ACPI: Reserving FACP table memory at [mem 0x9ffe1-0xa00f4]
+[    0.001094] ACPI: Reserving DSDT table memory at [mem 0x9fd6c-0x9ffe0]
+[    0.001096] ACPI: Reserving APIC table memory at [mem 0xa00f5-0xa014c]
+[    0.001098] ACPI: Reserving MCFG table memory at [mem 0xa014d-0xa0188]
+[    0.001348] No NUMA configuration found
+[    0.001351] Faking a node at [mem 0x0000000000000000-0x00000001bfffffff]
+[    0.001369] NODE_DATA(0) allocated [mem 0x1bffde000-0x1bfffffff]
+[    0.001751] Zone ranges:
+[    0.001761]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.001765]   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+[    0.001773]   Normal   [mem 0x0000000100000000-0x00000001bfffffff]
+[    0.001775] Movable zone start for each node
+[    0.001780] Early memory node ranges
+[    0.001781]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.001783]   node   0: [mem 0x0000000000100000-0x00000000bfffffff]
+[    0.001786]   node   0: [mem 0x0000000100000000-0x00000001bfffffff]
+[    0.001798] Initmem setup node 0 [mem 0x0000000000001000-0x00000001bfffffff]
+[    0.001848] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.002366] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.105838] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.105862] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.105864] TSC deadline timer available
+[    0.105872] smpboot: Allowing 4 CPUs, 0 hotplug CPUs
+[    0.105938] kvm-guest: KVM setup pv remote TLB flush
+[    0.105947] kvm-guest: setup PV sched yield
+[    0.105982] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.105990] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    0.105993] PM: hibernation: Registered nosave memory: [mem 0xc0000000-0xffffffff]
+[    0.105996] [mem 0xc0000000-0xeebfffff] available for PCI devices
+[    0.105998] Booting paravirtualized kernel on KVM
+[    0.106007] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.106032] setup_percpu: NR_CPUS:64 nr_cpumask_bits:4 nr_cpu_ids:4 nr_node_ids:1
+[    0.110071] percpu: Embedded 52 pages/cpu s184296 r0 d28696 u524288
+[    0.110184] kvm-guest: PV spinlocks enabled
+[    0.110193] PV qspinlock hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.110209] Fallback order for Node 0: 0 
+[    0.110219] Built 1 zonelists, mobility grouping on.  Total pages: 1548032
+[    0.110222] Policy zone: Normal
+[    0.110225] Kernel command line: console=ttyS0 reboot=k panic=1 pci=off root=/dev/vda rw init=/sbin/init systemd.unified_cgroup_hierarchy=1 pci=off root=/dev/vda rw virtio_mmio.device=4K@0xc0001000:5 virtio_mmio.device=4K@0xc0002000:6
+[    0.110754] random: crng init done
+[    0.125346] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.132763] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.132961] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.132985] software IO TLB: area num 4.
+[    0.295032] Memory: 3177168K/6291064K available (14351K kernel code, 2325K rwdata, 7436K rodata, 2908K init, 2816K bss, 211364K reserved, 0K cma-reserved)
+[    0.295473] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.295650] ftrace: allocating 44044 entries in 173 pages
+[    0.318926] ftrace: allocated 173 pages with 5 groups
+[    0.321523] Dynamic Preempt: none
+[    0.321694] rcu: Preemptible hierarchical RCU implementation.
+[    0.321701] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+[    0.321705] 	Trampoline variant of Tasks RCU enabled.
+[    0.321710] 	Rude variant of Tasks RCU enabled.
+[    0.321711] 	Tracing variant of Tasks RCU enabled.
+[    0.321713] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.321714] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.330526] NR_IRQS: 4352, nr_irqs: 56, preallocated irqs: 0
+[    0.330635] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.330882] Console: colour dummy device 80x25
+[    0.476455] printk: console [ttyS0] enabled
+[    0.478214] ACPI: Core revision 20220331
+[    0.479828] APIC: Switch to symmetric I/O mode setup
+[    0.482013] x2apic enabled
+[    0.483515] Switched APIC routing to physical x2apic.
+[    0.485493] kvm-guest: setup PV IPIs
+[    0.487035] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b2c8ec87c7, max_idle_ns: 440795278598 ns
+[    0.493366] Calibrating delay loop (skipped) preset value.. 5990.40 BogoMIPS (lpj=11980800)
+[    0.496417] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.497353] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.497353] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.497353] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.497353] Spectre V2 : Spectre BHI mitigation: SW BHB clearing on vm exit
+[    0.497353] Spectre V2 : Spectre BHI mitigation: SW BHB clearing on syscall
+[    0.497353] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    0.497353] Spectre V2 : Spectre v2 / PBRSB-eIBRS: Retire a single CALL on VMEXIT
+[    0.497353] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    0.497353] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.497353] active return thunk: its_return_thunk
+[    0.497353] ITS: Mitigation: Aligned branch/return thunks
+[    0.497353] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.497353] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.497353] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.497353] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[    0.497353] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[    0.497353] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[    0.497353] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[    0.497353] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.497353] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[    0.497353] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[    0.497353] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[    0.497353] x86/fpu: xstate_offset[9]: 2432, xstate_sizes[9]:    8
+[    0.497353] x86/fpu: Enabled xstate features 0x2e7, context size is 2440 bytes, using 'compacted' format.
+[    0.497353] Freeing SMP alternatives memory: 40K
+[    0.497353] pid_max: default: 32768 minimum: 301
+[    0.497353] LSM: Security Framework initializing
+[    0.497353] landlock: Up and running.
+[    0.497353] SELinux:  Initializing.
+[    0.497353] SELinux: CONFIG_SECURITY_SELINUX_CHECKREQPROT_VALUE is non-zero.  This is deprecated and will be rejected in a future kernel release.
+[    0.497353] SELinux: https://github.com/SELinuxProject/selinux-kernel/wiki/DEPRECATE-checkreqprot
+[    0.497353] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.497353] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.497353] smpboot: CPU0: Intel(R) Xeon(R) Processor @ 3.00GHz (family: 0x6, model: 0x8c, stepping: 0x1)
+[    0.497353] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.497369] cblist_init_generic: Setting shift to 2 and lim to 1.
+[    0.500356] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.501366] cblist_init_generic: Setting shift to 2 and lim to 1.
+[    0.502548] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.505143] cblist_init_generic: Setting shift to 2 and lim to 1.
+[    0.505499] Performance Events: unsupported p6 CPU model 140 no PMU driver, software events only.
+[    0.507409] signal: max sigframe size: 3632
+[    0.508639] rcu: Hierarchical SRCU implementation.
+[    0.509371] rcu: 	Max phase no-delay instances is 1000.
+[    0.511087] NMI watchdog: Perf NMI watchdog permanently disabled
+[    0.513431] smp: Bringing up secondary CPUs ...
+[    0.514694] x86: Booting SMP configuration:
+2026-07-19T18:08:20.505699327 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x70:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T18:08:20.505751866 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x71:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T18:08:20.507033159 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x70:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T18:08:20.507086812 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x71:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T18:08:20.507831101 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x70:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T18:08:20.508231380 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x71:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T18:08:20.509726192 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x70:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T18:08:20.509754808 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x71:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T18:08:20.510612430 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x70:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T18:08:20.510653368 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x71:0x1 failed: bus_error: MissingAddressRange
+[    0.515910] .... node  #0, CPUs:      #1 #2 #3
+[    0.521852] smp: Brought up 1 node, 4 CPUs
+[    0.522690] smpboot: Max logical packages: 1
+[    0.523377] smpboot: Total of 4 processors activated (23961.60 BogoMIPS)
+[    0.581433] node 0 deferred pages initialised in 52ms
+[    0.586504] devtmpfs: initialized
+[    0.589525] x86/mm: Memory block size: 128MB
+[    0.591379] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.593390] futex hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.595740] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.597534] audit: initializing netlink subsys (disabled)
+[    0.599459] audit: type=2000 audit(1784484500.312:1): state=initialized audit_enabled=0 res=1
+[    0.599459] thermal_sys: Registered thermal governor 'fair_share'
+[    0.599459] thermal_sys: Registered thermal governor 'step_wise'
+[    0.601370] thermal_sys: Registered thermal governor 'user_space'
+[    0.602269] cpuidle: using governor ladder
+[    0.603808] cpuidle: using governor menu
+[    0.609477] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.610503] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.611423] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.613367] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.617532] ACPI: Added _OSI(Module Device)
+[    0.618154] ACPI: Added _OSI(Processor Device)
+[    0.618736] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.619605] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.645605] ACPI: Interpreter enabled
+[    0.646147] ACPI: PM: (supports S0)
+[    0.646994] ACPI: Using IOAPIC for interrupt routing
+[    0.650756] iommu: Default domain type: Translated 
+[    0.651740] iommu: DMA domain TLB invalidation policy: lazy mode 
+[    0.653581] SCSI subsystem initialized
+[    0.655176] pps_core: LinuxPPS API ver. 1 registered
+[    0.656818] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.657394] PTP clock support registered
+[    0.658448] NetLabel: Initializing
+[    0.659531] NetLabel:  domain hash size = 128
+[    0.661002] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.661435] NetLabel:  unlabeled traffic allowed by default
+[    0.675379] clocksource: Switched to clocksource kvm-clock
+[    0.677984] VFS: Disk quotas dquot_6.6.0
+[    0.679614] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.682091] pnp: PnP ACPI init
+[    0.683040] pnp: PnP ACPI: found 2 devices
+[    0.732267] NET: Registered PF_INET protocol family
+[    0.734905] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.739579] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.740882] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.742043] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.744199] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.748989] TCP: Hash tables configured (established 65536 bind 65536)
+[    0.752043] MPTCP token hash table entries: 8192 (order: 5, 196608 bytes, linear)
+[    0.753377] UDP hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.755093] UDP-Lite hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.756465] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.761527] RPC: Registered named UNIX socket transport module.
+[    0.762449] RPC: Registered udp transport module.
+[    0.763176] RPC: Registered tcp transport module.
+[    0.763882] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.764848] NET: Registered PF_XDP protocol family
+[    0.765654] PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[    0.766725] software IO TLB: mapped [mem 0x00000000bc000000-0x00000000c0000000] (64MB)
+[    0.768260] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b2c8ec87c7, max_idle_ns: 440795278598 ns
+[    0.782115] clocksource: Switched to clocksource tsc
+[    0.785329] platform rtc_cmos: registered platform RTC device (no PNP device found)
+2026-07-19T18:08:20.813863012 [anonymous-instance:fc_vcpu 1] vcpu: IO read @ 0x87:0x1 failed: bus_error: MissingAddressRange
+[    0.807308] Initialise system trusted keyrings
+[    0.808909] Key type blacklist registered
+[    0.810092] workingset: timestamp_bits=36 max_order=21 bucket_order=0
+[    0.814015] zbud: loaded
+[    0.815726] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.817225] NFS: Registering the id_resolver key type
+[    0.822232] Key type id_resolver registered
+[    0.823265] Key type id_legacy registered
+[    0.824677] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.826953] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.829160] fuse: init (API version 7.38)
+[    0.831518] SGI XFS with ACLs, security attributes, quota, no debug enabled
+[    0.867755] Key type asymmetric registered
+[    0.869160] Asymmetric key parser 'x509' registered
+[    0.871000] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
+[    0.872218] io scheduler mq-deadline registered
+[    0.873663] io scheduler kyber registered
+[    0.875292] io scheduler bfq registered
+[    0.887113] Serial: 8250/16550 driver, 1 ports, IRQ sharing disabled
+[    0.888935] 00:00: ttyS0 at I/O 0x3f8 (irq = 28, base_baud = 115200) is a 16550A
+[    0.903188] loop: module loaded
+[    0.903900] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.906120] virtio_blk virtio0: [vda] 41943040 512-byte logical blocks (21.5 GB/20.0 GiB)
+[    0.913463] Loading iSCSI transport class v2.0-870.
+[    0.916882] iscsi: registered transport (tcp)
+[    0.917669] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[    0.919914] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[    0.922584] tun: Universal TUN/TAP device driver, 1.6
+[    0.926019] intel_pstate: CPU model not supported
+[    0.927817] hid: raw HID events driver (C) Jiri Kosina
+[    0.968727] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    0.971654] Initializing XFRM netlink socket
+[    0.972673] NET: Registered PF_INET6 protocol family
+[    0.981410] Segment Routing with IPv6
+[    0.982027] In-situ OAM (IOAM) with IPv6
+[    0.986693] bpfilter: Loaded bpfilter_umh pid 187
+[    0.988752] NET: Registered PF_PACKET protocol family
+[    0.990535] Bridge firewalling registered
+[    0.992793] Key type dns_resolver registered
+[    0.993899] NET: Registered PF_VSOCK protocol family
+[    0.996423] IPI shorthand broadcast: enabled
+[    0.997703] sched_clock: Marking stable (833395894, 162699327)->(1144943169, -148847948)
+[    1.005262] registered taskstats version 1
+[    1.007973] Loading compiled-in X.509 certificates
+[    1.009454] zswap: loaded using pool lzo/zbud
+[    1.011909] Key type .fscrypt registered
+[    1.012867] Key type fscrypt-provisioning registered
+[    1.015346] Key type encrypted registered
+[    1.037836] clk: Disabling unused clocks
+[    1.050271] EXT4-fs (vda): mounted filesystem with ordered data mode. Quota mode: none.
+[    1.051111] VFS: Mounted root (ext4 filesystem) on device 254:0.
+[    1.052197] devtmpfs: mounted
+[    1.074292] Freeing unused kernel image (initmem) memory: 2908K
+[    1.075022] Write protecting the kernel read-only data: 24576k
+[    1.078599] Freeing unused kernel image (text/rodata gap) memory: 2032K
+[    1.081106] Freeing unused kernel image (rodata/data gap) memory: 756K
+[    1.081787] Run /sbin/init as init process
+SELinux:  Could not open policy file <= /etc/selinux/targeted/policy/policy.33:  No such file or directory
+[    1.270630] systemd[1]: systemd 252.39-1~deb12u2 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[    1.291325] systemd[1]: Detected virtualization kvm.
+[    1.293794] systemd[1]: Detected architecture x86-64.
+
+Welcome to [1mDebian GNU/Linux 12 (bookworm)[0m!
+
+[    1.303507] systemd[1]: Hostname set to <kexp-minikube>.
+[    1.631088] systemd[1]: Queued start job for default target graphical.target.
+[    1.667864] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[    1.673245] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modpr…lice[0m - Slice /system/modprobe.
+[    1.678536] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-seria…[0m - Slice /system/serial-getty.
+[    1.686033] systemd[1]: Created slice user.slice - User and Session Slice.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[    1.690235] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-passwo…quests to Console Directory Watch.
+[    1.693106] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-passwo… Requests to Wall Directory Watch.
+[    1.698615] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-…rmats File System Automount Point.
+[    1.705819] systemd[1]: Expecting device dev-ttyS0.device - /dev/ttyS0...
+         Expecting device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0...
+[    1.710160] systemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.…get[0m - Local Encrypted Volumes.
+[    1.715356] systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mintegrityse…Local Integrity Protected Volumes.
+[    1.719280] systemd[1]: Reached target paths.target - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[    1.721720] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[    1.725339] systemd[1]: Reached target slices.target - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[    1.729322] systemd[1]: Reached target swap.target - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[    1.732876] systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mveritysetup… - Local Verity Protected Volumes.
+[    1.737477] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initc… initctl Compatibility Named Pipe.
+[    1.746096] systemd[1]: Listening on systemd-journald-audit.socket - Journal Audit Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journ…socket[0m - Journal Audit Socket.
+[    1.751372] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journ…t[0m - Journal Socket (/dev/log).
+[    1.755835] systemd[1]: Listening on systemd-journald.socket - Journal Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Socket.
+[    1.760210] systemd[1]: Listening on systemd-networkd.socket - Network Service Netlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-netwo… - Network Service Netlink Socket.
+[    1.765810] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd….socket[0m - udev Control Socket.
+[    1.770470] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd…l.socket[0m - udev Kernel Socket.
+[    1.795403] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+[    1.805388] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+         Mounting [0;1;39mdev-mqueue.mount…POSIX Message Queue File System...
+[    1.813416] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-debug.…[0m - Kernel Debug File System...
+[    1.821358] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+         Mounting [0;1;39msys-kernel-tracin…[0m - Kernel Trace File System...
+[    1.825559] systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes was skipped because of an unmet condition check (ConditionFileNotEmpty=/lib/modules/6.1.158/modules.devname).
+[    1.832748] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@configfs…m - Load Kernel Module configfs...
+[    1.842398] systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+         Starting [0;1;39mmodprobe@dm_mod.s…[0m - Load Kernel Module dm_mod...
+[    1.851335] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[    1.860447] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@efi_psto…- Load Kernel Module efi_pstore...
+[    1.871375] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+         Starting [0;1;39mmodprobe@fuse.ser…e[0m - Load Kernel Module fuse...
+[    1.883020] systemd[1]: Starting modprobe@loop.service - Load Kernel Module loop...
+         Starting [0;1;39mmodprobe@loop.ser…e[0m - Load Kernel Module loop...
+[    1.898413] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+[    1.913731] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+         Starting [0;1;39msystemd-modules-l…rvice[0m - Load Kernel Modules...
+[    1.933777] systemd[1]: Starting systemd-network-generator.service - Generate network units from Kernel command line...
+         Starting [0;1;39msystemd-network-g… units from Kernel command line...
+[    1.942546] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+         Starting [0;1;39msystemd-remount-f…nt Root and Kernel File Systems...
+[    1.950166] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+         Starting [0;1;39msystemd-udev-trig…[0m - Coldplug All udev Devices...
+[    1.959937] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[    1.963035] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[…- POSIX Message Queue File System.
+[    1.966463] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.m…nt[0m - Kernel Debug File System.
+[    1.969582] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing…nt[0m - Kernel Trace File System.
+[    1.972868] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    1.975590] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs…[0m - Load Kernel Module configfs.
+[    1.981131] systemd[1]: modprobe@dm_mod.service: Deactivated successfully.
+[    1.982088] systemd[1]: Finished modprobe@dm_mod.service - Load Kernel Module dm_mod.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@dm_mod.s…e[0m - Load Kernel Module dm_mod.
+[    1.986979] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    1.989555] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[    1.995043] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    1.998407] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_psto…m - Load Kernel Module efi_pstore.
+[    2.004911] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    2.005799] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[    2.009681] systemd[1]: modprobe@loop.service: Deactivated successfully.
+[    2.011348] systemd[1]: Finished modprobe@loop.service - Load Kernel Module loop.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop.
+[    2.017841] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-l…service[0m - Load Kernel Modules.
+[    2.024075] systemd[1]: Finished systemd-network-generator.service - Generate network units from Kernel command line.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-network-g…rk units from Kernel command line.
+[    2.032216] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-f…ount Root and Kernel File Systems.
+[    2.039487] systemd[1]: Reached target network-pre.target - Preparation for Network.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork-pre…get[0m - Preparation for Network.
+[    2.063212] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+         Mounting [0;1;39msys-fs-fuse-conne…[0m - FUSE Control File System...
+[    2.073453] systemd[1]: sys-kernel-config.mount - Kernel Configuration File System was skipped because of an unmet condition check (ConditionPathExists=/sys/kernel/config).
+[    2.078038] systemd[1]: systemd-firstboot.service - First Boot Wizard was skipped because of an unmet condition check (ConditionFirstBoot=yes).
+[    2.084694] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival was skipped because of an unmet condition check (ConditionDirectoryNotEmpty=/sys/fs/pstore).
+[    2.097844] systemd[1]: Starting systemd-random-seed.service - Load/Save Random Seed...
+         Starting [0;1;39msystemd-random-se…ice[0m - Load/Save Random Seed...
+[    2.108293] systemd[1]: systemd-repart.service - Repartition Root Disk was skipped because no trigger condition checks were met.
+[    2.117730] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+         Starting [0;1;39msystemd-sysctl.se…ce[0m - Apply Kernel Variables...
+[    2.135107] systemd[1]: Starting systemd-sysusers.service - Create System Users...
+         Starting [0;1;39msystemd-sysusers.…rvice[0m - Create System Users...
+[    2.147810] systemd[1]: Started systemd-journald.service - Journal Service.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connec…nt[0m - FUSE Control File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-se…rvice[0m - Load/Save Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+         Starting [0;1;39msystemd-journal-f…h Journal to Persistent Storage...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trig…e[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+[    2.215938] systemd-journald[301]: Received client request to flush runtime journal.
+         Starting [0;1;39msystemd-tmpfiles-…ate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-…reate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pr…reparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+         Starting [0;1;39msystemd-udevd.ser…ger for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-f…ush Journal to Persistent Storage.
+         Starting [0;1;39msystemd-tmpfiles-…te System Files and Directories...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-…eate System Files and Directories.
+         Starting [0;1;39msystemd-resolved.…e[0m - Network Name Resolution...
+         Starting [0;1;39msystemd-update-ut…rd System Boot/Shutdown in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-ut…cord System Boot/Shutdown in UTMP.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.serv…nager for Device Events and Files.
+         Starting [0;1;39msystemd-networkd.…ice[0m - Network Configuration...
+[[0;32m  OK  [0m] Found device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-networkd.service[0m - Network Configuration.
+         Starting [0;1;39msystemd-networkd-…it for Network to be Configured...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-resolved.s…ice[0m - Network Name Resolution.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-lookup.…m - Host and Network Name Lookups.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.… apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.tim… Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39me2scrub_all.timer…etadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-c… Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[…- D-Bus System Message Bus Socket.
+         Starting [0;1;39mdocker.socket[0m - Docker Socket for the API...
+[[0;32m  OK  [0m] Listening on [0;1;39mdocker.socket[0m - Docker Socket for the API.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mcontainerd.servic… - containerd container runtime...
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.serv…e ext4 Metadata Check Snapshots...
+         Starting [0;1;39msystemd-logind.se…ice[0m - User Login Management...
+         Starting [0;1;39msystemd-user-sess…vice[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sess…ervice[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyS0…rvice[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.serv…ine ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Started [0;1;39mcontainerd.service…0m - containerd container runtime.
+
+Debian GNU/Linux 12 kexp-minikube ttyS0
+
+kexp-minikube login: root (automatic login)
+
+Linux kexp-minikube 6.1.158 #1 SMP PREEMPT_DYNAMIC Sun Jul 19 18:00:43 UTC 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Sat Jul 18 23:16:17 UTC 2026 on ttyS0
+[?2004hroot@kexp-minikube:~# [   17.275192] br-10cdb3707e07: port 1(veth306b7b1) entered blocking state
+[   17.275549] br-10cdb3707e07: port 1(veth306b7b1) entered disabled state
+[   17.275926] device veth306b7b1 entered promiscuous mode
+[   17.278889] br-10cdb3707e07: port 1(veth306b7b1) entered blocking state
+[   17.279210] br-10cdb3707e07: port 1(veth306b7b1) entered forwarding state
+[   17.280708] br-10cdb3707e07: port 1(veth306b7b1) entered disabled state
+[   17.881259] eth0: renamed from vethac37501
+[   17.968818] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[   17.969736] IPv6: ADDRCONF(NETDEV_CHANGE): veth306b7b1: link becomes ready
+[   17.971098] br-10cdb3707e07: port 1(veth306b7b1) entered blocking state
+[   17.971406] br-10cdb3707e07: port 1(veth306b7b1) entered forwarding state
+[   17.971787] IPv6: ADDRCONF(NETDEV_CHANGE): br-10cdb3707e07: link becomes ready
+[   18.096527] kexp-minikube-guest-run[962]: # CONFIG_MODULES is not set
+[   19.157564] systemd-journald[93]: Received client request to flush runtime journal.
+[   19.106196] kexp-minikube-guest-run[962]: {"commit":"c93a4cb9311efc66b90d33ea03f75f2c4120e9b0","minikubeVersion":"v1.38.1"}
+[   19.378737] kexp-minikube-guest-run[962]: * minikube v1.38.1 on Debian 12.15
+[   19.381887] kexp-minikube-guest-run[962]:   - KUBECONFIG=/root/.kube/config
+[   19.399315] kexp-minikube-guest-run[962]:   - MINIKUBE_HOME=/root/.minikube
+[   19.401402] kexp-minikube-guest-run[962]: ! minikube skips various validations when --force is supplied; this may lead to unexpected behavior
+[   19.824054] kexp-minikube-guest-run[962]: * Using the docker driver based on user configuration
+[   19.830181] kexp-minikube-guest-run[962]: * The "docker" driver should not be used with root privileges. If you wish to continue as root, use --force.
+[   19.830908] kexp-minikube-guest-run[962]: * If you are running minikube within a VM, consider using --driver=none:
+[   19.835571] kexp-minikube-guest-run[962]: *   https://minikube.sigs.k8s.io/docs/reference/drivers/none/
+[   19.912746] kexp-minikube-guest-run[962]: ! Starting v1.39.0, minikube will default to "containerd" container runtime. See #21973 for more info.
+[   19.918766] kexp-minikube-guest-run[962]: * Using Docker driver with root privileges
+[   19.930762] kexp-minikube-guest-run[962]: * Starting "minikube" primary control-plane node in "minikube" cluster
+[   19.935729] kexp-minikube-guest-run[962]: * Pulling base image v0.0.50 ...
+[   19.977922] kexp-minikube-guest-run[962]: * Downloading Kubernetes v1.35.1 preload ...
+[   29.706731] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[   98.323488] docker0: port 1(vethf5b57d1) entered blocking state
+[   98.325459] docker0: port 1(vethf5b57d1) entered disabled state
+[   98.326088] device vethf5b57d1 entered promiscuous mode
+[   98.765777] eth0: renamed from veth56c06e8
+[   98.787471] IPv6: ADDRCONF(NETDEV_CHANGE): vethf5b57d1: link becomes ready
+[   98.788212] docker0: port 1(vethf5b57d1) entered blocking state
+[   98.788732] docker0: port 1(vethf5b57d1) entered forwarding state
+[   98.793557] IPv6: ADDRCONF(NETDEV_CHANGE): docker0: link becomes ready
+[   98.996926] docker0: port 1(vethf5b57d1) entered disabled state
+[   99.000323] veth56c06e8: renamed from eth0
+[   99.078358] docker0: port 1(vethf5b57d1) entered disabled state
+[   99.083221] device vethf5b57d1 left promiscuous mode
+[   99.083763] docker0: port 1(vethf5b57d1) entered disabled state
+[   99.693863] docker0: port 1(veth7deea1c) entered blocking state
+[   99.694372] docker0: port 1(veth7deea1c) entered disabled state
+[   99.695016] device veth7deea1c entered promiscuous mode
+[   99.695570] docker0: port 1(veth7deea1c) entered blocking state
+[   99.695985] docker0: port 1(veth7deea1c) entered forwarding state
+[   99.699122] docker0: port 1(veth7deea1c) entered disabled state
+[  100.217093] eth0: renamed from vethd663e8e
+[  100.232584] IPv6: ADDRCONF(NETDEV_CHANGE): veth7deea1c: link becomes ready
+[  100.233540] docker0: port 1(veth7deea1c) entered blocking state
+[  100.234053] docker0: port 1(veth7deea1c) entered forwarding state
+[  113.088230] vethd663e8e: renamed from eth0
+[  113.116560] docker0: port 1(veth7deea1c) entered disabled state
+[  113.171401] docker0: port 1(veth7deea1c) entered disabled state
+[  113.189602] device veth7deea1c left promiscuous mode
+[  113.194254] docker0: port 1(veth7deea1c) entered disabled state
+[  115.146865] br-bb7ec3ac7214: port 1(veth75e6af5) entered blocking state
+[  115.147775] br-bb7ec3ac7214: port 1(veth75e6af5) entered disabled state
+[  115.163262] device veth75e6af5 entered promiscuous mode
+[  116.225367] eth0: renamed from vetha99a7ec
+[  116.245160] IPv6: ADDRCONF(NETDEV_CHANGE): veth75e6af5: link becomes ready
+[  116.245862] br-bb7ec3ac7214: port 1(veth75e6af5) entered blocking state
+[  116.248187] br-bb7ec3ac7214: port 1(veth75e6af5) entered forwarding state
+[  116.249063] IPv6: ADDRCONF(NETDEV_CHANGE): br-bb7ec3ac7214: link becomes ready
+[  117.398298] systemd-journald[103]: Received client request to flush runtime journal.
+[  134.394601] kexp-minikube-guest-run[962]:     > gcr.io/k8s-minikube/kicbase...:  1.60 KiB / 519.58 MiB [>_] 0.00% ? p/s ?    > gcr.io/k8s-minikube/kicbase...:  1.60 KiB / 519.58 MiB [>_] 0.00% ? p/s ?    > gcr.io/k8s-minikube/kicbase...:  497.75 KiB / 519.58 MiB [] 0.09% ? p/s ?    > gcr.io/k8s-minikube/kicbase...:  4.53 MiB / 519.58 MiB  0.87% 7.54 MiB p/    > gcr.io/k8s-minikube/kicbase...:  12.59 MiB / 519.58 MiB  2.42% 7.54 MiB p    > gcr.io/k8s-minikube/kicbase...:  19.42 MiB / 519.58 MiB  3.74% 7.54 MiB p    > gcr.io/k8s-minikube/kicbase...:  26.31 MiB / 519.58 MiB  5.06% 9.40 MiB p    > gcr.io/k8s-minikube/kicbase...:  33.32 MiB / 519.58 MiB  6.41% 9.40 MiB p    > gcr.io/k8s-minikube/kicbase...:  40.26 MiB / 519.58 MiB  7.75% 9.40 MiB p    > gcr.io/k8s-minikube/kicbase...:  47.32 MiB / 519.58 MiB  9.11% 11.05 MiB     > gcr.io/k8s-minikube/kicbase...:  54.28 MiB / 519.58 MiB  10.45% 11.05 MiB    > gcr.io/k8s-minikube/kicbase...:  59.45 MiB / 519.58 MiB  11.44% 11.05 MiB    > gcr.io/k8s-minikube/kicbase...:  67.97 MiB / 519.58 MiB  13.08% 12.56 MiB    > gcr.io/k8s-minikube/kicbase...:  76.33 MiB / 519.58 MiB  14.69% 12.56 MiB    > gcr.io/k8s-minikube/kicbase...:  84.34 MiB / 519.58 MiB  16.23% 12.56 MiB    > gcr.io/k8s-minikube/kicbase...:  93.03 MiB / 519.58 MiB  17.90% 14.44 MiB    > gcr.io/k8s-minikube/kicbase...:  101.83 MiB / 519.58 MiB  19.60% 14.44 Mi    > gcr.io/k8s-minikube/kicbase...:  110.27 MiB / 519.58 MiB  21.22% 14.44 Mi    > gcr.io/k8s-minikube/kicbase...:  118.56 MiB / 519.58 MiB  22.82% 16.26 Mi    > gcr.io/k8s-minikube/kicbase...:  127.21 MiB / 519.58 MiB  24.48% 16.26 Mi    > gcr.io/k8s-minikube/kicbase...:  136.50 MiB / 519.58 MiB  26.27% 16.26 Mi    > gcr.io/k8s-minikube/kicbase...:  145.17 MiB / 519.58 MiB  27.94% 18.07 Mi    > gcr.io/k8s-minikube/kicbase...:  153.61 MiB / 519.58 MiB  29.56% 18.07 Mi    > gcr.io/k8s-minikube/kicbase...:  163.25 MiB / 519.58 MiB  31.42% 18.07 Mi    > gcr.io/k8s-minikube/kicbase...:  172.29 MiB / 519.58 MiB  33.16% 19.82 Mi    > gcr.io/k8s-minikube/kicbase...:  181.60 MiB / 519.58 MiB  34.95% 19.82 Mi    > gcr.io/k8s-minikube/kicbase...:  189.04 MiB / 519.58 MiB  36.38% 19.82 Mi    > gcr.io/k8s-minikube/kicbase...:  196.24 MiB / 519.58 MiB  37.77% 21.12 Mi    > gcr.io/k8s-minikube/kicbase...:  203.78 MiB / 519.58 MiB  39.22% 21.12 Mi    > gcr.io/k8s-minikube/kicbase...:  211.28 MiB / 519.58 MiB  40.66% 21.12 Mi    > gcr.io/k8s-minikube/kicbase...:  218.98 MiB / 519.58 MiB  42.15% 22.20 Mi    > gcr.io/k8s-minikube/kicbase...:  226.31 MiB / 519.58 MiB  43.56% 22.20 Mi    > gcr.io/k8s-minikube/kicbase...:  232.16 MiB / 519.58 MiB  44.68% 22.20 Mi    > gcr.io/k8s-minikube/kicbase...:  239.68 MiB / 519.58 MiB  46.13% 22.99 Mi    > gcr.io/k8s-minikube/kicbase...:  246.67 MiB / 519.58 MiB  47.48% 22.99 Mi    > gcr.io/k8s-minikube/kicbase...:  254.29 MiB / 519.58 MiB  48.94% 22.99 Mi    > gcr.io/k8s-minikube/kicbase...:  261.66 MiB / 519.58 MiB  50.36% 23.88 Mi    > gcr.io/k8s-minikube/kicbase...:  268.85 MiB / 519.58 MiB  51.74% 23.88 Mi    > gcr.io/k8s-minikube/kicbase...:  275.93 MiB / 519.58 MiB  53.11% 23.88 Mi    > gcr.io/k8s-minikube/kicbase...:  284.60 MiB / 519.58 MiB  54.77% 24.80 Mi    > gcr.io/k8s-minikube/kicbase...:  293.42 MiB / 519.58 MiB  56.47% 24.80 Mi    > gcr.io/k8s-minikube/kicbase...:  303.22 MiB / 519.58 MiB  58.36% 24.80 Mi    > gcr.io/k8s-minikube/kicbase...:  312.87 MiB / 519.58 MiB  60.22% 26.23 Mi    > gcr.io/k8s-minikube/kicbase...:  320.00 MiB / 519.58 MiB  61.59% 26.23 Mi    > gcr.io/k8s-minikube/kicbase...:  328.88 MiB / 519.58 MiB  63.30% 26.23 Mi    > gcr.io/k8s-minikube/kicbase...:  339.32 MiB / 519.58 MiB  65.31% 27.37 Mi    > gcr.io/k8s-minikube/kicbase...:  349.66 MiB / 519.58 MiB  67.30% 27.37 Mi    > gcr.io/k8s-minikube/kicbase...:  362.30 MiB / 519.58 MiB  69.73% 27.37 Mi    > gcr.io/k8s-minikube/kicbase...:  376.82 MiB / 519.58 MiB  72.52% 29.67 Mi    > gcr.io/k8s-minikube/kicbase...:  389.77 MiB / 519.58 MiB  75.02% 29.67 Mi    > gcr.io/k8s-minikube/kicbase...:  404.51 MiB / 519.58 MiB  77.85% 29.67 Mi    > gcr.io/k8s-minikube/kicbase...:  416.00 MiB / 519.58 MiB  80.06% 31.96 Mi    > gcr.io/k8s-minikube/kicbase...:  428.28 MiB / 519.58 MiB  82.43% 31.96 Mi    > gcr.io/k8s-minikube/kicbase...:  438.09 MiB / 519.58 MiB  84.32% 31.96 Mi    > gcr.io/k8s-minikube/kicbase...:  451.28 MiB / 519.58 MiB  86.85% 33.70 Mi    > gcr.io/k8s-minikube/kicbase...:  465.94 MiB / 519.58 MiB  89.68% 33.70 Mi    > gcr.io/k8s-minikube/kicbase...:  479.50 MiB / 519.58 MiB  92.29% 33.70 Mi    > gcr.io/k8s-minikube/kicbase...:  492.54 MiB / 519.58 MiB  94.79% 35.95 Mi    > gcr.io/k8s-minikube/kicbase...:  506.10 MiB / 519.58 MiB  97.40% 35.95 Mi    > gcr.io/k8s-minikube/kicbase...:  519.39 MiB / 519.58 MiB  99.96% 44.02 Mi  - kube-proxy.mode=iptables
+[  149.585079] hrtimer: interrupt took 6214980 ns
+[  158.173058] kexp-minikube-guest-run[962]: * Configuring Calico (Container Networking Interface) ...
+[  164.573829] kexp-minikube-guest-run[962]: * Verifying Kubernetes components...
+[  164.697810] kexp-minikube-guest-run[962]:   - Using image gcr.io/k8s-minikube/storage-provisioner:v5
+[  167.622095] kexp-minikube-guest-run[962]: * Enabled addons: storage-provisioner, default-storageclass
+[  214.270991] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[  221.519903] kexp-minikube-guest-run[962]: * Starting "minikube-m02" worker node in "minikube" cluster
+[  221.523641] kexp-minikube-guest-run[962]: * Pulling base image v0.0.50 ...
+[  222.228051] docker0: port 1(veth47ea731) entered blocking state
+[  222.231664] docker0: port 1(veth47ea731) entered disabled state
+[  222.242462] device veth47ea731 entered promiscuous mode
+[  222.539169] eth0: renamed from veth90b8342
+[  222.559138] IPv6: ADDRCONF(NETDEV_CHANGE): veth47ea731: link becomes ready
+[  222.559649] docker0: port 1(veth47ea731) entered blocking state
+[  222.560040] docker0: port 1(veth47ea731) entered forwarding state
+[  222.683909] docker0: port 1(veth47ea731) entered disabled state
+[  222.685165] veth90b8342: renamed from eth0
+[  222.723183] docker0: port 1(veth47ea731) entered disabled state
+[  222.725143] device veth47ea731 left promiscuous mode
+[  222.725448] docker0: port 1(veth47ea731) entered disabled state
+[  222.883999] docker0: port 1(vethd028ed8) entered blocking state
+[  222.886719] docker0: port 1(vethd028ed8) entered disabled state
+[  222.887123] device vethd028ed8 entered promiscuous mode
+[  222.889392] docker0: port 1(vethd028ed8) entered blocking state
+[  222.889727] docker0: port 1(vethd028ed8) entered forwarding state
+[  223.155475] eth0: renamed from veth825771d
+[  223.171183] IPv6: ADDRCONF(NETDEV_CHANGE): vethd028ed8: link becomes ready
+[  233.562268] docker0: port 1(vethd028ed8) entered disabled state
+[  233.570045] veth825771d: renamed from eth0
+[  233.626287] docker0: port 1(vethd028ed8) entered disabled state
+[  233.632506] device vethd028ed8 left promiscuous mode
+[  233.633361] docker0: port 1(vethd028ed8) entered disabled state
+[  235.570125] br-bb7ec3ac7214: port 2(vethd4c333b) entered blocking state
+[  235.570878] br-bb7ec3ac7214: port 2(vethd4c333b) entered disabled state
+[  235.572167] device vethd4c333b entered promiscuous mode
+[  235.572883] br-bb7ec3ac7214: port 2(vethd4c333b) entered blocking state
+[  235.573484] br-bb7ec3ac7214: port 2(vethd4c333b) entered forwarding state
+[  235.580462] br-bb7ec3ac7214: port 2(vethd4c333b) entered disabled state
+[  236.781587] eth0: renamed from vethb57b381
+[  236.808398] IPv6: ADDRCONF(NETDEV_CHANGE): vethd4c333b: link becomes ready
+[  236.809154] br-bb7ec3ac7214: port 2(vethd4c333b) entered blocking state
+[  236.811305] br-bb7ec3ac7214: port 2(vethd4c333b) entered forwarding state
+[  237.905943] systemd-journald[103]: Received client request to flush runtime journal.
+[  247.446218] kexp-minikube-guest-run[962]: * Found network options:
+[  247.453456] kexp-minikube-guest-run[962]:   - NO_PROXY=192.168.49.2
+[  256.790331] kexp-minikube-guest-run[962]:   - env NO_PROXY=192.168.49.2
+[  263.423513] kexp-minikube-guest-run[962]: * Verifying Kubernetes components...
+[  289.889671] kexp-minikube-guest-run[962]: ! /usr/local/bin/kubectl is version 1.33.2, which may have incompatibilities with Kubernetes 1.35.1.
+[  289.897776] kexp-minikube-guest-run[962]:   - Want kubectl v1.35.1? Try 'minikube kubectl -- get pods -A'
+[  289.902785] kexp-minikube-guest-run[962]: * Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
+[  290.384251] kexp-minikube-guest-run[962]: node/minikube condition met
+[  290.512436] kexp-minikube-guest-run[962]: node/minikube-m02 condition met
+[  291.039843] kexp-minikube-guest-run[962]: pod/calico-kube-controllers-565c89d6df-jnz9s condition met
+[  291.142229] kexp-minikube-guest-run[962]: pod/calico-node-2wkpb condition met
+[  330.739012] kexp-minikube-guest-run[962]: pod/calico-node-9mkv4 condition met
+[  330.845877] kexp-minikube-guest-run[962]: pod/coredns-7d764666f9-smsr2 condition met
+[  330.944780] kexp-minikube-guest-run[962]: pod/etcd-minikube condition met
+[  331.052685] kexp-minikube-guest-run[962]: pod/kube-apiserver-minikube condition met
+[  331.161405] kexp-minikube-guest-run[962]: pod/kube-controller-manager-minikube condition met
+[  331.266515] kexp-minikube-guest-run[962]: pod/kube-proxy-5h6r6 condition met
+[  331.370265] kexp-minikube-guest-run[962]: pod/kube-proxy-9xdhk condition met
+[  331.472222] kexp-minikube-guest-run[962]: pod/kube-scheduler-minikube condition met
+[  331.579143] kexp-minikube-guest-run[962]: pod/storage-provisioner condition met
+[  332.020284] kexp-minikube-guest-run[962]: WARNING: version difference between client (1.33) and server (1.35) exceeds the supported minor version skew of +/-1
+[  333.448811] kexp-minikube-guest-run[962]: node/minikube condition met
+[  333.580348] kexp-minikube-guest-run[962]: node/minikube-m02 condition met
+[  336.544063] kexp-minikube-guest-run[962]: namespace/kernel-exp created
+[  336.607787] kexp-minikube-guest-run[962]: pod/backend-0 created
+[  336.661938] kexp-minikube-guest-run[962]: pod/backend-1 created
+[  336.724766] kexp-minikube-guest-run[962]: pod/backend-2 created
+[  336.825315] kexp-minikube-guest-run[962]: pod/client-selected created
+[  336.961290] kexp-minikube-guest-run[962]: pod/client-unselected created
+[  337.240463] kexp-minikube-guest-run[962]: service/backend-clusterip created
+[  337.523903] kexp-minikube-guest-run[962]: service/backend-nodeport created
+[  337.676503] kexp-minikube-guest-run[962]: service/backend-loadbalancer created
+[  338.724601] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[  343.543795] kexp-minikube-guest-run[962]: pod/backend-0 condition met
+[  343.648378] kexp-minikube-guest-run[962]: pod/backend-1 condition met
+[  343.750442] kexp-minikube-guest-run[962]: pod/backend-2 condition met
+[  343.856901] kexp-minikube-guest-run[962]: pod/client-selected condition met
+[  343.959329] kexp-minikube-guest-run[962]: pod/client-unselected condition met
+[  369.583712] kexp-minikube-guest-run[962]: networkpolicy.networking.k8s.io/baseline-ingress created
+[  371.314019] kexp-minikube-guest-run[962]: networkpolicy.networking.k8s.io "baseline-ingress" deleted
+[  372.224989] kexp-minikube-guest-run[962]: PASS common core validation
+[  376.222409] kexp-minikube-guest-run[962]: namespace/kernel-exp-allowed created
+[  376.337381] kexp-minikube-guest-run[962]: namespace/kernel-exp-denied created
+[  376.505115] kexp-minikube-guest-run[962]: pod/client-matching created
+[  376.704116] kexp-minikube-guest-run[962]: pod/client-wrong-label created
+[  376.834169] kexp-minikube-guest-run[962]: pod/client-wrong-namespace created
+[  379.569225] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[  382.051280] kexp-minikube-guest-run[962]: pod/client-matching condition met
+[  386.580268] kexp-minikube-guest-run[962]: pod/client-wrong-label condition met
+[  387.069123] kexp-minikube-guest-run[962]: pod/client-wrong-namespace condition met
+[  388.736875] kexp-minikube-guest-run[962]: networkpolicy.networking.k8s.io/extended-named-port created
+[  391.551491] kexp-minikube-guest-run[962]: networkpolicy.networking.k8s.io "extended-named-port" deleted
+[  393.227901] kexp-minikube-guest-run[962]: networkpolicy.networking.k8s.io/extended-ipblock-ingress created
+[  397.233147] kexp-minikube-guest-run[962]: networkpolicy.networking.k8s.io "extended-ipblock-ingress" deleted
+[  413.416151] kexp-minikube-guest-run[962]: Error from server: error when creating "STDIN": etcdserver: request timed out
+[  416.173812] kexp-minikube-guest-run[962]: pod/overlay-server created
+[  416.771580] kexp-minikube-guest-run[962]: pod/overlay-client created
+[  417.385009] kexp-minikube-guest-run[962]: pod/overlay-denied created
+[  417.670185] kexp-minikube-guest-run[962]: pod/overlay-server labeled
+[  418.406784] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[  423.187878] kexp-minikube-guest-run[962]: pod/overlay-server condition met
+[  423.323134] kexp-minikube-guest-run[962]: pod/overlay-client condition met
+[  423.450731] kexp-minikube-guest-run[962]: pod/overlay-denied condition met
+[  423.780249] kexp-minikube-guest-run[962]: overlay-server   1/1     Running   0          7s    10.244.120.68    minikube       <none>           <none>
+[  423.788218] kexp-minikube-guest-run[962]: overlay-client   1/1     Running   0          7s    10.244.205.200   minikube-m02   <none>           <none>
+[  423.793394] kexp-minikube-guest-run[962]: overlay-denied   1/1     Running   0          6s    10.244.205.201   minikube-m02   <none>           <none>
+[  424.389152] kexp-minikube-guest-run[962]: service/overlay-service exposed
+[  425.457853] kexp-minikube-guest-run[962]: tcpdump: data link type LINUX_SLL2
+[  425.460848] kexp-minikube-guest-run[962]: tcpdump: listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144 bytes
+[  427.978596] kexp-minikube-guest-run[962]: calico-cross-node
+[  428.477433] kexp-minikube-guest-run[962]: calico-cross-node
+[  429.278405] kexp-minikube-guest-run[962]: networkpolicy.networking.k8s.io/overlay-cross-node-policy created
+[  432.500377] kexp-minikube-guest-run[962]: networkpolicy.networking.k8s.io "overlay-cross-node-policy" deleted
+[  545.453781] kexp-minikube-guest-run[962]: 110 packets captured
+[  550.597183] kexp-minikube-guest-run[962]: 110 packets received by filter
+[  550.597335] kexp-minikube-guest-run[962]: 0 packets dropped by kernel
+[  599.560765] watchdog: BUG: soft lockup - CPU#0 stuck for 51s! [kworker/0:0:7]
+[  599.561254] CPU: 0 PID: 7 Comm: kworker/0:0 Not tainted 6.1.158 #1
+[  599.666855] Workqueue: rcu_gp wait_rcu_exp_gp
+[  599.667232] RIP: 0010:smp_call_function_single+0xa2/0x130
+[  599.728076] Code: f7 ee 7e a9 00 01 ff 00 0f 85 90 00 00 00 85 c9 75 4f 48 c7 c6 c0 cb 02 00 65 48 03 35 5f 9c ee 7e 8b 46 08 a8 01 74 09 f3 90 <8b> 46 08 a8 01 75 f7 83 4e 08 01 4c 89 46 10 48 89 56 18 e8 f6 fc
+[  599.735813] RSP: 0018:ffffc9000003fd80 EFLAGS: 00000202
+[  599.736263] RAX: 0000000000000001 RBX: ffff8881b9daca00 RCX: 0000000000000000
+[  599.738374] RDX: 0000000000000000 RSI: ffff8881b9c2cbc0 RDI: 0000000000000003
+[  599.738963] RBP: ffffc9000003fdd8 R08: ffffffff81102590 R09: 0000000000000001
+[  599.739563] R10: 0000000000000007 R11: 0000000000000286 R12: 0000000000000003
+[  599.740055] R13: 0000000000000008 R14: 0000000000028c20 R15: ffffffff828bb3b0
+[  599.741675] FS:  0000000000000000(0000) GS:ffff8881b9c00000(0000) knlGS:0000000000000000
+[  599.742331] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  599.743601] CR2: 000000c002706000 CR3: 0000000007096006 CR4: 0000000000770eb0
+[  599.744208] PKRU: 55555554
+[  599.745553] Call Trace:
+[  599.745859]  <TASK>
+[  599.746079]  ? _raw_spin_unlock_irqrestore+0xe/0x40
+[  599.747555]  __sync_rcu_exp_select_node_cpus+0x24c/0x3d0
+[  599.747990]  sync_rcu_exp_select_cpus+0x18f/0x300
+[  599.748412]  wait_rcu_exp_gp+0x13/0x30
+[  599.748733]  process_one_work+0x1d8/0x3a0
+[  599.749067]  worker_thread+0x53/0x3b0
+[  599.749368]  ? process_one_work+0x3a0/0x3a0
+[  599.749691]  kthread+0xe9/0x110
+[  599.749940]  ? kthread_exit+0x30/0x30
+[  599.750221]  ret_from_fork+0x1f/0x30
+[  599.750501]  </TASK>
+
+Broadcast message from root@kexp-minikube (Sun 2026-07-19 18:18:37 UTC):
+
+The system will reboot now!
+
+[[0;32m  OK  [0m] Stopped [0;1;39mkexp-minikube.serv…Minikube/Calico kernel experiment.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-modpr…lice[0m - Slice /system/modprobe.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnss-lookup.…m - Host and Network Name Lookups.
+[[0;32m  OK  [0m] Stopped target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Stopped [0;1;39mapt-daily-upgrade.… apt upgrade and clean activities.
+[[0;32m  OK  [0m] Stopped [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Stopped [0;1;39mdpkg-db-backup.tim… Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Stopped [0;1;39me2scrub_all.timer…etadata Check for All Filesystems.
+[[0;32m  OK  [0m] Stopped [0;1;39mfstrim.timer[0m - Discard unused blocks once a week.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-c… Cleanup of Temporary Directories.
+         Stopping [0;1;39msystemd-random-se…ice[0m - Load/Save Random Seed...
+[[0;32m  OK  [0m] Stopped target [0;1;39mgetty.target[0m - Login Prompts.
+         Stopping [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Stopping [0;1;39mdocker.service[0…er Application Container Engine...
+         Stopping [0;1;39mgetty@tty1.service[0m - Getty on tty1...
+         Stopping [0;1;39mserial-getty@ttyS…ice[0m - Serial Getty on ttyS0...
+         Stopping [0;1;39msystemd-logind.se…ice[0m - User Login Management...
+[[0;32m  OK  [0m] Stopped [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Stopped [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Stopped [0;1;39mserial-getty@ttyS0…rvice[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-random-see…rvice[0m - Load/Save Random Seed.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-seria…[0m - Slice /system/serial-getty.
+         Stopping [0;1;39msystemd-user-sess…vice[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-user-sessi…ervice[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job docker.service/stop running (2s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job docker.service/stop running (3s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job docker.service/stop running (3s / 1min 30s)
+M[K[     [0;31m*[0m] Job docker.service/stop running (4s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job docker.service/stop running (4s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job docker.service/stop running (5s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job docker.service/stop running (5s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job docker.service/stop running (6s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job docker.service/stop running (6s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job docker.service/stop running (7s / 1min 30s)
+M[K[[0m[0;31m*     [0m] Job docker.service/stop running (7s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job docker.service/stop running (8s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job docker.service/stop running (8s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job docker.service/stop running (9s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job docker.service/stop running (9s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job docker.service/stop running (10s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job docker.service/stop running (10s / 1min 30s)
+M[K[     [0;31m*[0m] Job docker.service/stop running (10s / 1min 30s)
+[  629.026780] br-10cdb3707e07: port 1(veth306b7b1) entered disabled state
+[  629.029191] vethac37501: renamed from eth0
+[  629.344672] br-10cdb3707e07: port 1(veth306b7b1) entered disabled state
+[  629.353108] device veth306b7b1 left promiscuous mode
+[  629.365890] br-10cdb3707e07: port 1(veth306b7b1) entered disabled state
+M[K[    [0;31m*[0;1;31m*[0m] Job docker.service/stop running (11s / 1min 30s)
+M[K[[0;32m  OK  [0m] Unmounted [0;1;39mrun-docker-netns… - /run/docker/netns/b712d9bbf03e.
+[K[[0;32m  OK  [0m] Unmounted [0;1;39mvar-lib-docker-o…68a4afe0142cf5bb0cd0160c9a/merged.
+[  629.974451] vetha99a7ec: renamed from eth0
+[  629.999861] br-bb7ec3ac7214: port 1(veth75e6af5) entered disabled state
+[  630.073454] br-bb7ec3ac7214: port 1(veth75e6af5) entered disabled state
+[  630.096076] device veth75e6af5 left promiscuous mode
+[  630.096528] br-bb7ec3ac7214: port 1(veth75e6af5) entered disabled state
+[  630.106018] vethb57b381: renamed from eth0
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-docker-netns… - /run/docker/netns/84c0545e3611.
+[[0;32m  OK  [0m] Unmounted [0;1;39mvar-lib-docker-o…4f693680375816f93ad2b846f9/merged.
+[  630.156087] br-bb7ec3ac7214: port 2(vethd4c333b) entered disabled state
+[  630.161900] br-bb7ec3ac7214: port 2(vethd4c333b) entered disabled state
+[  630.165802] device vethd4c333b left promiscuous mode
+[  630.166193] br-bb7ec3ac7214: port 2(vethd4c333b) entered disabled state
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-docker-netns… - /run/docker/netns/2ba4c90578a1.
+[[0;32m  OK  [0m] Stopped [0;1;39mdocker.service[0m…cker Application Container Engine.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork-online.target[0m - Network is Online.
+         Stopping [0;1;39mcontainerd.servic… - containerd container runtime...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-networkd-w…Wait for Network to be Configured.
+[[0;32m  OK  [0m] Stopped [0;1;39mcontainerd.service…0m - containerd container runtime.
+[[0;32m  OK  [0m] Stopped target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Stopped target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Removed slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Stopped target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Closed [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Closed [0;1;39mdocker.socket[0m - Docker Socket for the API.
+[[0;32m  OK  [0m] Stopped target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Unset automount [0;1;39mproc-sys-f…rmats File System Automount Point.
+[[0;32m  OK  [0m] Stopped target [0;1;39mcryptsetup.…get[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-passwo…quests to Console Directory Watch.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-passwo… Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Stopped target [0;1;39mintegrityse…Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Stopped target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Stopped target [0;1;39mveritysetup… - Local Verity Protected Volumes.
+         Stopping [0;1;39msystemd-networkd.…ice[0m - Network Configuration...
+         Stopping [0;1;39msystemd-resolved.…e[0m - Network Name Resolution...
+         Stopping [0;1;39msystemd-update-ut…rd System Boot/Shutdown in UTMP...
+[[0;32m  OK  [0m] Unmounted [0;1;39mvar-lib-docker-o…857fe08ac28cb64f95c0a7c249/merged.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-resolved.s…ice[0m - Network Name Resolution.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-update-utm…cord System Boot/Shutdown in UTMP.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-s…eate System Files and Directories.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs.target[0m - Local File Systems.
+         Unmounting [0;1;39mrun-credentials…dentials/systemd-sysctl.service...
+         Unmounting [0;1;39mrun-credentials…ntials/systemd-sysusers.service...
+         Unmounting [0;1;39mrun-credentials…/systemd-tmpfiles-setup.service...
+         Unmounting [0;1;39mrun-credentials…temd-tmpfiles-setup-dev.service...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-networkd.service[0m - Network Configuration.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-credentials-…redentials/systemd-sysctl.service.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-credentials-…dentials/systemd-sysusers.service.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-credentials-…ls/systemd-tmpfiles-setup.service.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-credentials-…ystemd-tmpfiles-setup-dev.service.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs-pr…reparation for Local File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork-pre…get[0m - Preparation for Network.
+[[0;32m  OK  [0m] Reached target [0;1;39mumount.target[0m - Unmount All Filesystems.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-networkd.so… - Network Service Netlink Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-network-ge…rk units from Kernel command line.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-modules-lo…service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-s…reate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysusers.service[0m - Create System Users.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-remount-fs…ount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mshutdown.target[0m - System Shutdown.
+[[0;32m  OK  [0m] Reached target [0;1;39mfinal.target[0m - Late Shutdown Services.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-reboot.service[0m - System Reboot.
+[[0;32m  OK  [0m] Reached target [0;1;39mreboot.target[0m - System Reboot.
+[  630.683925] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  630.694545] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[  630.701750] systemd-journald[301]: Received SIGTERM from PID 1 (systemd-shutdow).
+[  630.716546] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[  630.721266] systemd-shutdown[1]: Unmounting file systems.
+[  630.723273] (sd-remount)[29882]: Remounting '/' read-only with options ''.
+[  630.844657] EXT4-fs (vda): re-mounted. Quota mode: none.
+[  630.884931] systemd-shutdown[1]: All filesystems unmounted.
+[  630.885447] systemd-shutdown[1]: Deactivating swaps.
+[  630.886034] systemd-shutdown[1]: All swaps deactivated.
+[  630.886464] systemd-shutdown[1]: Detaching loop devices.
+[  630.888853] systemd-shutdown[1]: All loop devices detached.
+[  630.889792] systemd-shutdown[1]: Stopping MD devices.
+[  630.890363] systemd-shutdown[1]: All MD devices stopped.
+[  630.891696] systemd-shutdown[1]: Detaching DM devices.
+[  630.892263] systemd-shutdown[1]: All DM devices detached.
+[  630.892672] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[  630.902630] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  630.903988] systemd-shutdown[1]: Rebooting.
+[  630.906920] reboot: Restarting system
+[  630.907517] reboot: machine restart
+2026-07-19T18:18:50.942712231 [anonymous-instance:fc_vcpu 0] 2 messages were suppressed due to rate limiting
+2026-07-19T18:18:50.944151046 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x70:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T18:18:50.944206394 [anonymous-instance:fc_vcpu 0] vcpu: IO write @ 0x71:0x1 failed: bus_error: MissingAddressRange
+2026-07-19T18:18:50.944261437 [anonymous-instance:main] Vmm is stopping.
+2026-07-19T18:18:50.944304583 [anonymous-instance:main] Killing vCPU threads
+2026-07-19T18:18:52.539650564 [anonymous-instance:main] Firecracker exiting successfully. exit_code=0

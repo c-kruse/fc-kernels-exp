@@ -1,0 +1,13 @@
+namespace/kernel-exp-allowed created
+namespace/kernel-exp-denied created
+pod/client-matching created
+pod/client-wrong-label created
+pod/client-wrong-namespace created
+pod/client-matching condition met
+pod/client-wrong-label condition met
+pod/client-wrong-namespace condition met
+networkpolicy.networking.k8s.io/extended-named-port created
+networkpolicy.networking.k8s.io "extended-named-port" deleted
+networkpolicy.networking.k8s.io/extended-ipblock-ingress created
+networkpolicy.networking.k8s.io "extended-ipblock-ingress" deleted
+Error from server: error when creating "STDIN": etcdserver: request timed out

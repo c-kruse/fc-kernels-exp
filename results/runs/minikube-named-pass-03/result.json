@@ -1,0 +1,46 @@
+{
+  "ablation": {
+    "kconfig_collateral": [],
+    "passing_run_id": null,
+    "removed_symbol": null,
+    "validator_sha256_equal": null
+  },
+  "checks": [
+    {
+      "name": "shared core validator",
+      "result": "pass"
+    },
+    {
+      "name": "shared extended policy validator",
+      "result": "fail"
+    },
+    {
+      "evidence": "pinned placement, direct pod IP and Service responses, policy allow/deny/delete, protocol-4 endpoint capture, tunl0 routes, and increasing counters",
+      "name": "profile cross-node Calico IPIP datapath and policy",
+      "result": "pass"
+    }
+  ],
+  "experiment_id": "minikube-named-pass-03",
+  "first_relevant_failure": "unchanged extended validator timed out creating its third case, extended-egress-selector (podSelector egress; validate-extended-policies.sh:96-107): etcdserver request timed out at guest-run.log:77 / serial.log:643; this is transient control-plane failure, not a kernel-symbol failure",
+  "overlay": {
+    "backend": "Calico IPIP",
+    "classification": "cross-node-datapath",
+    "evidence": [
+      "validation/profile/cross-node-traffic-interval.json",
+      "validation/profile/cross-node-placement.txt",
+      "validation/profile/cross-node-direct.txt",
+      "validation/profile/cross-node-service.txt",
+      "validation/profile/cross-node-policy-active.txt",
+      "validation/profile/cross-node-policy-deleted.txt",
+      "captures/overlay/calico-ipip.pcap",
+      "captures/overlay/calico-ipip-packets.txt",
+      "captures/overlay/tunl0-before.txt",
+      "captures/overlay/tunl0-after.txt",
+      "captures/overlay/tunl0-counters-before.txt",
+      "captures/overlay/tunl0-counters-after.txt"
+    ]
+  },
+  "reachability": [],
+  "schema_version": 1,
+  "status": "fail"
+}
