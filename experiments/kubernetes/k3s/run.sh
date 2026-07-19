@@ -19,8 +19,10 @@ script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd); shared=$(cd -- "
 run=$(realpath -m -- "$results/$run_id"); [[ ! -e $run ]] || { echo "error: immutable run exists: $run" >&2; exit 1; }
 mkdir -p "$run"/{config,kernel,firecracker,runtime,validation/{core,extended,profile},captures/{components,firewall,overlay},measurements,source-traces}
 status=fail; first_failure=null
+secure_key_dir=
 finish() {
   rc=$?; trap - EXIT
+  [[ -z $secure_key_dir ]] || rm -rf -- "$secure_key_dir"
   runtime_verified=false
   if [[ -s $run/runtime/runtime.config && -f $run/runtime/expected-runtime.diff && ! -s $run/runtime/expected-runtime.diff ]] &&
      grep -Fxq '# CONFIG_MODULES is not set' "$run/runtime/runtime.config" &&
@@ -154,7 +156,31 @@ with open(output, "w", encoding="utf-8") as stream:
     stream.write("\n")
 PY
 sha256sum "$source_rootfs" "$run/rootfs.ext4" >"$run/rootfs.SHA256SUMS"
-ssh-keygen -q -t ed25519 -N '' -f "$run/runtime/ssh-key"
+secure_key_dir=$(mktemp -d /dev/shm/k3s-experiment-ssh.XXXXXXXX)
+chmod 0700 "$secure_key_dir"
+secure_key=$secure_key_dir/id_ed25519
+ssh-keygen -q -t ed25519 -N '' -f "$secure_key"
+chmod 0600 "$secure_key"; chmod 0644 "$secure_key.pub"
+[[ $(stat -c %a "$secure_key_dir") == 700 && $(stat -c %a "$secure_key") == 600 ]]
+cp "$secure_key.pub" "$run/runtime/ssh-key.pub"
+python3 - "$secure_key" "$run/runtime/ephemeral-ssh-key.json" <<'PY'
+import hashlib, json, os, stat, sys
+key, output = sys.argv[1:]
+def mode(path): return stat.S_IMODE(os.stat(path).st_mode)
+with open(key + ".pub", "rb") as stream:
+    public_sha256 = hashlib.sha256(stream.read()).hexdigest()
+data = {
+    "private_key_storage": "ephemeral local tmpfs; never copied to run storage",
+    "private_key_retention": "removed by the run EXIT cleanup on every path",
+    "private_key_directory_mode": format(mode(os.path.dirname(key)), "04o"),
+    "private_key_mode": format(mode(key), "04o"),
+    "public_key_artifact": "runtime/ssh-key.pub",
+    "public_key_sha256": public_sha256,
+}
+with open(output, "w", encoding="utf-8") as stream:
+    json.dump(data, stream, indent=2, sort_keys=True)
+    stream.write("\n")
+PY
 "$script_dir/prepare-rootfs.sh" "$run/rootfs.ext4" "$k3s" "$run/runtime/ssh-key.pub" \
   "$run/config/profile.resolved.config" "$run/runtime/rootfs-preparation.json"
 mv "$run/rootfs-preparation-packages.tsv" "$run/runtime/rootfs-preparation-packages.tsv"
@@ -176,7 +202,7 @@ exec 9>/tmp/fc-kernels-exp-runtime.lock; flock 9
 ready=$run/runtime/firecracker-launcher-netns.ready
 rm -f "$ready"
 unshare -Urn --map-root-user bash -Eeuo pipefail -c '
-run=$1; fc=$2; profile=$3; adapter=$4
+run=$1; fc=$2; profile=$3; adapter=$4; key=$6
 touch "$5"
 for _ in $(seq 1 100); do ip link show tap0 >/dev/null 2>&1 && break; sleep .1; done
 ip link show tap0 >/dev/null
@@ -198,7 +224,7 @@ trap "kill $fcpid 2>/dev/null || true; wait $fcpid 2>/dev/null || true" EXIT
 # Host-owned Fedora client configuration appears as overflow UID 65534 inside
 # this mapped user namespace and is therefore rejected by OpenSSH. The run
 # needs no host configuration; use only the explicit command-line settings.
-ssh=(ssh -F /dev/null -i "$run/runtime/ssh-key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=2 k3s@172.20.12.2)
+ssh=(ssh -F /dev/null -i "$key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=2 k3s@172.20.12.2)
 ssh_ready=false
 for _ in $(seq 1 180); do if "${ssh[@]}" true >/dev/null 2>&1; then ssh_ready=true; break; fi; sleep 1; done
 if [[ $ssh_ready != true ]]; then
@@ -209,7 +235,7 @@ printf "userspace_ssh_ready,%s\n" "$(cut -d" " -f1 /proc/uptime)" >>"$run/measur
 set +e
 "${ssh[@]}" /opt/kernel-exp/k3s/guest-run.sh "$profile" /home/k3s/evidence
 guest_rc=$?
-scp -q -F /dev/null -i "$run/runtime/ssh-key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -r k3s@172.20.12.2:/home/k3s/evidence/. "$run/"
+scp -q -F /dev/null -i "$key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -r k3s@172.20.12.2:/home/k3s/evidence/. "$run/"
 copy_rc=$?
 set -e
 if (( copy_rc != 0 )); then
@@ -220,7 +246,7 @@ if (( guest_rc != 0 )); then
   printf "guest validation failed with rc=%d; retained guest-run.log is authoritative\n" "$guest_rc" >"$run/runtime/adapter-failure.txt"
 fi
 exit "$guest_rc"
-' bash "$run" "$expected_fc" "$profile" "$script_dir" "$ready" &
+' bash "$run" "$expected_fc" "$profile" "$script_dir" "$ready" "$secure_key" &
 runtime_pid=$!
 for _ in $(seq 1 100); do [[ -e $ready ]] && break; sleep .1; done
 [[ -e $ready ]] || { echo "error: outer runtime namespace did not initialize" >&2; exit 1; }
