@@ -64,11 +64,23 @@ guest_netns=$(readlink /proc/self/ns/net)
 for pid in $(pgrep -u "$(id -u)" -f '/usr/local/bin/k3s|k3s server' || true); do
   netns=$(readlink "/proc/$pid/ns/net" 2>/dev/null || true)
   [[ -n $netns && $netns != "$guest_netns" && -z ${seen[$netns]:-} ]] || continue
+  mntns=$(readlink "/proc/$pid/ns/mnt" 2>/dev/null || true)
+  [[ -n $mntns ]] || continue
   seen[$netns]=1
-  printf '%s %s\n' "$pid" "$netns" >>"$out/runtime/rootless-network-namespaces.txt"
+  printf '%s %s %s\n' "$pid" "$netns" "$mntns" >>"$out/runtime/rootless-network-namespaces.txt"
   [[ -n $rootless_pid ]] || rootless_pid=$pid
 done
 [[ -n $rootless_pid ]]
+rootless_netns=$(readlink "/proc/$rootless_pid/ns/net")
+rootless_mntns=$(readlink "/proc/$rootless_pid/ns/mnt")
+printf 'pid=%s\nnetwork_namespace=%s\nmount_namespace=%s\n' \
+  "$rootless_pid" "$rootless_netns" "$rootless_mntns" >"$out/runtime/containerd-preload-target.txt"
+ctr=(nsenter -t "$rootless_pid" -U -m -n --preserve-credentials /usr/local/bin/k3s ctr)
+nsenter -t "$rootless_pid" -U -m -n --preserve-credentials \
+  /usr/bin/stat -Lc 'path=%n type=%F mode=%a uid=%u gid=%g' /run/k3s/containerd/containerd.sock \
+  >"$out/runtime/containerd-socket.txt"
+nsenter -t "$rootless_pid" -U -m -n --preserve-credentials \
+  /usr/bin/test -S /run/k3s/containerd/containerd.sock
 
 # Bind resolver/connectivity and image availability before readiness timing.
 cat /etc/resolv.conf >"$out/runtime/guest-root-resolv.conf"
@@ -88,13 +100,13 @@ images=(
 for image in "${images[@]}"; do
   pulled=false
   for attempt in $(seq 1 10); do
-    if /usr/local/bin/k3s ctr images pull --platform linux/amd64 "$image" >>"$out/captures/components/image-preload.log" 2>&1; then pulled=true; break; fi
+    if "${ctr[@]}" images pull --platform linux/amd64 "$image" >>"$out/captures/components/image-preload.log" 2>&1; then pulled=true; break; fi
     printf 'retry image=%s attempt=%d\n' "$image" "$attempt" >>"$out/captures/components/image-preload.log"
     sleep 3
   done
   [[ $pulled == true ]]
 done
-/usr/local/bin/k3s ctr images list >"$out/captures/components/container-images-pre-validation.txt"
+"${ctr[@]}" images list >"$out/captures/components/container-images-pre-validation.txt"
 awk -v image="$pause" -v digest="$pause_linux_amd64" '$1 == image && $3 == digest {found=1} END {exit !found}' \
   "$out/captures/components/container-images-pre-validation.txt"
 
@@ -131,7 +143,7 @@ capture_network() {
   "${runner[@]}" /usr/sbin/ipset save >"$out/captures/firewall/${tag}ipset-save.txt" 2>&1 || true
 }
 capture_network guest-root-
-while read -r pid netns; do
+while read -r pid netns mntns; do
   capture_network "rootless-runtime-pid${pid}-" nsenter -t "$pid" -U -n --preserve-credentials
 done <"$out/runtime/rootless-network-namespaces.txt"
 
@@ -157,7 +169,7 @@ touch "$sampler_stop"; wait "$sampler_pid" || true
 sampler_pid=
 capture_network "rootless-runtime-post-policies-pid${rootless_pid}-" nsenter -t "$rootless_pid" -U -n --preserve-credentials
 (( extended_rc == 0 )) || exit "$extended_rc"
-/usr/local/bin/k3s ctr images list >"$out/captures/components/container-images.txt"
+"${ctr[@]}" images list >"$out/captures/components/container-images.txt"
 
 # Probe the two exposure adapters from each feasible non-pod source here.
 # Pod-origin Service behavior is already exercised by the shared validator.
