@@ -1,0 +1,36 @@
+{
+  "ablation": {
+    "kconfig_collateral": [],
+    "passing_run_id": "minikube-named-pass-04",
+    "removed_symbol": "CONFIG_NETFILTER_XT_MATCH_STATISTIC",
+    "validator_sha256_equal": true
+  },
+  "checks": [
+    {
+      "name": "shared core validator",
+      "result": "fail"
+    },
+    {
+      "name": "shared extended policy validator",
+      "result": "pass"
+    }
+  ],
+  "experiment_id": "minikube-ablation-statistic-01",
+  "first_relevant_failure": "kube-proxy iptables-restore rejected the missing statistic extension (captures/components/kube-proxy.log:28-35); the unchanged core validator then timed out on its first ClusterIP curl (guest exit 28)",
+  "overlay": {
+    "backend": "Calico IPIP",
+    "classification": "not-tested",
+    "evidence": [
+      "validation/profile/cross-node-evidence.json",
+      "validation/profile/cross-node-traffic-interval.json",
+      "validation/profile/cross-node-placement.txt",
+      "captures/overlay/calico-ipip.pcap",
+      "captures/overlay/calico-ipip-packets.txt",
+      "captures/overlay/tunl0-before.txt",
+      "captures/overlay/tunl0-after.txt"
+    ]
+  },
+  "reachability": [],
+  "schema_version": 1,
+  "status": "fail"
+}

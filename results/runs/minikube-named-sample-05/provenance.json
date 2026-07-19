@@ -1,0 +1,153 @@
+{
+  "artifacts": {
+    "component_logs": [
+      "captures/components/calico-kube-controllers.log",
+      "captures/components/calico-node.log",
+      "captures/components/kube-proxy.log",
+      "captures/components/minikube.log"
+    ],
+    "firewall_captures": [
+      "captures/firewall/minikube/ipset-save.txt",
+      "captures/firewall/minikube/iptables-save.txt",
+      "captures/firewall/minikube/nft-ruleset.txt",
+      "captures/firewall/minikube-m02/ipset-save.txt",
+      "captures/firewall/minikube-m02/iptables-save.txt",
+      "captures/firewall/minikube-m02/nft-ruleset.txt"
+    ],
+    "packet_captures": [
+      "captures/overlay/calico-ipip.pcap"
+    ],
+    "result_log": "result.json",
+    "serial_log": "serial.log"
+  },
+  "baseline": {
+    "commit": "73169668f5d988f55c86ba8f3c2a0e3a7ef0500a",
+    "config_path": "configs/x86_64/6.1.158.config",
+    "repository": "https://github.com/c-kruse/fc-kernels-exp",
+    "resolved_config_sha256": "cf9783393cb375e85003890927f3dde8b0d8cc6e5eb0c3d9b734a30d259772da",
+    "seed_config_sha256": "77ee21da28aa02b21a8df6134623686409236829dfa3328a1d447de4bdffd370"
+  },
+  "builder": {
+    "build_command": "make -s -C /src O=/work ARCH=x86_64 -j8 vmlinux",
+    "compiler": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "dockerfile_sha256": "8a3cda30f95a313d1ad5314fad7eeda455c50d26c85cb0f72ea3c62c29c876f4",
+    "host_architecture": "x86_64",
+    "host_os": "Linux-6.19.14-108.fc42.x86_64-x86_64-with-glibc2.41",
+    "image_id": "sha256:3f68d5f534066e9a3780ea9b0d425c2f8145a39c7a608a1316be46a1d63a877a",
+    "linker": "GNU ld (GNU Binutils for Debian) 2.40",
+    "make": "GNU Make 4.3",
+    "pahole": "v1.24"
+  },
+  "experiment": {
+    "id": "minikube-named-sample-05",
+    "profile": "minikube-calico-named-port",
+    "run_type": "measurement",
+    "timestamp_utc": "2026-07-19T19:54:07Z"
+  },
+  "firecracker": {
+    "binary_sha256": "2fd0171309af7e24cf8dafc8a6f921c1434c49b5f9349bb996b7ed0a4deb8aa7",
+    "boot_args": "console=ttyS0 reboot=k panic=1 pci=off root=/dev/vda rw init=/sbin/init systemd.unified_cgroup_hierarchy=1",
+    "config_sha256": "85cdd768ab66d986d3d4819413d19a45a8eb44a9e7a4938ea57740661827202a",
+    "memory_mib": 6144,
+    "vcpu_count": 4,
+    "version": "v1.16.1"
+  },
+  "guest": {
+    "cgroup_mode": "v2",
+    "customization": {
+      "fixture_path": "/home/christian/github.com/e2b-dev/fc-kernels-exp/wt/profile-minikube/builds/minikube/rootfs-base.ext4",
+      "fixture_sha256": "13f6623b7794b5324d0203366178096666559a8f2399a2f65448700210fa6404",
+      "helper_image_digest": "debian@sha256:63a496b5d3b99214b39f5ed70eb71a61e590a77979c79cbee4faf991f8c0783e",
+      "helper_image_id": "sha256:cae69e86e0b024efa293e7ae0c5760d765422473437056e03d7d941fdf24dd8e",
+      "helper_image_requested": "debian:bookworm-slim",
+      "installed_packages": [
+        "ipset=7.17-1",
+        "jq=1.6-2.1+deb12u2",
+        "sudo=1.9.13p3-1+deb12u4",
+        "tcpdump=4.99.3-1",
+        "util-linux=2.38.1-5+deb12u3"
+      ],
+      "minikube_sha256": "099477eaf248bcb5bcea8ce78a2898e93ac01461c35189da1848c3de82ecd22e",
+      "preparation_script_sha256": "d65b0a8b926f59299c87a0fba55b8690be875300e54b7ad70e857e5064d4e904"
+    },
+    "distribution": "Debian Bookworm",
+    "init": "systemd",
+    "rootfs_sha256": "8fe76487b1381c9d0e19c12a434cceb6a7813a460021246d42e4b9d7f436f67d",
+    "rootfs_sha256_semantics": "launch-input hash before Firecracker; the writable disk is mutated by Minikube during execution",
+    "runtime_config_sha256": "5c2b2462e975c1758ca2170d18aac14c03600182ac2aac7da9828562810faa38",
+    "uname": "Linux kexp-minikube 6.1.158 #1 SMP PREEMPT_DYNAMIC Sun Jul 19 18:00:43 UTC 2026 x86_64 GNU/Linux"
+  },
+  "kernel": {
+    "architecture": "x86_64",
+    "binary_sha256": "5866ad3512fbb6d224b26dea7b4b58493124b5749c2e461987ca615ab0ba8f31",
+    "modules": false,
+    "patch_sha256": "a817adea1cfbcb4984a73ddacaf947cf7323edf66130384d092b4b49eda01b51",
+    "profile_fragment_sha256": "0811b7db1e4aaab1d2374517420bdd999bb7095e6c94fd5cad6d693180d24797",
+    "release": "6.1.158",
+    "resolved_config_sha256": "5c2b2462e975c1758ca2170d18aac14c03600182ac2aac7da9828562810faa38",
+    "runtime_identity_verified": true,
+    "source_commit": "f25518b8776ed1c6cb9b599f2d425d94b2996a49",
+    "source_repository": "https://github.com/amazonlinux/linux",
+    "source_tag": "kernel-6.1.158-180.293.amzn2"
+  },
+  "kubernetes": {
+    "cni": "bundled Calico v3.31.3 IPIP",
+    "distribution": "Minikube",
+    "images": [
+      "kernel-exp-allowed\tclient-matching\tdocker-pullable://curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7",
+      "kernel-exp-allowed\tclient-wrong-label\tdocker-pullable://curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7",
+      "kernel-exp-denied\tclient-wrong-namespace\tdocker-pullable://curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7",
+      "kernel-exp\tbackend-0\tdocker-pullable://hashicorp/http-echo@sha256:2c213d6c05a0f68adfe9c7fe1a78a314e5c4fee783e2ee8592d49f10d0c4513f",
+      "kernel-exp\tbackend-1\tdocker-pullable://hashicorp/http-echo@sha256:2c213d6c05a0f68adfe9c7fe1a78a314e5c4fee783e2ee8592d49f10d0c4513f",
+      "kernel-exp\tbackend-2\tdocker-pullable://hashicorp/http-echo@sha256:2c213d6c05a0f68adfe9c7fe1a78a314e5c4fee783e2ee8592d49f10d0c4513f",
+      "kernel-exp\tclient-selected\tdocker-pullable://curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7",
+      "kernel-exp\tclient-unselected\tdocker-pullable://curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7",
+      "kernel-exp\toverlay-client\tdocker-pullable://curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7",
+      "kernel-exp\toverlay-denied\tdocker-pullable://curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7",
+      "kernel-exp\toverlay-server\tdocker-pullable://hashicorp/http-echo@sha256:2c213d6c05a0f68adfe9c7fe1a78a314e5c4fee783e2ee8592d49f10d0c4513f",
+      "kube-system\tcalico-kube-controllers-565c89d6df-5zhxx\tdocker-pullable://quay.io/calico/kube-controllers@sha256:3470040e0995deb6f6e23245a5149c9db1fc698a8a49da376cabe8dece62a0dd",
+      "kube-system\tcalico-node-4h87n\tdocker-pullable://quay.io/calico/node@sha256:f2339c4ff3a57228cbc39a1f67ab81abded1997d843e0e0b1e86664c7c4eb6c0",
+      "kube-system\tcalico-node-8l4h9\tdocker-pullable://quay.io/calico/node@sha256:f2339c4ff3a57228cbc39a1f67ab81abded1997d843e0e0b1e86664c7c4eb6c0",
+      "kube-system\tcoredns-7d764666f9-9tm2s\tdocker-pullable://registry.k8s.io/coredns/coredns@sha256:9b9128672209474da07c91439bf15ed704ae05ad918dd6454e5b6ae14e35fee6",
+      "kube-system\tetcd-minikube\tdocker-pullable://registry.k8s.io/etcd@sha256:60a30b5d81b2217555e2cfb9537f655b7ba97220b99c39ee2e162a7127225890",
+      "kube-system\tkube-apiserver-minikube\tdocker-pullable://registry.k8s.io/kube-apiserver@sha256:011838b85f65454b95a013b2b902dd506789fd07f9abc84e52eb2b6a044cd392",
+      "kube-system\tkube-controller-manager-minikube\tdocker-pullable://registry.k8s.io/kube-controller-manager@sha256:9fb295baa9d68543d7bbecc23e16fcdf85c8c06680f91e628535aa6fbe180dbd",
+      "kube-system\tkube-proxy-h7cj6\tdocker-pullable://registry.k8s.io/kube-proxy@sha256:a832f1cece7252b2e52294be5a59b7579ccde35202ad63e09e9f4f04c5676435",
+      "kube-system\tkube-proxy-v5b6s\tdocker-pullable://registry.k8s.io/kube-proxy@sha256:a832f1cece7252b2e52294be5a59b7579ccde35202ad63e09e9f4f04c5676435",
+      "kube-system\tkube-scheduler-minikube\tdocker-pullable://registry.k8s.io/kube-scheduler@sha256:fc251ed4b8a03830bb8f75fb5fe983b3b0b5cc15a9c066d8f6c5d2e547deece8",
+      "kube-system\tstorage-provisioner\tdocker-pullable://gcr.io/k8s-minikube/storage-provisioner@sha256:18eb69d1418e854ad5a19e399310e52808a8321e4c441c1dddad8977a0d7a944"
+    ],
+    "kube_proxy_mode": "iptables",
+    "network_policy_controller": "Calico Felix",
+    "runtime_mode": "Docker driver in guest_root",
+    "version": "v1.38.1 / Kubernetes v1.35.1; two nodes Ready"
+  },
+  "limitations": [
+    "Firecracker runs in a privileged Docker helper, so outer_firecracker_host reachability is not feasible; guest_root reachability is reported accurately."
+  ],
+  "schema_version": 1,
+  "topology": {
+    "kubernetes_nodes": 2,
+    "microvms": 1,
+    "network_namespaces": [
+      "guest_root",
+      "nested_node_container",
+      "kubernetes_pod"
+    ],
+    "node_placement": "two Ready Docker-driver nested node containers",
+    "underlay": "172.20.13.0/24 helper-to-guest; Minikube Docker bridge captured when created"
+  },
+  "validation": {
+    "core_script_sha256": "1c7e22a4ac7085927d18ae55eb806c6c9f455d696e5e88c0e980e31fe16ce80c",
+    "extended_script_sha256": "4107023c66e70527186efe24eb433f404cda9b5050928d6f949f195a0e44d7e1",
+    "profile_script_sha256": "0311592751a44045fb628bfb84ad00a0abb073492560f2ae09a7c70c1fd72476",
+    "source_namespaces": [
+      "outer_firecracker_host",
+      "guest_root",
+      "nested_node_container",
+      "kubernetes_pod"
+    ],
+    "unchanged_from_passing_run": null,
+    "wrapper_script_sha256": "ce5c1797f28a0898d5465482886bf2452c15ddf3a25935c484fb76c59718d0d8"
+  }
+}

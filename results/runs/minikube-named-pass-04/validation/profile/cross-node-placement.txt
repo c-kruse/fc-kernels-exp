@@ -1,0 +1,4 @@
+NAME             READY   STATUS    RESTARTS   AGE   IP               NODE           NOMINATED NODE   READINESS GATES
+overlay-server   1/1     Running   0          6s    10.244.120.68    minikube       <none>           <none>
+overlay-client   1/1     Running   0          5s    10.244.205.200   minikube-m02   <none>           <none>
+overlay-denied   1/1     Running   0          5s    10.244.205.201   minikube-m02   <none>           <none>

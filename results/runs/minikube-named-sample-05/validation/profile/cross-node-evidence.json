@@ -1,0 +1,10 @@
+{
+  "node_placement": true,
+  "direct_pod_ip": true,
+  "cross_node_service": true,
+  "policy_allow": true,
+  "policy_deny": true,
+  "policy_delete_restore": true,
+  "protocol_4_packets": true,
+  "tunl0_routes_and_counters": true
+}

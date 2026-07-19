@@ -1,0 +1,1 @@
+Two /proc/stat snapshots bound to userspace-ready and cluster-ready; no workload-normalized steady-state CPU claim.

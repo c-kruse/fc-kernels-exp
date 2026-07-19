@@ -1,0 +1,5 @@
+The host monotonic Firecracker-start marker is recorded inside the acquired
+runtime lock immediately before exec. Guest userspace-ready and cluster-ready
+are guest /proc/uptime values, with guest boot defined as t=0; boot-to-userspace
+and boot-to-cluster durations therefore use one guest clock domain and do not
+mix host and guest monotonic epochs.

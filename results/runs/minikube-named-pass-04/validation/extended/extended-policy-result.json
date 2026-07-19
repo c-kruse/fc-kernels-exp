@@ -1,0 +1,11 @@
+{
+  "ip_family": "IPv4",
+  "cases": {
+    "named_ingress_port": "pass",
+    "ipblock_ingress": "pass",
+    "podselector_egress": "pass",
+    "ipblock_egress": "pass",
+    "namespace_selector": "pass",
+    "combined_namespace_and_pod_selectors": "pass"
+  }
+}

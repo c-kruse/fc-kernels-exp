@@ -1,0 +1,9 @@
+{"source_namespace":"guest_root","destination_address":"192.168.49.2:30080","adapter":"NodePort","result":"pass","evidence":"kernel-exp-backend-0"}
+{"source_namespace":"guest_root","destination_address":"192.168.49.3:30080","adapter":"NodePort","result":"pass","evidence":"kernel-exp-backend-2"}
+{"source_namespace":"kubernetes_pod","destination_address":"192.168.49.2:30080","adapter":"NodePort","result":"pass","evidence":"kernel-exp-backend-2"}
+{"source_namespace":"nested_node_container","destination_address":"192.168.49.2:30080","adapter":"NodePort","result":"pass","evidence":"kernel-exp-backend-1"}
+{"source_namespace":"guest_root","destination_address":"10.101.168.58:8080","adapter":"minikube tunnel","result":"pass","evidence":"kernel-exp-backend-2"}
+{"source_namespace":"kubernetes_pod","destination_address":"10.101.168.58:8080","adapter":"minikube tunnel","result":"pass","evidence":"kernel-exp-backend-0"}
+{"source_namespace":"nested_node_container","destination_address":"10.101.168.58:8080","adapter":"minikube tunnel","result":"pass","evidence":"kernel-exp-backend-2"}
+{"source_namespace":"outer_firecracker_host","destination_address":null,"adapter":"Firecracker TAP inside privileged helper namespace","result":"not-feasible","evidence":"No route into helper-owned TAP namespace; not mislabeled as host reachability."}
+{"source_namespace":"rootless_runtime","destination_address":null,"adapter":"not applicable","result":"not-applicable","evidence":"This profile intentionally uses rootful Docker driver/runtime."}

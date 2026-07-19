@@ -1,0 +1,6 @@
+{
+  "clock": "guest CLOCK_REALTIME via date +%s%N",
+  "capture_filter": "ip proto 4",
+  "generated_traffic_start_ns": 1784490706462024200,
+  "generated_traffic_end_ns": 1784490826511038200
+}
