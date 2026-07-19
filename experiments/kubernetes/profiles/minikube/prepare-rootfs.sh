@@ -65,7 +65,7 @@ EOF
     # then restore the guest systemd-resolved arrangement.
     rm -f /mnt/rootfs/etc/resolv.conf
     cat /etc/resolv.conf >/mnt/rootfs/etc/resolv.conf
-    chroot /mnt/rootfs sh -c "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends jq ipset tcpdump sudo && rm -rf /var/lib/apt/lists/*"
+    chroot /mnt/rootfs sh -c "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends jq ipset tcpdump sudo && command -v nsenter && rm -rf /var/lib/apt/lists/*"
     rm -f /mnt/rootfs/etc/resolv.conf
     ln -s /run/systemd/resolve/stub-resolv.conf /mnt/rootfs/etc/resolv.conf
     chroot /mnt/rootfs systemctl enable kexp-minikube.service
@@ -78,7 +78,7 @@ packages=$(docker run --rm --privileged --security-opt label=disable \
     mkdir /mnt/rootfs
     mount -o loop,ro,noload /image/rootfs.ext4 /mnt/rootfs
     trap "umount /mnt/rootfs" EXIT
-    chroot /mnt/rootfs dpkg-query -W -f="\${Package}=\${Version}\n" jq ipset tcpdump sudo
+    chroot /mnt/rootfs dpkg-query -W -f="\${Package}=\${Version}\n" jq ipset tcpdump sudo util-linux
   ')
 jq -n \
   --arg helper_image_requested "$helper" \
