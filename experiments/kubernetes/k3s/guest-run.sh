@@ -166,8 +166,29 @@ nsenter -t "$rootless_pid" -U -m -n --preserve-credentials \
 cat /etc/resolv.conf >"$out/runtime/guest-root-resolv.conf"
 getent ahostsv4 registry-1.docker.io >"$out/runtime/guest-root-registry-dns.txt"
 curl -fsS --max-time 10 https://registry-1.docker.io/v2/ >"$out/runtime/guest-root-registry-v2.txt" 2>&1 || [[ $? == 22 ]]
-nsenter -t "$rootless_pid" -U -n --preserve-credentials /usr/bin/getent ahostsv4 registry-1.docker.io >"$out/runtime/rootless-runtime-registry-dns.txt"
-nsenter -t "$rootless_pid" -U -n --preserve-credentials /usr/bin/curl -fsS --max-time 10 https://registry-1.docker.io/v2/ >"$out/runtime/rootless-runtime-registry-v2.txt" 2>&1 || [[ $? == 22 ]]
+nsenter -t "$rootless_pid" -U -m -n --preserve-credentials /bin/sh -c \
+  'stat -c "path=%N type=%F mode=%a uid=%u gid=%g" /etc/resolv.conf; cat /etc/resolv.conf' \
+  >"$out/runtime/rootless-runtime-resolv-before.txt"
+grep -Fxq 'nameserver 10.41.0.3' "$out/runtime/rootless-runtime-resolv-before.txt"
+# RootlessKit replaces the copied-up resolver with slirp's built-in DNS.  The
+# guest resolver was just proven reachable from this network namespace, so use
+# it in the same mount namespace as containerd instead of crossing nested DNS
+# proxies.  Keep both states and require exact equality after the correction.
+nsenter -t "$rootless_pid" -U -m -n --preserve-credentials /bin/sh -c \
+  'cat "$1" > /etc/resolv.conf' sh "$out/runtime/guest-root-resolv.conf"
+nsenter -t "$rootless_pid" -U -m -n --preserve-credentials /usr/bin/cmp \
+  /etc/resolv.conf "$out/runtime/guest-root-resolv.conf"
+nsenter -t "$rootless_pid" -U -m -n --preserve-credentials /bin/sh -c \
+  'stat -c "path=%N type=%F mode=%a uid=%u gid=%g" /etc/resolv.conf; cat /etc/resolv.conf' \
+  >"$out/runtime/rootless-runtime-resolv-final.txt"
+cmp /etc/resolv.conf "$out/runtime/guest-root-resolv.conf"
+nsenter -t "$rootless_pid" -U -m -n --preserve-credentials /usr/bin/getent \
+  ahostsv4 registry-1.docker.io >"$out/runtime/rootless-runtime-registry-dns.txt"
+nsenter -t "$rootless_pid" -U -m -n --preserve-credentials /usr/bin/curl \
+  -fsS --max-time 10 https://registry-1.docker.io/v2/ \
+  >"$out/runtime/rootless-runtime-registry-v2.txt" 2>&1 || [[ $? == 22 ]]
+# Go's resolver throttles resolv.conf reload checks to once every five seconds.
+sleep 6
 
 pause=docker.io/rancher/mirrored-pause:3.6
 pause_linux_amd64=sha256:c2280d2f5f56cf9c9a01bb64b2db4651e35efd6d62a54dcfc12049fe6449c5e4
