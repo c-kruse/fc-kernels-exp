@@ -9,8 +9,21 @@ out=$2
 case $backend in vxlan|wireguard-native) ;; *) exit 2 ;; esac
 mkdir -p "$out"/{runtime,validation/core,validation/extended,validation/profile,captures/{components,firewall,overlay}}
 exec > >(tee "$out/captures/components/guest-run.log") 2>&1
+finish() {
+  rc=$?; trap - EXIT; set +e
+  journalctl --user -u kexp-k3s --no-pager >"$out/captures/components/k3s.log"
+  /usr/local/bin/k3s kubectl get events -A --sort-by=.lastTimestamp >"$out/captures/components/events.txt" 2>&1
+  /usr/local/bin/k3s kubectl describe pods -A >"$out/captures/components/pods-describe.txt" 2>&1
+  grep -i flannel "$out/captures/components/k3s.log" >"$out/captures/components/flannel.log" || true
+  grep -Ei 'kube-router|network.?policy' "$out/captures/components/k3s.log" >"$out/captures/components/kube-router.log" || true
+  grep -i kube-proxy "$out/captures/components/k3s.log" >"$out/captures/components/kube-proxy.log" || true
+  grep -Ei 'service.?lb|svclb' "$out/captures/components/k3s.log" >"$out/captures/components/servicelb.log" || true
+  exit "$rc"
+}
+trap finish EXIT
 
-export XDG_RUNTIME_DIR=/run/user/$(id -u)
+uid=$(id -u)
+export XDG_RUNTIME_DIR=/run/user/$uid
 export DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus
 systemctl --user is-active default.target
 test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
@@ -50,13 +63,13 @@ journalctl --user -u kexp-k3s --no-pager >"$out/captures/components/k3s.log"
 capture_network() {
   local tag=$1; shift
   local runner=("$@")
-  "${runner[@]}" ip -details address >"$out/captures/overlay/${tag}interfaces.txt" 2>&1 || true
-  "${runner[@]}" ip route show table all >"$out/captures/overlay/${tag}routes.txt" 2>&1 || true
-  "${runner[@]}" bridge fdb show >"$out/captures/overlay/${tag}fdb.txt" 2>&1 || true
-  "${runner[@]}" wg show all dump >"$out/captures/overlay/${tag}wireguard.txt" 2>&1 || true
-  "${runner[@]}" iptables-save >"$out/captures/firewall/${tag}iptables-save.txt" 2>&1 || true
-  "${runner[@]}" nft list ruleset >"$out/captures/firewall/${tag}nft-ruleset.txt" 2>&1 || true
-  "${runner[@]}" ipset save >"$out/captures/firewall/${tag}ipset-save.txt" 2>&1 || true
+  "${runner[@]}" /usr/sbin/ip -details address >"$out/captures/overlay/${tag}interfaces.txt" 2>&1 || true
+  "${runner[@]}" /usr/sbin/ip route show table all >"$out/captures/overlay/${tag}routes.txt" 2>&1 || true
+  "${runner[@]}" /usr/sbin/bridge fdb show >"$out/captures/overlay/${tag}fdb.txt" 2>&1 || true
+  "${runner[@]}" /usr/bin/wg show all dump >"$out/captures/overlay/${tag}wireguard.txt" 2>&1 || true
+  "${runner[@]}" /usr/sbin/iptables-save >"$out/captures/firewall/${tag}iptables-save.txt" 2>&1 || true
+  "${runner[@]}" /usr/sbin/nft list ruleset >"$out/captures/firewall/${tag}nft-ruleset.txt" 2>&1 || true
+  "${runner[@]}" /usr/sbin/ipset save >"$out/captures/firewall/${tag}ipset-save.txt" 2>&1 || true
 }
 capture_network guest-root-
 declare -A seen=()
