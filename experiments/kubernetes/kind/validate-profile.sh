@@ -138,12 +138,19 @@ if probe kernel-exp-cross-node denied-control-plane "http://$server_ip:8080/" >/
   echo "cross-node denied client unexpectedly reached the server" >&2
   exit 1
 fi
-podman exec "$worker" timeout 12 tcpdump -ni eth0 -c 2 tcp port 8080 \
-  >"$captures/overlay/cross-node-underlay.txt" 2>&1 &
-tcpdump_pid=$!
-sleep 1
-probe kernel-exp-cross-node client-control-plane "http://$server_ip:8080/" >/dev/null
-wait "$tcpdump_pid"
+rx_before=$(podman exec "$worker" cat /sys/class/net/eth0/statistics/rx_packets)
+tx_before=$(podman exec "$worker" cat /sys/class/net/eth0/statistics/tx_packets)
+for _ in $(seq 1 20); do
+  probe kernel-exp-cross-node client-control-plane "http://$server_ip:8080/" >/dev/null
+done
+rx_after=$(podman exec "$worker" cat /sys/class/net/eth0/statistics/rx_packets)
+tx_after=$(podman exec "$worker" cat /sys/class/net/eth0/statistics/tx_packets)
+((rx_after > rx_before && tx_after > tx_before))
+jq -cn --argjson request_count 20 --argjson rx_before "$rx_before" \
+  --argjson rx_after "$rx_after" --argjson tx_before "$tx_before" \
+  --argjson tx_after "$tx_after" \
+  '{$request_count,$rx_before,$rx_after,$tx_before,$tx_after}' \
+  >"$captures/overlay/cross-node-eth0-counters.json"
 if grep -Eqi 'vxlan|geneve|ipip' "$captures/overlay/$control_plane-links.txt" \
   "$captures/overlay/$worker-links.txt"; then
   echo "unexpected tunnel device in default kindnet datapath" >&2
@@ -177,8 +184,14 @@ probe kernel-exp-cross-node denied-control-plane "http://$server_ip:8080/" >/dev
 for node in "$control_plane" "$worker"; do podman exec "$node" systemctl start kubelet; done
 "${kube[@]}" -n kube-system rollout status daemonset/kindnet --timeout=5m
 wait_denied kernel-exp-cross-node client-control-plane denied-control-plane "http://$server_ip:8080/"
+"${kube[@]}" -n kernel-exp-cross-node delete networkpolicy cross-node-ingress
+for _ in $(seq 1 45); do
+  if probe kernel-exp-cross-node denied-control-plane "http://$server_ip:8080/" >/dev/null 2>&1; then break; fi
+  sleep 1
+done
+probe kernel-exp-cross-node denied-control-plane "http://$server_ip:8080/" >/dev/null
 cat >"$log_dir/controller-failure.json" <<'EOF'
-{"healthy_controller_policy":"denied","controller_processes":"SIGKILL while kubelet stopped","queue_listener":"absent","nft_queue_flag":"bypass","controller_down_result":"previously denied new connection allowed","restored_controller_policy":"denied","scope":"runtime no-listener path for packets reaching surviving queue expressions; not arbitrary live-controller logic failures"}
+{"healthy_controller_policy":"denied","controller_processes":"SIGKILL while kubelet stopped","queue_listener":"absent","nft_queue_flag":"bypass","controller_down_result":"previously denied new connection allowed","restored_controller_policy":"denied","after_policy_deletion":"restored","scope":"runtime no-listener path for packets reaching surviving queue expressions; not arbitrary live-controller logic failures"}
 EOF
 
 "${kube[@]}" version -o json >"$log_dir/kubernetes-version.json"
