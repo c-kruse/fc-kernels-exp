@@ -105,11 +105,21 @@ Generated full-minus-one fragments are:
 | `NF_TABLES_INET` | `d4d21c0b44b9fda5b54d5f4eb1a1ac1449328932349a4438f52e1685e1a54124` | `NFT_REJECT_INET` becomes absent; `NFT_QUEUE=y` remains |
 
 Their config evidence is under
-`/home/christian/fc-kernels-exp-results/kind/ablations/configs/`. Builds may
-complete under the shared build lock, but runtime ablations remain blocked by
-the explicit resource gate. No closure symbol will be mislabeled as a direct
-ablation. The shared STATISTIC-only kernel is basic-Service/footprint evidence,
-not any of these full-minus-one Kind ablations.
+`/home/christian/fc-kernels-exp-results/kind/ablations/configs/`. The
+identically built kernels are:
+
+| removed direct request | resolved config SHA-256 | kernel SHA-256 | ELF bytes | gzip proxy bytes |
+|---|---|---|---:|---:|
+| `STATISTIC` | `3607fab39509fc39422e827f422e736b970e2b121742946e4d45eefdc5f3b927` | `86ea858532d9bc2b84fe7b0b25fdab7ed06d5e60763222d5f82220b1960ecf9d` | 55,980,720 | 14,681,409 |
+| `NETFILTER_NETLINK_QUEUE` | `00c56e23146bd34482b9f0500adc5458be4421fe4aab7fb726433ca803ba5b26` | `412c655593b3705ae9944a54efab4f1d0ca4dc745e01707c43d7436258d8602a` | 55,968,152 | 14,666,413 |
+| `NF_TABLES_INET` | `d65c253533bbc9af4ef3e0cea75cae86cd402bd99e3ed2d4d4323c1cfdcbd1f6` | `61de9f9096865c3539804937767ab935dd741a23a1620c0cf23c497ac6774b67` | 55,975,944 | 14,677,056 |
+
+Build metadata, section reports, binaries, and hashes are under
+`/home/christian/fc-kernels-exp-results/kind/ablations/builds/`. Runtime
+ablations remain blocked by the explicit resource gate. No closure symbol will
+be mislabeled as a direct ablation. The shared STATISTIC-only kernel is
+basic-Service/footprint evidence, not any of these full-minus-one Kind
+ablations.
 
 ## Footprint and attack-surface status
 
