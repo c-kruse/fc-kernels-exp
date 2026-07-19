@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  namespace: kernel-exp
+  name: baseline-ingress
+spec:
+  podSelector:
+    matchLabels: {app: kernel-exp-backend}
+  policyTypes: [Ingress]
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels: {kernel-exp-access: allowed}
+    ports:
+    - {protocol: TCP, port: 8080}

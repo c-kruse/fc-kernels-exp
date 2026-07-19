@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "experiment_id": "PENDING",
+  "status": "blocked",
+  "first_relevant_failure": null,
+  "checks": [],
+  "reachability": [],
+  "overlay": {
+    "backend": "PENDING",
+    "classification": "not-tested|initialization-only|cross-node-datapath",
+    "evidence": []
+  },
+  "ablation": {
+    "removed_symbol": null,
+    "kconfig_collateral": [],
+    "passing_run_id": null,
+    "validator_sha256_equal": null
+  }
+}

@@ -1,0 +1,9 @@
+# Kind v0.29.0, default kindnet with kube-network-policies v0.8.0.
+CONFIG_NETFILTER_XT_MATCH_STATISTIC=y
+CONFIG_NETFILTER_NETLINK_QUEUE=y
+CONFIG_NF_TABLES_INET=y
+
+# CONFIG_NFT_QUEUE=y is deliberately not repeated here. The immutable seed
+# already requests it, but normalized baseline Kconfig disables it while
+# NETFILTER_NETLINK_QUEUE=n. config-delta.json must show it becoming effective
+# as Kconfig closure when NETFILTER_NETLINK_QUEUE is enabled.

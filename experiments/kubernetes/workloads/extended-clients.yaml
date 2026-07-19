@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: kernel-exp-allowed, labels: {kernel-exp-group: allowed}}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: kernel-exp-denied, labels: {kernel-exp-group: denied}}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  namespace: kernel-exp-allowed
+  name: client-matching
+  labels: {kernel-exp-access: allowed}
+spec:
+  containers:
+  - name: curl
+    image: curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7
+    command: ["sleep", "86400"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  namespace: kernel-exp-allowed
+  name: client-wrong-label
+  labels: {kernel-exp-access: denied}
+spec:
+  containers:
+  - name: curl
+    image: curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7
+    command: ["sleep", "86400"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  namespace: kernel-exp-denied
+  name: client-wrong-namespace
+  labels: {kernel-exp-access: allowed}
+spec:
+  containers:
+  - name: curl
+    image: curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7
+    command: ["sleep", "86400"]

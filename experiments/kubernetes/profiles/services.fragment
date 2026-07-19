@@ -1,0 +1,2 @@
+# Shared kube-proxy requirement for iptables mode with multiple endpoints.
+CONFIG_NETFILTER_XT_MATCH_STATISTIC=y

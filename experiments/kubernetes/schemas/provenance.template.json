@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "experiment": {
+    "id": "PENDING",
+    "timestamp_utc": "PENDING",
+    "run_type": "passing|ablation|baseline|measurement",
+    "profile": "PENDING"
+  },
+  "baseline": {
+    "repository": "https://github.com/c-kruse/fc-kernels-exp",
+    "commit": "73169668f5d988f55c86ba8f3c2a0e3a7ef0500a",
+    "config_path": "configs/x86_64/6.1.158.config",
+    "seed_config_sha256": "PENDING",
+    "resolved_config_sha256": "PENDING"
+  },
+  "kernel": {
+    "source_repository": "https://github.com/amazonlinux/linux",
+    "source_commit": "f25518b8776ed1c6cb9b599f2d425d94b2996a49",
+    "source_tag": "kernel-6.1.158-180.293.amzn2",
+    "patch_sha256": "a817adea1cfbcb4984a73ddacaf947cf7323edf66130384d092b4b49eda01b51",
+    "release": "6.1.158",
+    "architecture": "x86_64",
+    "modules": false,
+    "profile_fragment_sha256": "PENDING",
+    "resolved_config_sha256": "PENDING",
+    "binary_sha256": "PENDING",
+    "runtime_identity_verified": false
+  },
+  "builder": {
+    "image_id": "PENDING",
+    "dockerfile_sha256": "PENDING",
+    "compiler": "PENDING",
+    "linker": "PENDING",
+    "make": "PENDING",
+    "pahole": "PENDING",
+    "build_command": "PENDING",
+    "host_os": "PENDING",
+    "host_architecture": "PENDING"
+  },
+  "firecracker": {
+    "version": "PENDING",
+    "binary_sha256": "PENDING",
+    "config_sha256": "PENDING",
+    "boot_args": "PENDING",
+    "vcpu_count": 4,
+    "memory_mib": 6144
+  },
+  "guest": {
+    "distribution": "Debian Bookworm",
+    "rootfs_sha256": "PENDING",
+    "init": "systemd",
+    "cgroup_mode": "v2",
+    "uname": "PENDING",
+    "runtime_config_sha256": "PENDING"
+  },
+  "kubernetes": {
+    "distribution": "PENDING",
+    "version": "PENDING",
+    "kube_proxy_mode": "PENDING",
+    "runtime_mode": "PENDING",
+    "cni": "PENDING",
+    "network_policy_controller": "PENDING",
+    "images": []
+  },
+  "topology": {
+    "microvms": 1,
+    "kubernetes_nodes": 1,
+    "node_placement": "PENDING",
+    "underlay": "PENDING",
+    "network_namespaces": []
+  },
+  "validation": {
+    "core_script_sha256": "PENDING",
+    "extended_script_sha256": "PENDING",
+    "profile_script_sha256": "PENDING",
+    "source_namespaces": [],
+    "unchanged_from_passing_run": null
+  },
+  "artifacts": {
+    "serial_log": "PENDING",
+    "result_log": "PENDING",
+    "component_logs": [],
+    "packet_captures": [],
+    "firewall_captures": []
+  },
+  "limitations": []
+}

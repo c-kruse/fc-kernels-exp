@@ -1,0 +1,29 @@
+{
+  "symbol": "CONFIG_EXAMPLE",
+  "classification": "tested-profile requirement|conditional requirement|selected dependency|source-inferred",
+  "profile": "PENDING",
+  "component": {
+    "name": "PENDING",
+    "distribution_version": "PENDING",
+    "dependency_version": "PENDING",
+    "source_permalink": "PENDING"
+  },
+  "configuration": {},
+  "kernel_operation": {
+    "userspace_rule_or_operation": "PENDING",
+    "kernel_facility": "PENDING"
+  },
+  "evidence": {
+    "failure_without": "PENDING",
+    "failure_artifact": "PENDING",
+    "passing_kernel_sha256": "PENDING",
+    "passing_artifact": "PENDING",
+    "ablation_performed": false
+  },
+  "kconfig": {
+    "requested": "PENDING",
+    "resolved": "PENDING",
+    "selected_dependencies": [],
+    "collateral_when_removed": []
+  }
+}
