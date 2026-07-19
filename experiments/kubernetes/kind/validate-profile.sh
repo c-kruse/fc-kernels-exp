@@ -163,6 +163,8 @@ EOF
 # Crash the embedded policy controller without allowing kubelet to restart it.
 # Existing nft queue rules retain `bypass`, so the no-listener scope is tested
 # independently from healthy-controller enforcement above and below.
+denied_container=$(podman exec "$control_plane" crictl ps --name denied-control-plane -q | head -1)
+[[ -n $denied_container ]]
 for node in "$control_plane" "$worker"; do
   podman exec "$node" systemctl stop kubelet
   podman exec "$node" pkill -9 kindnetd || true
@@ -176,12 +178,15 @@ for node in "$control_plane" "$worker"; do
 done
 grep -Eq 'queue .*bypass.*101' "$captures/firewall/$worker-nft-controller-down.txt"
 for _ in $(seq 1 20); do
-  if probe kernel-exp-cross-node denied-control-plane "http://$server_ip:8080/" \
+  if podman exec "$control_plane" crictl exec "$denied_container" \
+    curl -fsS --connect-timeout 1 --max-time 3 --no-keepalive "http://$server_ip:8080/" \
     >"$log_dir/controller-down-bypass.txt" 2>&1; then break; fi
   sleep 1
 done
-probe kernel-exp-cross-node denied-control-plane "http://$server_ip:8080/" >/dev/null
+podman exec "$control_plane" crictl exec "$denied_container" \
+  curl -fsS --connect-timeout 1 --max-time 3 --no-keepalive "http://$server_ip:8080/" >/dev/null
 for node in "$control_plane" "$worker"; do podman exec "$node" systemctl start kubelet; done
+"${kube[@]}" wait --for=condition=Ready node --all --timeout=5m
 "${kube[@]}" -n kube-system rollout status daemonset/kindnet --timeout=5m
 wait_denied kernel-exp-cross-node client-control-plane denied-control-plane "http://$server_ip:8080/"
 "${kube[@]}" -n kernel-exp-cross-node delete networkpolicy cross-node-ingress
