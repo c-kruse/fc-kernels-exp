@@ -9,13 +9,14 @@ config_dir=${CONFIG_DIR:-$builds/config}
 resolved=${RESOLVED_CONFIG:-$config_dir/profile.resolved.config}
 rootfs_base=${ROOTFS_IMAGE:-$builds/rootfs-minikube.ext4}
 rootfs_customization=$builds/rootfs-customization.json
+bundled_calico_manifest=${BUNDLED_CALICO_MANIFEST:-$builds/source/minikube-c93a4cb9311efc66b90d33ea03f75f2c4120e9b0/pkg/minikube/cni/calico.yaml}
 fc=${FIRECRACKER_BINARY:-/home/christian/github.com/e2b-dev/fc-kernels/builds/kind/firecracker/firecracker-v1.16.1-x86_64}
 run_id=${1:-minikube-calico-$(date -u +%Y%m%dT%H%M%SZ)}
 run=$repo/results/runs/$run_id
 runtime=$builds/runs/$run_id
 
 [[ $run_id =~ ^[A-Za-z0-9._-]+$ ]] || { echo "error: unsafe run id" >&2; exit 2; }
-for file in "$kernel" "$resolved" "$rootfs_base" "$rootfs_customization" "$fc"; do [[ -f $file ]] || { echo "error: missing $file" >&2; exit 1; }; done
+for file in "$kernel" "$resolved" "$rootfs_base" "$rootfs_customization" "$bundled_calico_manifest" "$fc"; do [[ -f $file ]] || { echo "error: missing $file" >&2; exit 1; }; done
 [[ ! -e $run && ! -e $runtime ]] || { echo "error: immutable run already exists: $run_id" >&2; exit 1; }
 [[ -e /dev/kvm ]] || { echo "error: /dev/kvm unavailable" >&2; exit 1; }
 docker image inspect debian:bookworm-slim >/dev/null
@@ -28,6 +29,7 @@ cp -a "$config_dir"/. "$run/config/"
 cp "$rootfs_customization" "$run/config/rootfs-customization.json"
 cp -a "$(dirname -- "$kernel")"/. "$run/kernel/"
 cp -a "$exp/profiles/minikube/source-traces"/. "$run/source-traces/"
+cp "$bundled_calico_manifest" "$run/captures/components/calico-bundled-manifest-v1.38.1.yaml"
 cp --reflink=always -- "$rootfs_base" "$runtime/rootfs.ext4"
 
 # Inject the run-bound resolved config without ever mounting on the unprivileged host.
