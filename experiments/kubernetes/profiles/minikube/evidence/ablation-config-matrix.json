@@ -1,14 +1,21 @@
 {
   "expanded_candidate_config_sha256": "5c2b2462e975c1758ca2170d18aac14c03600182ac2aac7da9828562810faa38",
   "expanded_candidate_kernel_sha256": "5866ad3512fbb6d224b26dea7b4b58493124b5749c2e461987ca615ab0ba8f31",
-  "status_note": "Config preparation is complete. No ablation runtime has been queued. Runtime outcomes remain unobserved.",
+  "status_note": "All independent configs and kernels are complete. The exact full-expanded-minus-STATISTIC runtime is preserved as minikube-ablation-statistic-01; remaining runtimes are held pending disk-safe warm-fixture clearance. The shared STATISTIC-only service kernel is basic-Service footprint/attribution evidence, not this Minikube ablation.",
   "ablations": [
     {
       "removed_symbol": "CONFIG_NETFILTER_XT_MATCH_STATISTIC",
       "resolved_collateral": [],
       "config_path": "builds/minikube-ablations/netfilter-xt-match-statistic/config",
+      "resolved_config_sha256": "bc03001c391801b28cc4ff76f0ba5870c1ba6fe5abc29cc8fc1b529a394fd9f6",
+      "passing_config_comparison": "Compared with expanded passing config 5c2b2462e975c1758ca2170d18aac14c03600182ac2aac7da9828562810faa38: the sole resolved-config difference is CONFIG_NETFILTER_XT_MATCH_STATISTIC y -> n; all Calico facilities, including IPIP, IP_SET types, XT_SET, RPFILTER, and HASH_IPPORT, remain y.",
       "build_status": "complete",
-      "kernel_sha256": "ec1bc9128b36363669a8f46c649b0db4ac8e6d4e5a2f546995fab101e440d917"
+      "kernel_sha256": "ec1bc9128b36363669a8f46c649b0db4ac8e6d4e5a2f546995fab101e440d917",
+      "runtime_status": "fail",
+      "runtime_run_id": "minikube-ablation-statistic-01",
+      "passing_run_id": "minikube-named-pass-04",
+      "validator_sha256_equal": true,
+      "first_relevant_failure": "kube-proxy iptables-restore rejected the unavailable statistic extension; unchanged core ClusterIP curl timed out. Unchanged extended direct-pod policy suite passed."
     },
     {
       "removed_symbol": "CONFIG_NET_IPIP",
@@ -52,14 +59,21 @@
       "removed_symbol": "CONFIG_IP_NF_MATCH_RPFILTER",
       "resolved_collateral": [],
       "config_path": "builds/minikube-ablations/ip-nf-match-rpfilter/config",
-      "build_status": "not-started"
+      "resolved_config_sha256": "f5b394fdfe53b41d3d6f7e35cd3332323fc142dd93df54e781a76eadafa5a96a",
+      "build_status": "complete",
+      "kernel_sha256": "d89f522581cb2e1dd692e186863c8ff5d5196bc3f0e58fe412049d78b059b430",
+      "runtime_status": "not-started"
     },
     {
       "removed_symbol": "CONFIG_IP_SET_HASH_IPPORT",
       "resolved_collateral": [],
       "config_path": "builds/minikube-ablations/ip-set-hash-ipport/config",
-      "build_status": "not-started",
-      "independent_runtime_evidence": "minikube-base-pass-03 omitted this symbol, passed core, then failed the unchanged extended named-port case with repeated missing hash:ip,port errors"
+      "resolved_config_sha256": "779ed13666ed2f0d4f5cc820eb8656d8262a05748d32f5ffcfe15d7355cfbff9",
+      "passing_config_comparison": "Byte comparison against expanded passing config 5c2b2462e975c1758ca2170d18aac14c03600182ac2aac7da9828562810faa38 has exactly one resolved-config difference: CONFIG_IP_SET_HASH_IPPORT n vs y. This ablation config is byte-identical to minikube-base-pass-03 config 779ed13666ed2f0d4f5cc820eb8656d8262a05748d32f5ffcfe15d7355cfbff9.",
+      "build_status": "complete",
+      "kernel_sha256": "59a406d9f9c8b776476f7ea3ca69428d293307738dd4588e096e689fe936f8b7",
+      "runtime_status": "preserved-equivalent-runtime",
+      "independent_runtime_evidence": "minikube-base-pass-03 used the byte-identical ablation config, passed core, and failed the unchanged extended named-port case with repeated observed hash:ip,port creation failures"
     }
   ]
 }

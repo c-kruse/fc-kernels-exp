@@ -175,8 +175,20 @@ For `CONFIG_IP_SET`, the full expanded fragment is retained and only
 `CONFIG_IP_SET` is disabled.  Kconfig then removes the ipset menu, including
 the still-requested `HASH_IP`, `HASH_IPPORT`, `HASH_NET`, and `XT_SET`; those
 unresolved requests are preserved as collateral proof rather than edited out.
-Runtime ablations remain pending and no cluster-Ready-only result will count
-as a pass.
+The shared STATISTIC-only service kernel is basic-Service attribution and
+footprint evidence only; because it omits Calico facilities, it is not the
+Minikube full-minus-STATISTIC ablation.  `minikube-ablation-statistic-01` is
+that exact ablation: its passing-config comparison differs only at
+`CONFIG_NETFILTER_XT_MATCH_STATISTIC`, with zero collateral.  Its unchanged
+core suite failed after kube-proxy rejected the missing extension, while its
+unchanged direct-pod extended policy suite passed.
+
+The explicit HASH_IPPORT ablation config is byte-identical to the preserved
+`minikube-base-pass-03` config (`779ed136…`) and differs from the expanded
+passing config only at `CONFIG_IP_SET_HASH_IPPORT`.  That run directly
+observed Felix attempting the `hash:ip,port` path, passed core, and failed the
+unchanged named-port case.  Remaining runtime ablations are pending; no
+cluster-Ready-only result will count as a pass.
 
 Under `CONFIG_MODULES=n`, runtime module loading cannot expand these
 facilities, but built-in code remains reachable when privileged guest
