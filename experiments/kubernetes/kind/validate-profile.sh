@@ -163,7 +163,9 @@ EOF
 # Crash the embedded policy controller without allowing kubelet to restart it.
 # Existing nft queue rules retain `bypass`, so the no-listener scope is tested
 # independently from healthy-controller enforcement above and below.
-denied_container=$(podman exec "$control_plane" crictl ps --name denied-control-plane -q | head -1)
+denied_pod=$(podman exec "$control_plane" crictl pods --name denied-control-plane -q | head -1)
+[[ -n $denied_pod ]]
+denied_container=$(podman exec "$control_plane" crictl ps --pod "$denied_pod" -q | head -1)
 [[ -n $denied_container ]]
 for node in "$control_plane" "$worker"; do
   podman exec "$node" systemctl stop kubelet
