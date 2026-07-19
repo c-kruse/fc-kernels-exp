@@ -18,25 +18,14 @@ k3s=/tmp/k3s-inputs/k3s
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd); shared=$(cd -- "$script_dir/.." && pwd)
 run=$(realpath -m -- "$results/$run_id"); [[ ! -e $run ]] || { echo "error: immutable run exists: $run" >&2; exit 1; }
 mkdir -p "$run"/{config,kernel,firecracker,runtime,validation/{core,extended,profile},captures/{components,firewall,overlay},measurements,source-traces}
-cp -a "$config"/. "$run/config/"; cp -a "$kernel_dir"/. "$run/kernel/"
-cp --reflink=always "$source_rootfs" "$run/rootfs.ext4"
-sha256sum "$source_rootfs" "$run/rootfs.ext4" >"$run/rootfs.SHA256SUMS"
-ssh-keygen -q -t ed25519 -N '' -f "$run/runtime/ssh-key"
-"$script_dir/prepare-rootfs.sh" "$run/rootfs.ext4" "$k3s" "$run/runtime/ssh-key.pub" \
-  "$run/config/profile.resolved.config" "$run/runtime/rootfs-preparation.json"
-mv "$run/rootfs-preparation-packages.tsv" "$run/runtime/rootfs-preparation-packages.tsv"
-
-"$shared/scripts/render-firecracker-config.py" --output "$run/firecracker/config.json" \
-  --kernel "$run/kernel/vmlinux.bin" --rootfs "$run/rootfs.ext4" --tap kexpk30 --mac 06:00:ac:14:0c:02
-sha256sum "$expected_fc" >"$run/firecracker/binary.SHA256SUM"
-
-status=fail; first_failure="adapter or validation failed"
+status=fail; first_failure=null
 finish() {
   rc=$?; trap - EXIT; [[ $rc == 0 ]] && status=pass && first_failure=null
   python3 - "$run" "$run_id" "$profile" "$status" "$first_failure" "$source_rootfs" "$expected_fc" "$shared" <<'PY'
 import datetime, glob, hashlib, json, os, platform, sys
 r,rid,p,status,failure,source,fc,shared=sys.argv[1:]
 def h(path):
+    if not os.path.isfile(path): return None
     digest=hashlib.sha256()
     with open(path,'rb') as stream:
         for chunk in iter(lambda: stream.read(1024*1024), b''): digest.update(chunk)
@@ -59,20 +48,52 @@ images=[line for line in text(r+'/captures/components/container-images.txt','').
 if not images: images=['hashicorp/http-echo@sha256:2c213d6c05a0f68adfe9c7fe1a78a314e5c4fee783e2ee8592d49f10d0c4513f','curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7']
 runtime_config=r+'/runtime/runtime.config'
 uname=text(r+'/runtime/uname.txt')
-prov={"schema_version":1,"experiment":{"id":rid,"timestamp_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"run_type":os.environ.get('K3S_RUN_TYPE','passing'),"profile":"k3s-"+p},
+match=__import__('re').search(r'-ablate-(CONFIG_[A-Z0-9_]+)$',config.get('profile',''))
+ablation_symbol=match.group(1) if match else os.environ.get('K3S_ABLATION_SYMBOL')
+run_type='ablation' if ablation_symbol else ('passing' if status == 'pass' else 'attempt')
+nodes=load(r+'/captures/components/nodes.json',{}).get('items',[])
+observed_namespaces=[]
+if os.path.isfile(r+'/runtime/outer-firecracker-host-network.txt'): observed_namespaces.append('outer_firecracker_host')
+if os.path.isfile(r+'/runtime/firecracker-launcher-network.txt'): observed_namespaces.append('firecracker_launcher_namespace')
+if os.path.isfile(r+'/runtime/guest-run-context.txt'): observed_namespaces.append('guest_root')
+if os.path.isfile(r+'/runtime/rootless-network-namespaces.txt'): observed_namespaces.append('rootless_runtime')
+if os.path.isfile(r+'/validation/core/core-result.json'): observed_namespaces.append('kubernetes_pod')
+prov={"schema_version":1,"experiment":{"id":rid,"timestamp_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"run_type":run_type,"profile":"k3s-"+p},
  "baseline":{"repository":config.get('baseline_repository'),"commit":config.get('baseline_commit'),"config_path":config.get('baseline_config_path'),"seed_config_sha256":h(r+'/config/baseline.seed.config'),"resolved_config_sha256":h(r+'/config/baseline.resolved.config')},
  "kernel":{"source_repository":config.get('kernel_source_repository'),"source_commit":config.get('kernel_source_commit'),"source_tag":config.get('kernel_source_tag'),"patch_sha256":config.get('kernel_patch_sha256'),"release":"6.1.158","architecture":config.get('architecture'),"modules":False,"profile_fragment_sha256":h(r+'/config/profile.fragment'),"resolved_config_sha256":h(r+'/config/profile.resolved.config'),"binary_sha256":h(r+'/kernel/vmlinux.bin'),"runtime_identity_verified":status=='pass'},
  "builder":{"image_id":build.get('builder_image_id'),"dockerfile_sha256":h(shared+'/builder.Dockerfile'),"compiler":toolchain.get('compiler'),"linker":toolchain.get('linker'),"make":toolchain.get('make'),"pahole":toolchain.get('pahole'),"build_command":build.get('build_command'),"host_os":platform.platform(),"host_architecture":platform.machine()},
  "firecracker":{"version":"v1.16.1","binary_sha256":h(fc),"config_sha256":h(r+'/firecracker/config.json'),"boot_args":fc_config.get('boot-source',{}).get('boot_args'),"vcpu_count":fc_config.get('machine-config',{}).get('vcpu_count'),"memory_mib":fc_config.get('machine-config',{}).get('mem_size_mib')},
  "guest":{"distribution":"Debian Bookworm fixture, freshly K3s-provisioned","rootfs_source_sha256":h(source),"rootfs_sha256":rootfs.get('rootfs_copy_sha256_after_prepare'),"init":"systemd","cgroup_mode":"v2","uname":uname,"runtime_config_sha256":h(runtime_config) if os.path.isfile(runtime_config) else None,"runtime_config_artifact":"runtime/runtime.config"},
  "kubernetes":{"distribution":"K3s","version":actual.get('kubernetes_server_version'),"k3s_version":actual.get('server_version'),"kube_proxy_mode":actual.get('kube_proxy_mode'),"runtime_mode":"rootless","cni":"Flannel "+p,"flannel_version":"v0.28.4","network_policy_controller":"K3s kube-router fork v2.6.3-k3s1","network_policy_enabled":actual.get('network_policy_enabled'),"servicelb_enabled":actual.get('servicelb_enabled'),"images":images},
- "topology":{"microvms":1,"kubernetes_nodes":1,"node_placement":"single rootless K3s server in one Firecracker guest","underlay":"172.20.12.0/24; kexpk30 (kexpk31 reserved)","network_namespaces":["outer_firecracker_host","firecracker_launcher_namespace","guest_root","rootless_runtime","kubernetes_pod"],"identity_note":"guest-run is UID 1000 in guest_root network namespace; rootless_runtime is the child K3s network namespace"},
+ "topology":{"microvms":1 if uname else 0,"kubernetes_nodes":len(nodes),"node_placement":"single rootless K3s server in one Firecracker guest" if nodes else None,"underlay":"172.20.12.0/24; kexpk30 (kexpk31 reserved)","network_namespaces":observed_namespaces,"intended":{"microvms":1,"kubernetes_nodes":1,"network_namespaces":["outer_firecracker_host","firecracker_launcher_namespace","guest_root","rootless_runtime","kubernetes_pod"]},"identity_note":"guest-run is UID 1000 in guest_root network namespace; rootless_runtime is the child K3s network namespace"},
  "validation":{"core_script_sha256":h(shared+'/scripts/validate-core.sh'),"extended_script_sha256":h(shared+'/scripts/validate-extended-policies.sh'),"profile_script_sha256":h(shared+'/k3s/guest-run.sh'),"source_namespaces":["outer_firecracker_host","guest_root","rootless_runtime","kubernetes_pod"],"unchanged_from_passing_run":os.environ.get('K3S_PASSING_RUN_ID')},
  "artifacts":{"serial_log":"serial.log","result_log":"captures/components/guest-run.log","component_logs":relative(glob.glob(r+'/captures/components/*')),"packet_captures":relative(glob.glob(r+'/captures/overlay/*')),"firewall_captures":relative(glob.glob(r+'/captures/firewall/*'))},
  "limitations":["Official K3s rootless documentation states multi-node/multi-process rootless clusters are unsupported; this run therefore cannot create cross-node encapsulated traffic.","Rootfs apt repositories are not snapshot-pinned; exact installed versions and a content-bound customization image are recorded."]}
 reachability=load(r+'/validation/profile/exposure.json',[])
 reachability.append({"source_namespace":"outer_firecracker_host","destination_address":"none forwarded from firecracker_launcher_namespace","adapter":"NodePort and LoadBalancer","result":"not-tested/not-reachable","evidence":"the unprivileged slirp4netns launcher namespace has no inbound host port forwarding; no guest-root path is mislabeled as outer-host reachability"})
-result={"schema_version":1,"experiment_id":rid,"status":status,"first_relevant_failure":None if failure=='null' else failure,"checks":[{"name":"core","result":"pass" if os.path.isfile(r+'/validation/core/core-result.json') else "not-completed"},{"name":"extended-policies","result":"pass" if os.path.isfile(r+'/validation/extended/extended-policy-result.json') else "not-completed"},{"name":"runtime-kernel-identity","result":"pass" if os.path.isfile(runtime_config) else "not-completed"}],"reachability":reachability,"overlay":{"backend":p,"classification":"initialization-only","evidence":relative(glob.glob(r+'/captures/overlay/*'))},"ablation":{"removed_symbol":os.environ.get('K3S_ABLATION_SYMBOL'),"kconfig_collateral":[],"passing_run_id":os.environ.get('K3S_PASSING_RUN_ID'),"validator_sha256_equal":None}}
+passing_id=os.environ.get('K3S_PASSING_RUN_ID'); passing=os.path.join(os.path.dirname(r),passing_id) if passing_id else None
+def symbols(path):
+    values={}
+    for line in text(path,'').splitlines():
+        if line.startswith('CONFIG_') and '=' in line: key,value=line.split('=',1); values[key]=value
+        elif line.startswith('# CONFIG_') and line.endswith(' is not set'): values[line[2:-11]]='n'
+    return values
+collateral=[]
+if ablation_symbol and passing:
+    before=symbols(passing+'/config/profile.resolved.config'); after=symbols(r+'/config/profile.resolved.config')
+    collateral=[{"symbol":key,"before":before.get(key,'absent'),"after":after.get(key,'absent')} for key in sorted(set(before)|set(after)) if before.get(key,'absent') != after.get(key,'absent') and key != ablation_symbol]
+validator_equal=None
+if passing:
+    old=load(passing+'/provenance.json').get('validation',{}); new=prov['validation']
+    validator_equal=all(old.get(key)==new.get(key) for key in ('core_script_sha256','extended_script_sha256','profile_script_sha256'))
+failure_source=text(r+'/captures/components/guest-run.log') or text(r+'/runtime/adapter-failure.txt') or text(r+'/runtime/adapter.log') or text(r+'/serial.log')
+failure_detail=None
+if status != 'pass' and failure_source:
+    lines=failure_source.splitlines()
+    relevant=[line for line in lines if __import__('re').search(r'error|fail|fatal|panic|timed out|not found|denied|unavailable',line,__import__('re').I)]
+    failure_detail=(relevant[0] if relevant else lines[-1])[:2000]
+result_status='pass' if status == 'pass' else ('fail' if os.path.isfile(r+'/captures/components/guest-run.log') else 'blocked')
+result={"schema_version":1,"experiment_id":rid,"status":result_status,"first_relevant_failure":failure_detail,"checks":[{"name":"core","result":"pass" if os.path.isfile(r+'/validation/core/core-result.json') else "not-completed"},{"name":"extended-policies","result":"pass" if os.path.isfile(r+'/validation/extended/extended-policy-result.json') else "not-completed"},{"name":"runtime-kernel-identity","result":"pass" if os.path.isfile(runtime_config) else "not-completed"}],"reachability":reachability,"overlay":{"backend":p,"classification":"initialization-only","evidence":relative(glob.glob(r+'/captures/overlay/*'))},"ablation":{"removed_symbol":ablation_symbol,"kconfig_collateral":collateral,"passing_run_id":passing_id,"validator_sha256_equal":validator_equal}}
 json.dump(prov,open(r+'/provenance.json','w'),indent=2,sort_keys=True); open(r+'/provenance.json','a').write('\n')
 json.dump(result,open(r+'/result.json','w'),indent=2,sort_keys=True); open(r+'/result.json','a').write('\n')
 PY
@@ -85,6 +106,21 @@ PY
   exit "$rc"
 }
 trap finish EXIT
+exec > >(tee -a "$run/runtime/adapter.log") 2>&1
+
+# Install the result trap before any run mutation so provisioning and other
+# prelaunch failures retain the observable provenance and exact failure.
+cp -a "$config"/. "$run/config/"; cp -a "$kernel_dir"/. "$run/kernel/"
+cp --reflink=always "$source_rootfs" "$run/rootfs.ext4"
+sha256sum "$source_rootfs" "$run/rootfs.ext4" >"$run/rootfs.SHA256SUMS"
+ssh-keygen -q -t ed25519 -N '' -f "$run/runtime/ssh-key"
+"$script_dir/prepare-rootfs.sh" "$run/rootfs.ext4" "$k3s" "$run/runtime/ssh-key.pub" \
+  "$run/config/profile.resolved.config" "$run/runtime/rootfs-preparation.json"
+mv "$run/rootfs-preparation-packages.tsv" "$run/runtime/rootfs-preparation-packages.tsv"
+
+"$shared/scripts/render-firecracker-config.py" --output "$run/firecracker/config.json" \
+  --kernel "$run/kernel/vmlinux.bin" --rootfs "$run/rootfs.ext4" --tap kexpk30 --mac 06:00:ac:14:0c:02
+sha256sum "$expected_fc" >"$run/firecracker/binary.SHA256SUM"
 
 # The explicit lock covers namespace setup, Firecracker, and all runtime work.
 # slirp4netns gives the otherwise-isolated unprivileged namespace outbound
@@ -118,9 +154,26 @@ iptables -A FORWARD -i tap0 -o kexpk30 -m conntrack --ctstate ESTABLISHED,RELATE
 "$fc" --no-api --config-file "$run/firecracker/config.json" >"$run/serial.log" 2>&1 & fcpid=$!
 trap "kill $fcpid 2>/dev/null || true; wait $fcpid 2>/dev/null || true" EXIT
 ssh=(ssh -i "$run/runtime/ssh-key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=2 k3s@172.20.12.2)
-for _ in $(seq 1 180); do "${ssh[@]}" true >/dev/null 2>&1 && break; sleep 1; done
+ssh_ready=false
+for _ in $(seq 1 180); do if "${ssh[@]}" true >/dev/null 2>&1; then ssh_ready=true; break; fi; sleep 1; done
+if [[ $ssh_ready != true ]]; then
+  printf "SSH readiness timed out; inspect serial.log\n" >"$run/runtime/adapter-failure.txt"
+  exit 124
+fi
+set +e
 "${ssh[@]}" /opt/kernel-exp/k3s/guest-run.sh "$profile" /home/k3s/evidence
+guest_rc=$?
 scp -q -i "$run/runtime/ssh-key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -r k3s@172.20.12.2:/home/k3s/evidence/. "$run/"
+copy_rc=$?
+set -e
+if (( copy_rc != 0 )); then
+  printf "guest evidence copy failed with rc=%d after guest rc=%d\n" "$copy_rc" "$guest_rc" >"$run/runtime/adapter-failure.txt"
+  exit "$copy_rc"
+fi
+if (( guest_rc != 0 )); then
+  printf "guest validation failed with rc=%d; retained guest-run.log is authoritative\n" "$guest_rc" >"$run/runtime/adapter-failure.txt"
+fi
+exit "$guest_rc"
 ' bash "$run" "$expected_fc" "$profile" "$script_dir" "$ready" &
 runtime_pid=$!
 for _ in $(seq 1 100); do [[ -e $ready ]] && break; sleep .1; done

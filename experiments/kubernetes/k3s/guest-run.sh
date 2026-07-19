@@ -60,12 +60,15 @@ capture_network() {
 }
 capture_network guest-root-
 declare -A seen=()
+rootless_pid=
+guest_netns=$(readlink /proc/self/ns/net)
 for pid in $(pgrep -u "$(id -u)" -f '/usr/local/bin/k3s|k3s server' || true); do
   netns=$(readlink "/proc/$pid/ns/net" 2>/dev/null || true)
-  [[ -n $netns && -z ${seen[$netns]:-} ]] || continue
+  [[ -n $netns && $netns != "$guest_netns" && -z ${seen[$netns]:-} ]] || continue
   seen[$netns]=1
   printf '%s %s\n' "$pid" "$netns" >>"$out/runtime/rootless-network-namespaces.txt"
   capture_network "rootless-runtime-pid${pid}-" nsenter -t "$pid" -U -n --preserve-credentials
+  [[ -n $rootless_pid ]] || rootless_pid=$pid
 done
 
 /opt/kernel-exp/scripts/validate-core.sh --log-dir "$out/validation/core" -- /usr/local/bin/k3s kubectl
@@ -74,19 +77,22 @@ done
 
 # Probe the two exposure adapters from each feasible non-pod source here.
 # Pod-origin Service behavior is already exercised by the shared validator.
-python3 - "$out/validation/profile/exposure.json" <<'PY'
+python3 - "$out/validation/profile/exposure.json" "$rootless_pid" <<'PY'
 import json,subprocess,sys
 def kubectl(*a): return subprocess.check_output(("/usr/local/bin/k3s","kubectl",*a),text=True).strip()
 records=[]
-for adapter,field in (("NodePort","{.spec.ports[0].nodePort}"),("LoadBalancer","{.spec.ports[0].port}")):
-  services=json.loads(kubectl("get","service","-n","kernel-exp","-o","json"))["items"]
-  candidates=[s for s in services if s["spec"].get("type")==adapter]
-  if not candidates:
-    records.append({"source_namespace":"guest_root","destination_address":"not-created","adapter":adapter,"result":"not-feasible","evidence":"no service of requested type"}); continue
-  s=candidates[0]; port=s["spec"]["ports"][0]["nodePort" if adapter=="NodePort" else "port"]
-  address="127.0.0.1:"+str(port)
-  rc=subprocess.run(("curl","-fsS","--max-time","3","http://"+address+"/"),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-  records.append({"source_namespace":"guest_root","destination_address":address,"adapter":adapter,"result":"reachable" if rc.returncode==0 else "unreachable","evidence":rc.stdout[-500:]})
+services={s["metadata"]["name"]:s for s in json.loads(kubectl("get","service","-n","kernel-exp","-o","json"))["items"]}
+node_ip=kubectl("get","node","-o","jsonpath={.items[0].status.addresses[?(@.type=='InternalIP')].address}")
+ingress=services["backend-loadbalancer"].get("status",{}).get("loadBalancer",{}).get("ingress",[])
+lb_address=(ingress[0].get("ip") or ingress[0].get("hostname")) if ingress else node_ip
+tests=[("NodePort",services["backend-nodeport"],"nodePort",node_ip),("LoadBalancer",services["backend-loadbalancer"],"port",lb_address)]
+for adapter,service,port_field,runtime_address in tests:
+  port=service["spec"]["ports"][0][port_field]
+  for namespace,address,prefix in (("guest_root","127.0.0.1:"+str(port),()),("rootless_runtime",runtime_address+":"+str(port),("nsenter","-t",sys.argv[2],"-U","-n","--preserve-credentials"))):
+    if not sys.argv[2] and namespace=="rootless_runtime":
+      records.append({"source_namespace":namespace,"destination_address":address,"adapter":adapter,"result":"not-tested","evidence":"no discovered rootless namespace PID"}); continue
+    rc=subprocess.run((*prefix,"curl","-fsS","--max-time","3","http://"+address+"/"),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+    records.append({"source_namespace":namespace,"destination_address":address,"adapter":adapter,"result":"reachable" if rc.returncode==0 else "unreachable","evidence":rc.stdout[-500:]})
 json.dump(records,open(sys.argv[1],"w"),indent=2); open(sys.argv[1],"a").write("\n")
 PY
 
