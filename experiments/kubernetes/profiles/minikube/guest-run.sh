@@ -27,6 +27,11 @@ finish() {
 trap finish EXIT
 
 capture_cmd() { local file=$1; shift; "$@" >"$file" 2>&1 || printf 'command failed (%s): %q\n' "$?" "$*" >>"$file"; }
+node_ipset() {
+  local node=$1 pid
+  pid=$(docker inspect -f '{{.State.Pid}}' "$node")
+  nsenter -t "$pid" -n ipset save
+}
 capture_all() {
   trap - EXIT
   local node
@@ -43,7 +48,7 @@ capture_all() {
     mkdir -p "$out/captures/firewall/$node" "$out/captures/overlay/$node"
     capture_cmd "$out/captures/firewall/$node/iptables-save.txt" docker exec "$node" iptables-save
     capture_cmd "$out/captures/firewall/$node/nft-ruleset.txt" docker exec "$node" nft list ruleset
-    capture_cmd "$out/captures/firewall/$node/ipset-save.txt" docker exec "$node" ipset save
+    capture_cmd "$out/captures/firewall/$node/ipset-save.txt" node_ipset "$node"
     capture_cmd "$out/captures/overlay/$node/interfaces.txt" docker exec "$node" ip -details address
     capture_cmd "$out/captures/overlay/$node/routes.txt" docker exec "$node" ip -details route show table all
     capture_cmd "$out/captures/overlay/$node/tunl0.txt" docker exec "$node" ip -s -d link show tunl0
@@ -87,7 +92,7 @@ core_rc=$?
   for _ in $(seq 1 180); do
     for node in minikube minikube-m02; do
       printf '\n===== %s %s =====\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$node"
-      docker exec "$node" ipset save 2>&1
+      node_ipset "$node" 2>&1
       docker exec "$node" iptables-save 2>&1
     done
     sleep 1
@@ -103,7 +108,7 @@ printf '{"core":%d,"extended":%d}\n' "$core_rc" "$extended_rc" >"$profile/shared
 # Record generated statistic and Felix named-port set/rule paths after policy tests.
 for node in minikube minikube-m02; do
   docker exec "$node" iptables-save | grep -- '-m statistic' >"$profile/$node-statistic-rules.txt" || true
-  docker exec "$node" ipset save | grep -E 'hash:ip,port|cali.*(port|named)' >"$profile/$node-named-port-sets.txt" || true
+  node_ipset "$node" | grep -E 'hash:ip,port|cali.*(port|named)' >"$profile/$node-named-port-sets.txt" || true
 done
 
 # Separate pinned cross-node direct-pod and Service datapath proof.
