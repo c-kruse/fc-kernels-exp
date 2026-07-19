@@ -7,10 +7,17 @@ set -Eeuo pipefail
 backend=$1
 out=$2
 case $backend in vxlan|wireguard-native) ;; *) exit 2 ;; esac
-mkdir -p "$out"/{runtime,validation/core,validation/extended,validation/profile,captures/{components,firewall,overlay}}
+mkdir -p "$out"/{runtime,measurements,validation/core,validation/extended,validation/profile,captures/{components,firewall,overlay}}
 exec > >(tee "$out/captures/components/guest-run.log") 2>&1
+sampler_pid=
+sampler_stop=
 finish() {
   rc=$?; trap - EXIT; set +e
+  [[ -z $sampler_stop ]] || touch "$sampler_stop"
+  if [[ -n $sampler_pid ]]; then
+    kill "$sampler_pid" 2>/dev/null || true
+    wait "$sampler_pid" 2>/dev/null || true
+  fi
   journalctl --user -u kexp-k3s --no-pager >"$out/captures/components/k3s.log"
   /usr/local/bin/k3s kubectl get events -A --sort-by=.lastTimestamp >"$out/captures/components/events.txt" 2>&1
   /usr/local/bin/k3s kubectl describe pods -A >"$out/captures/components/pods-describe.txt" 2>&1
@@ -34,6 +41,9 @@ stat -fc %T /sys/fs/cgroup >"$out/runtime/cgroup-filesystem.txt"
 
 /opt/kernel-exp/scripts/verify-runtime-kernel.sh \
   /opt/kernel-exp/config/profile.resolved.config "$out/runtime"
+printf 'phase,value,unit\n' >"$out/measurements/memavailable.csv"
+awk '/MemAvailable:/ {print "pre_k3s," $2 "," $3}' /proc/meminfo >>"$out/measurements/memavailable.csv"
+printf 'event,guest_uptime_seconds\nuserspace_ready,%s\n' "$(cut -d' ' -f1 /proc/uptime)" >"$out/measurements/guest-timestamps.csv"
 
 args=(server --rootless --write-kubeconfig-mode=600)
 [[ $backend == wireguard-native ]] && args+=(--flannel-backend=wireguard-native)
@@ -46,6 +56,55 @@ for _ in $(seq 1 180); do
   sleep 2
 done
 /usr/local/bin/k3s kubectl get --raw=/readyz
+
+# Find the actual non-guest RootlessKit network namespace before preloading.
+declare -A seen=()
+rootless_pid=
+guest_netns=$(readlink /proc/self/ns/net)
+for pid in $(pgrep -u "$(id -u)" -f '/usr/local/bin/k3s|k3s server' || true); do
+  netns=$(readlink "/proc/$pid/ns/net" 2>/dev/null || true)
+  [[ -n $netns && $netns != "$guest_netns" && -z ${seen[$netns]:-} ]] || continue
+  seen[$netns]=1
+  printf '%s %s\n' "$pid" "$netns" >>"$out/runtime/rootless-network-namespaces.txt"
+  [[ -n $rootless_pid ]] || rootless_pid=$pid
+done
+[[ -n $rootless_pid ]]
+
+# Bind resolver/connectivity and image availability before readiness timing.
+cat /etc/resolv.conf >"$out/runtime/guest-root-resolv.conf"
+getent ahostsv4 registry-1.docker.io >"$out/runtime/guest-root-registry-dns.txt"
+curl -fsS --max-time 10 https://registry-1.docker.io/v2/ >"$out/runtime/guest-root-registry-v2.txt" 2>&1 || [[ $? == 22 ]]
+nsenter -t "$rootless_pid" -U -n --preserve-credentials /usr/bin/getent ahostsv4 registry-1.docker.io >"$out/runtime/rootless-runtime-registry-dns.txt"
+nsenter -t "$rootless_pid" -U -n --preserve-credentials /usr/bin/curl -fsS --max-time 10 https://registry-1.docker.io/v2/ >"$out/runtime/rootless-runtime-registry-v2.txt" 2>&1 || [[ $? == 22 ]]
+
+pause=docker.io/rancher/mirrored-pause:3.6
+pause_linux_amd64=sha256:c2280d2f5f56cf9c9a01bb64b2db4651e35efd6d62a54dcfc12049fe6449c5e4
+images=(
+  "$pause"
+  'docker.io/hashicorp/http-echo@sha256:2c213d6c05a0f68adfe9c7fe1a78a314e5c4fee783e2ee8592d49f10d0c4513f'
+  'docker.io/curlimages/curl@sha256:88a9abad9d958340e48564f9bdcdaa29916a2984be59314da709f8bbc0eef6f7'
+)
+: >"$out/captures/components/image-preload.log"
+for image in "${images[@]}"; do
+  pulled=false
+  for attempt in $(seq 1 10); do
+    if /usr/local/bin/k3s ctr images pull --platform linux/amd64 "$image" >>"$out/captures/components/image-preload.log" 2>&1; then pulled=true; break; fi
+    printf 'retry image=%s attempt=%d\n' "$image" "$attempt" >>"$out/captures/components/image-preload.log"
+    sleep 3
+  done
+  [[ $pulled == true ]]
+done
+/usr/local/bin/k3s ctr images list >"$out/captures/components/container-images-pre-validation.txt"
+awk -v image="$pause" -v digest="$pause_linux_amd64" '$1 == image && $3 == digest {found=1} END {exit !found}' \
+  "$out/captures/components/container-images-pre-validation.txt"
+
+# API readiness alone does not establish a usable node datapath.
+/usr/local/bin/k3s kubectl wait --for=condition=Ready node --all --timeout=5m
+/usr/local/bin/k3s kubectl wait --for=condition=Ready pod -n kube-system -l k8s-app=kube-dns --timeout=10m
+/usr/local/bin/k3s kubectl wait --for=condition=Ready pod -n kube-system -l k8s-app=metrics-server --timeout=10m
+/usr/local/bin/k3s kubectl wait --for=condition=Ready pod -n kube-system -l app=local-path-provisioner --timeout=10m
+printf 'cluster_ready,%s\n' "$(cut -d' ' -f1 /proc/uptime)" >>"$out/measurements/guest-timestamps.csv"
+awk '/MemAvailable:/ {print "cluster_ready," $2 "," $3}' /proc/meminfo >>"$out/measurements/memavailable.csv"
 
 /usr/local/bin/k3s --version >"$out/captures/components/k3s-version.txt"
 /usr/local/bin/k3s kubectl version -o json >"$out/captures/components/kubernetes-version.json"
@@ -72,20 +131,32 @@ capture_network() {
   "${runner[@]}" /usr/sbin/ipset save >"$out/captures/firewall/${tag}ipset-save.txt" 2>&1 || true
 }
 capture_network guest-root-
-declare -A seen=()
-rootless_pid=
-guest_netns=$(readlink /proc/self/ns/net)
-for pid in $(pgrep -u "$(id -u)" -f '/usr/local/bin/k3s|k3s server' || true); do
-  netns=$(readlink "/proc/$pid/ns/net" 2>/dev/null || true)
-  [[ -n $netns && $netns != "$guest_netns" && -z ${seen[$netns]:-} ]] || continue
-  seen[$netns]=1
-  printf '%s %s\n' "$pid" "$netns" >>"$out/runtime/rootless-network-namespaces.txt"
+while read -r pid netns; do
   capture_network "rootless-runtime-pid${pid}-" nsenter -t "$pid" -U -n --preserve-credentials
-  [[ -n $rootless_pid ]] || rootless_pid=$pid
-done
+done <"$out/runtime/rootless-network-namespaces.txt"
 
 /opt/kernel-exp/scripts/validate-core.sh --log-dir "$out/validation/core" -- /usr/local/bin/k3s kubectl
+sampler_stop=$out/validation/profile/dataplane-sampler.stop
+sampler_log=$out/captures/firewall/extended-policy-dataplane-samples.txt
+rm -f "$sampler_stop"; : >"$sampler_log"
+(
+  sample=0
+  while [[ ! -e $sampler_stop ]]; do
+    printf '\n=== sample=%d timestamp=%s iptables-save ===\n' "$sample" "$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)"
+    nsenter -t "$rootless_pid" -U -n --preserve-credentials /usr/sbin/iptables-save
+    printf '\n=== sample=%d ipset-save ===\n' "$sample"
+    nsenter -t "$rootless_pid" -U -n --preserve-credentials /usr/sbin/ipset save
+    sample=$((sample+1)); sleep .2
+  done
+) >>"$sampler_log" 2>&1 & sampler_pid=$!
+set +e
 /opt/kernel-exp/scripts/validate-extended-policies.sh --log-dir "$out/validation/extended" -- /usr/local/bin/k3s kubectl
+extended_rc=$?
+set -e
+touch "$sampler_stop"; wait "$sampler_pid" || true
+sampler_pid=
+capture_network "rootless-runtime-post-policies-pid${rootless_pid}-" nsenter -t "$rootless_pid" -U -n --preserve-credentials
+(( extended_rc == 0 )) || exit "$extended_rc"
 /usr/local/bin/k3s ctr images list >"$out/captures/components/container-images.txt"
 
 # Probe the two exposure adapters from each feasible non-pod source here.

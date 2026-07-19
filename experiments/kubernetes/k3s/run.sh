@@ -32,7 +32,13 @@ finish() {
         -s $run/validation/profile/actual.json && -s $run/validation/profile/exposure.json &&
         -s $run/captures/components/nodes.json && -s $run/runtime/rootless-network-namespaces.txt &&
         -s $run/runtime/outer-firecracker-host-network.txt && -s $run/runtime/firecracker-launcher-network.txt &&
-        -s $run/runtime/guest-run-context.txt ]] &&
+        -s $run/runtime/guest-run-context.txt && -s $run/measurements/host-timestamps.csv &&
+        -s $run/measurements/guest-timestamps.csv && -s $run/measurements/memavailable.csv ]] &&
+     grep -q '^firecracker_start,' "$run/measurements/host-timestamps.csv" &&
+     grep -q '^userspace_ssh_ready,' "$run/measurements/host-timestamps.csv" &&
+     grep -q '^cluster_ready,' "$run/measurements/guest-timestamps.csv" &&
+     grep -q '^pre_k3s,' "$run/measurements/memavailable.csv" &&
+     grep -q '^cluster_ready,' "$run/measurements/memavailable.csv" &&
      python3 -c 'import json,sys; nodes=json.load(open(sys.argv[1])).get("items",[]); raise SystemExit(len(nodes) != 1)' "$run/captures/components/nodes.json"; then
     status=pass
   fi
@@ -111,7 +117,7 @@ if status != 'pass' and failure_source:
     relevant=[line for line in lines if __import__('re').search(r'error|fail|fatal|panic|timed out|not found|denied|unavailable|terminated|cancel',line,__import__('re').I)]
     failure_detail=(relevant[0] if relevant else lines[-1])[:2000]
 result_status='pass' if status == 'pass' else ('fail' if os.path.isfile(r+'/captures/components/guest-run.log') else 'blocked')
-result={"schema_version":1,"experiment_id":rid,"status":result_status,"first_relevant_failure":failure_detail,"checks":[{"name":"core","result":"pass" if os.path.isfile(r+'/validation/core/core-result.json') else "not-completed"},{"name":"extended-policies","result":"pass" if os.path.isfile(r+'/validation/extended/extended-policy-result.json') else "not-completed"},{"name":"runtime-kernel-identity","result":"pass" if os.path.isfile(runtime_config) else "not-completed"}],"reachability":reachability,"overlay":{"backend":p,"classification":"initialization-only","evidence":relative(glob.glob(r+'/captures/overlay/*'))},"ablation":{"removed_symbol":ablation_symbol,"kconfig_collateral":collateral,"passing_run_id":passing_id,"validator_sha256_equal":validator_equal}}
+result={"schema_version":1,"experiment_id":rid,"status":result_status,"first_relevant_failure":failure_detail,"checks":[{"name":"core","result":"pass" if os.path.isfile(r+'/validation/core/core-result.json') else "not-completed"},{"name":"extended-policies","result":"pass" if os.path.isfile(r+'/validation/extended/extended-policy-result.json') else "not-completed"},{"name":"runtime-kernel-identity","result":"pass" if runtime_verified else "not-completed"}],"reachability":reachability,"overlay":{"backend":p,"classification":"initialization-only","evidence":relative(glob.glob(r+'/captures/overlay/*'))},"ablation":{"removed_symbol":ablation_symbol,"kconfig_collateral":collateral,"passing_run_id":passing_id,"validator_sha256_equal":validator_equal}}
 json.dump(prov,open(r+'/provenance.json','w'),indent=2,sort_keys=True); open(r+'/provenance.json','a').write('\n')
 json.dump(result,open(r+'/result.json','w'),indent=2,sort_keys=True); open(r+'/result.json','a').write('\n')
 PY
@@ -169,6 +175,7 @@ iptables -A FORWARD -i tap0 -o kexpk30 -m conntrack --ctstate ESTABLISHED,RELATE
   ip route show table all
   iptables-save
 } >"$run/runtime/firecracker-launcher-network.txt"
+printf "event,host_monotonic_seconds\nfirecracker_start,%s\n" "$(cut -d" " -f1 /proc/uptime)" >"$run/measurements/host-timestamps.csv"
 "$fc" --no-api --config-file "$run/firecracker/config.json" >"$run/serial.log" 2>&1 & fcpid=$!
 trap "kill $fcpid 2>/dev/null || true; wait $fcpid 2>/dev/null || true" EXIT
 # Host-owned Fedora client configuration appears as overflow UID 65534 inside
@@ -181,6 +188,7 @@ if [[ $ssh_ready != true ]]; then
   printf "SSH readiness timed out; inspect serial.log\n" >"$run/runtime/adapter-failure.txt"
   exit 124
 fi
+printf "userspace_ssh_ready,%s\n" "$(cut -d" " -f1 /proc/uptime)" >>"$run/measurements/host-timestamps.csv"
 set +e
 "${ssh[@]}" /opt/kernel-exp/k3s/guest-run.sh "$profile" /home/k3s/evidence
 guest_rc=$?
