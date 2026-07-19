@@ -52,6 +52,11 @@ NetworkPolicy rather than terminating kindnetd
 
 In Amazon Linux commit
 [`f25518b8776ed1c6cb9b599f2d425d94b2996a49`](https://github.com/amazonlinux/linux/tree/f25518b8776ed1c6cb9b599f2d425d94b2996a49),
+the upstream Git tree object is
+`d01e8ad837ee0f3d3b5f83bab181cac922dacdf0`. That object identifies the
+unpatched upstream commit tree; it is not a patched-tree hash. The prepared
+source identity is the pair of that upstream commit/tree and downstream patch
+SHA-256 `a817adea1cfbcb4984a73ddacaf947cf7323edf66130384d092b4b49eda01b51`.
 `NETFILTER_NETLINK_QUEUE` selects `NETFILTER_NETLINK`
 ([lines 51-57](https://github.com/amazonlinux/linux/blob/f25518b8776ed1c6cb9b599f2d425d94b2996a49/net/netfilter/Kconfig#L51-L57)),
 and `NFT_QUEUE` depends on `NETFILTER_NETLINK_QUEUE`
